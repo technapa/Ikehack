@@ -1,0 +1,16 @@
+<Window x:Class="TNIkea.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="TNIkea — Studio CAO 3D &amp; Notices Interactives IKEA (STL / STEP Fusion 360)"
+        Width="1560"
+        Height="940"
+        MinWidth="1120"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#EEF1F5"
+        Icon="Assets/icon.ico">
+    <Grid Background="#EEF1F5">
+        <wv2:WebView2 x:Name="WebView" DefaultBackgroundColor="#EEF1F5" />
+    </Grid>
+</Window>

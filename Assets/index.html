@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNIkea — Studio CAO 3D &amp; Notices Interactives IKEA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== TOPBAR (40px) ==================== -->
+  <header class="topbar">
+    <div class="brand-block">
+      <!-- Logo TechNapa : Engrenage Orange #ea670c + Cube 3D -->
+      <svg class="tn-logo" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2.5L18.2 5.2L21.6 4.4L22.3 7.8L25.7 8.5L24.9 11.9L27.6 14.1L25.8 17.1L27.6 20.1L24.9 22.3L25.7 25.7L22.3 26.4L21.6 29.8L18.2 29L16 31.7L13.8 29L10.4 29.8L9.7 26.4L6.3 25.7L7.1 22.3L4.4 20.1L6.2 17.1L4.4 14.1L7.1 11.9L6.3 8.5L9.7 7.8L10.4 4.4L13.8 5.2L16 2.5Z" stroke="#ea670c" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M16 9L22.5 12.75V20.25L16 24L9.5 20.25V12.75L16 9Z" fill="#0f62fe" fill-opacity="0.14" stroke="#0f62fe" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9.5 12.75L16 16.5L22.5 12.75M16 16.5V24" stroke="#0f62fe" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-title">TNIkea</span>
+      <span class="brand-subtitle">Studio CAO 3D, Notices Interactives &amp; Export STL / STEP Fusion 360</span>
+    </div>
+
+    <div class="topbar-center">
+      <div class="quick-code-box" title="Rechercher par code article IKEA à 8 chiffres (ex: 202.758.85) ou nom de collection">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <path d="M7 8v8M11 8v8M14 8v8M17 8v8"/>
+        </svg>
+        <input id="article-code-input" type="text" placeholder="Code article IKEA (ex: 202.758.85, 002.638.50) ou recherche rapide..." />
+      </div>
+      <button class="btn-top" id="btn-lookup-code" title="Charger l'article correspondant">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M5 12h14M13 6l6 6-6 6"/>
+        </svg>
+        Charger
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn-top" id="btn-open-exports-dir" title="Ouvrir le dossier C:\App\TNIkea\Exports dans l'Explorateur Windows">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+        </svg>
+        Dossier Exports
+      </button>
+      <button class="btn-top" id="btn-theme-toggle" title="Basculer entre le thème Clair TNBuilder et le thème Sombre sobre">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <span id="theme-label">Thème Sombre</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== RIBBON (60px) ==================== -->
+  <nav class="ribbon">
+    <!-- Groupe 1 : Modèle & Sur-Mesure -->
+    <div class="ribbon-group">
+      <div class="ribbon-buttons">
+        <button class="rbtn" id="rbtn-new-custom" title="Créer un meuble paramétrique sur-mesure à partir des 18 archétypes IKEA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Nouveau Sur-Mesure
+        </button>
+        <button class="rbtn" id="rbtn-reset-spec" title="Restaurer les dimensions d'origine du modèle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Origine
+        </button>
+      </div>
+      <div class="ribbon-label">Projet &amp; Sur-Mesure</div>
+    </div>
+
+    <!-- Groupe 2 : Modes de Vue 3D -->
+    <div class="ribbon-group">
+      <div class="ribbon-buttons">
+        <button class="rbtn active" id="mode-intro" data-mode="intro" title="Vue 3D d'ensemble avec cotes hors-tout (Largeur, Hauteur, Profondeur)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+          </svg>
+          Vue 3D &amp; Cotes
+        </button>
+        <button class="rbtn" id="mode-layout" data-mode="layout" title="Disposition éclatée à plat de tous les panneaux et de la quincaillerie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Éclaté &amp; Pièces
+        </button>
+        <button class="rbtn" id="mode-step" data-mode="step" title="Notice de montage 3D animée étape par étape avec loupe quincaillerie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Notice Pas-à-Pas
+        </button>
+        <button class="rbtn" id="mode-done" data-mode="done" title="Vue finale assemblée sans lignes de cotes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+          Modèle Fini
+        </button>
+      </div>
+      <div class="ribbon-label">Modes de Vue 3D</div>
+    </div>
+
+    <!-- Groupe 3 : Caméra & Animation -->
+    <div class="ribbon-group">
+      <div class="ribbon-buttons">
+        <button class="rbtn" id="rbtn-reset-cam" title="Recadrer la caméra 3D (Raccourci : R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+          </svg>
+          Recadrer
+        </button>
+        <button class="rbtn" id="rbtn-replay" title="Rejouer l'animation de l'étape active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M1 4v6h6"/>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+          Rejouer
+        </button>
+        <button class="rbtn" id="rbtn-speak" title="Lire à voix haute l'instruction de l'étape en français (Synthèse vocale)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          Voix FR
+        </button>
+      </div>
+      <div class="ribbon-label">Caméra &amp; Audio</div>
+    </div>
+
+    <!-- Groupe 4 : Export Impression 3D (STL) -->
+    <div class="ribbon-group">
+      <div class="ribbon-buttons">
+        <button class="rbtn rbtn-primary" id="rbtn-export-stl" title="Exporter le modèle 3D complet en fichier maillé .STL binaire (Impression 3D / Slicer)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Exporter .STL (3D)
+        </button>
+        <button class="rbtn rbtn-cad" id="rbtn-export-zip" title="Exporter un pack .ZIP contenant chaque pièce à plat en .STL + Modèle assemblé + STEP + Script Fusion 360 + CSV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          Pack .ZIP Pièces
+        </button>
+      </div>
+      <div class="ribbon-label">Impression 3D (.STL)</div>
+    </div>
+
+    <!-- Groupe 5 : Export CAO Modifiable (Autodesk Fusion 360) -->
+    <div class="ribbon-group">
+      <div class="ribbon-buttons">
+        <button class="rbtn rbtn-cad" id="rbtn-export-step" title="Exporter en solide B-Rep multi-corps ISO 10303-21 (.STEP AP214) modifiable nativement dans Autodesk Fusion 360, SolidWorks et FreeCAD">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          Solide .STEP (Fusion 360)
+        </button>
+        <button class="rbtn rbtn-cad" id="rbtn-export-fusion-py" title="Générer un script API Python paramétrique (.py) pour Autodesk Fusion 360 avec UserParameters modifiables">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <polyline points="16 18 22 12 16 6"/>
+            <polyline points="8 6 2 12 8 18"/>
+          </svg>
+          Script Fusion (.py)
+        </button>
+        <button class="rbtn" id="rbtn-export-obj" title="Exporter en Wavefront .OBJ + matériaux .MTL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="9" ry="4"/>
+          </svg>
+          .OBJ
+        </button>
+      </div>
+      <div class="ribbon-label">CAO Modifiable (Fusion 360 / STEP)</div>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="workspace">
+    <!-- LEFT DOCK : CATALOGUE 1 223 MODÈLES -->
+    <aside class="left-dock">
+      <div class="dock-header">
+        <span>Catalogue Modèles IKEA</span>
+        <span class="badge-count" id="catalog-count-badge">1 223</span>
+      </div>
+
+      <div class="catalog-filters">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="catalog-search" type="text" placeholder="Filtrer (ex: KALLAX, BILLY, PAX, 77x77...)" />
+          <button class="clear-search-btn" id="btn-clear-search" title="Effacer la recherche">✕</button>
+        </div>
+
+        <div class="cat-pills" id="category-pills">
+          <button class="cat-pill active" data-cat="all">Tous</button>
+          <button class="cat-pill" data-cat="cube">KALLAX / Cube</button>
+          <button class="cat-pill" data-cat="bookcase">BILLY / Biblio</button>
+          <button class="cat-pill" data-cat="chest">MALM / Commode</button>
+          <button class="cat-pill" data-cat="wardrobe">PAX / Armoire</button>
+          <button class="cat-pill" data-cat="tv">BESTÅ / TV</button>
+          <button class="cat-pill" data-cat="desk">Bureau / Table</button>
+          <button class="cat-pill" data-cat="bed">Lit / Chambre</button>
+          <button class="cat-pill" data-cat="seat">Chaises / Assises</button>
+        </div>
+      </div>
+
+      <div class="catalog-list" id="catalog-list"></div>
+    </aside>
+
+    <!-- CENTER VIEWPORT : SCÈNE 3D INTERACTIVE -->
+    <section class="center-workspace">
+      <div class="viewport-bar">
+        <div class="vp-model-info">
+          <span class="vp-model-name" id="vp-name">KALLAX</span>
+          <span class="vp-model-variant" id="vp-variant">Étagère 2×2</span>
+          <span class="vp-badge" id="vp-dims">77 × 77 × 39 cm</span>
+          <span class="vp-badge" id="vp-parts-summary">8 panneaux · 28 fixations</span>
+        </div>
+        <div class="variant-strip" id="variant-strip"></div>
+      </div>
+
+      <div class="stage-wrapper">
+        <div class="stage-grid-backdrop"></div>
+        <div id="stage-host"></div>
+
+        <!-- Popup contextuel d'isolation de pièce -->
+        <div class="context-popup" id="isolated-part-popup">
+          <div>
+            <div class="context-popup-title" id="isolated-part-title">Pièce A — Panneau supérieur</div>
+            <div class="context-popup-sub" id="isolated-part-sub">770 × 390 × 38 mm · Panneau alvéolaire</div>
+          </div>
+          <button class="sbtn" id="btn-export-isolated-stl" title="Exporter uniquement cette pièce à plat en .STL">Export .STL</button>
+          <button class="sbtn" id="btn-export-isolated-step" title="Exporter uniquement cette pièce en solide .STEP">Export .STEP</button>
+          <button class="sbtn" id="btn-exit-isolation">Tout afficher</button>
+        </div>
+      </div>
+
+      <!-- Barre inférieure de contrôle Pas-à-Pas -->
+      <div class="step-dock">
+        <div class="step-top-row">
+          <div class="step-nav-controls">
+            <button class="sbtn" id="btn-prev-step" title="Étape précédente (Flèche Gauche)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              Précédent
+            </button>
+            <button class="sbtn sbtn-accent" id="btn-next-step" title="Étape suivante (Flèche Droite / Espace)">
+              Suivant
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+            <button class="sbtn" id="btn-pause-resume" title="Mettre en pause / Reprendre l'animation">Pause</button>
+            <select class="select-input" id="select-speed" style="width: 74px; height: 28px;" title="Vitesse d'animation">
+              <option value="0.6">0.6×</option>
+              <option value="1" selected>1.0×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2.0×</option>
+            </select>
+          </div>
+
+          <div class="step-info-center">
+            <div class="step-title-line">
+              <span class="step-counter-pill" id="step-counter-pill">Vue Globale</span>
+              <span class="step-headline" id="step-headline">Vue d'ensemble &amp; Cotes</span>
+            </div>
+            <div class="step-detail-text" id="step-detail-text">
+              Cliquez sur « Suivant » ou « Notice Pas-à-Pas » pour lancer l'assemblage 3D interactif, ou modifiez les cotes à droite.
+            </div>
+          </div>
+
+          <div class="step-parts-badges" id="step-parts-badges"></div>
+        </div>
+
+        <div class="step-scrubber" id="step-scrubber"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT DOCK : CAO PARAMÉTRIQUE, EXPORT 3D/FUSION 360 & NOMENCLATURE -->
+    <aside class="right-dock">
+      <div class="dock-tabs">
+        <button class="dock-tab active" data-tab="tab-parametric">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+          Paramétrique
+        </button>
+        <button class="dock-tab" data-tab="tab-export">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export STL / Fusion
+        </button>
+        <button class="dock-tab" data-tab="tab-bom">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Débit &amp; Pièces
+        </button>
+      </div>
+
+      <!-- ONGLET 1 : ÉDITEUR PARAMÉTRIQUE -->
+      <div class="dock-pane active" id="tab-parametric">
+        <div class="section-card">
+          <div class="section-header">
+            <span>Architecture &amp; Dimensions Hors-Tout</span>
+            <span id="param-kind-badge" style="color: var(--accent); font-family: var(--mono);">cube</span>
+          </div>
+          <div class="section-body">
+            <div class="field-row">
+              <div class="field-label">
+                <span>Archétype de structure (18 moteurs)</span>
+              </div>
+              <select class="select-input" id="param-archetype"></select>
+            </div>
+
+            <!-- Largeur W -->
+            <div class="field-row">
+              <div class="field-label">
+                <span>Largeur (W)</span>
+                <span class="field-val" id="lbl-w-mm">770 mm (77 cm)</span>
+              </div>
+              <div class="slider-num-group">
+                <input type="range" id="slider-w" min="20" max="320" step="1" value="77" />
+                <input type="number" class="num-input" id="input-w" min="20" max="400" step="1" value="77" />
+                <span style="font-size:11px; color:var(--muted);">cm</span>
+              </div>
+            </div>
+
+            <!-- Hauteur H -->
+            <div class="field-row">
+              <div class="field-label">
+                <span>Hauteur (H)</span>
+                <span class="field-val" id="lbl-h-mm">770 mm (77 cm)</span>
+              </div>
+              <div class="slider-num-group">
+                <input type="range" id="slider-h" min="20" max="260" step="1" value="77" />
+                <input type="number" class="num-input" id="input-h" min="20" max="300" step="1" value="77" />
+                <span style="font-size:11px; color:var(--muted);">cm</span>
+              </div>
+            </div>
+
+            <!-- Profondeur D -->
+            <div class="field-row">
+              <div class="field-label">
+                <span>Profondeur (D)</span>
+                <span class="field-val" id="lbl-d-mm">390 mm (39 cm)</span>
+              </div>
+              <div class="slider-num-group">
+                <input type="range" id="slider-d" min="18" max="220" step="1" value="39" />
+                <input type="number" class="num-input" id="input-d" min="15" max="250" step="1" value="39" />
+                <span style="font-size:11px; color:var(--muted);">cm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paramètres structurels spécifiques à l'archétype -->
+        <div class="section-card">
+          <div class="section-header">
+            <span>Paramètres Internes &amp; Épaisseurs Panneaux</span>
+          </div>
+          <div class="section-body" id="dynamic-params-container"></div>
+        </div>
+
+        <!-- Résumé Géométrique Temps Réel -->
+        <div class="section-card">
+          <div class="section-header">
+            <span>Bilan Géométrique &amp; CAO</span>
+          </div>
+          <div class="section-body" id="cad-summary-box" style="font-size: 11.5px; color: var(--muted); gap: 5px;"></div>
+        </div>
+      </div>
+
+      <!-- ONGLET 2 : EXPORT 3D (STL) & FUSION 360 (STEP / PYTHON) -->
+      <div class="dock-pane" id="tab-export">
+        <div class="section-card">
+          <div class="section-header">
+            <span>Options d'Échelle &amp; Usinage 3D</span>
+          </div>
+          <div class="section-body">
+            <div class="field-row">
+              <div class="field-label">
+                <span>Échelle d'exportation</span>
+              </div>
+              <select class="select-input" id="export-scale">
+                <option value="1" selected>1:1 — Échelle Réelle (mm natif CAO / Menuiserie)</option>
+                <option value="0.2">1:5 — Maquette grande taille (20 %)</option>
+                <option value="0.1">1:10 — Maquette d'atelier / Impression 3D (10 %)</option>
+                <option value="0.0833333333">1:12 — Échelle Maison de poupée / Miniature</option>
+                <option value="0.05">1:20 — Maquette d'architecture (5 %)</option>
+              </select>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="chk-include-holes" checked />
+              <span>Usiner les perçages externes d'assemblage (CSG)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-include-hardware" />
+              <span>Inclure la quincaillerie interne 3D (tourillons, vis)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="chk-z-up" checked />
+              <span>Orientation Z-Up (Standard Slicer 3D &amp; Fusion 360)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Carte 1 : STEP AP214 pour Fusion 360 -->
+        <div class="export-card highlight">
+          <div class="export-card-top">
+            <div>
+              <div class="export-card-title">Solide CAO Modifiable — Fusion 360</div>
+              <div class="export-card-desc">
+                Génère un fichier <strong>ISO 10303-21 (.STEP AP214)</strong> contenant chaque panneau comme un corps solide B-Rep indépendant (`MANIFOLD_SOLID_BREP`) directement modifiable dans <strong>Autodesk Fusion 360</strong>, SolidWorks ou FreeCAD.
+              </div>
+            </div>
+            <span class="export-format-tag">.STEP</span>
+          </div>
+          <div class="export-btn-row">
+            <button class="btn-block btn-block-primary" id="btn-card-step">Enregistrer .STEP...</button>
+            <button class="btn-block" id="btn-quick-step" title="Exporter directement dans C:\App\TNIkea\Exports">Export Rapide</button>
+          </div>
+        </div>
+
+        <!-- Carte 2 : Script API Python Paramétrique Fusion 360 -->
+        <div class="export-card">
+          <div class="export-card-top">
+            <div>
+              <div class="export-card-title">Script Paramétrique API Fusion 360</div>
+              <div class="export-card-desc">
+                Génère un script Python (`.py`) pour <em>Fusion 360 &rarr; Utilitaires &rarr; Scripts et compléments</em> qui reconstruit tous les composants, esquisses, extrusions, perçages et crée les paramètres utilisateur (`Largeur_Totale`, `Hauteur_Totale`, `Profondeur_Totale`).
+              </div>
+            </div>
+            <span class="export-format-tag">.PY</span>
+          </div>
+          <div class="export-btn-row">
+            <button class="btn-block btn-block-primary" id="btn-card-fusion-py">Enregistrer Script .PY...</button>
+            <button class="btn-block" id="btn-quick-fusion-py">Export Rapide</button>
+          </div>
+        </div>
+
+        <!-- Carte 3 : Maillage 3D STL Binaire -->
+        <div class="export-card">
+          <div class="export-card-top">
+            <div>
+              <div class="export-card-title">Impression 3D — Maillage STL Binaire</div>
+              <div class="export-card-desc">
+                Exporte le meuble complet assemblé (avec soustraction booléenne des perçages et chanfreins) prêt pour Bambu Studio, PrusaSlicer, OrcaSlicer ou Cura.
+              </div>
+            </div>
+            <span class="export-format-tag">.STL</span>
+          </div>
+          <div class="export-btn-row">
+            <button class="btn-block btn-block-primary" id="btn-card-stl">Enregistrer .STL...</button>
+            <button class="btn-block" id="btn-quick-stl">Export Rapide</button>
+          </div>
+        </div>
+
+        <!-- Carte 4 : Pack ZIP Complet -->
+        <div class="export-card">
+          <div class="export-card-top">
+            <div>
+              <div class="export-card-title">Pack Complet Pièce par Pièce (.ZIP)</div>
+              <div class="export-card-desc">
+                Archive `.zip` regroupant : le modèle assemblé `.STL`, chaque panneau posé à plat individuellement (`Pieces_STL_A_Plat/`), le solide `.STEP` Fusion 360, le script `.py` et la fiche de débit `.CSV`.
+              </div>
+            </div>
+            <span class="export-format-tag">.ZIP</span>
+          </div>
+          <div class="export-btn-row">
+            <button class="btn-block btn-block-primary" id="btn-card-zip">Générer Pack .ZIP...</button>
+            <button class="btn-block" id="btn-card-obj">Export .OBJ + .MTL</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONGLET 3 : NOMENCLATURE, DÉBIT & QUINCAILLERIE -->
+      <div class="dock-pane" id="tab-bom">
+        <div class="section-card">
+          <div class="section-header">
+            <span>Panneaux &amp; Pièces (<span id="bom-parts-count">0</span> réf.)</span>
+            <button class="btn-mini" id="btn-export-bom-csv" title="Exporter la fiche de débit complète en CSV Excel">Export CSV</button>
+          </div>
+          <div class="section-body" id="bom-parts-list" style="gap: 6px;"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <span>Quincaillerie Normalisée IKEA (<span id="bom-hw-count">0</span> réf.)</span>
+          </div>
+          <div class="section-body" id="bom-hw-list" style="gap: 6px;"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== STATUSBAR (28px) ==================== -->
+  <footer class="statusbar">
+    <div class="status-left">
+      <span><span class="status-dot"></span>Moteur 3D Bygga + Exporteur CAO B-Rep Actif</span>
+      <span id="status-model-slug">Modèle : kallax-2x2</span>
+      <span id="status-geometry-stats">Panneaux : 8 | Quincaillerie : 28</span>
+    </div>
+
+    <div class="status-right">
+      <div class="status-toast" id="status-toast">
+        <span id="status-toast-msg">Export terminé</span>
+        <button class="toast-link" id="status-toast-open">Afficher dans le dossier</button>
+      </div>
+      <span>Dossier de sortie : C:\App\TNIkea\Exports</span>
+    </div>
+  </footer>
+
+  <!-- Chargement séquentiel du runtime et des modules 3D extraits via REA -->
+  <script src="bygga-runtime.js"></script>
+  <script src="bygga-catalog.js"></script>
+  <script src="bygga-builder.js"></script>
+  <script src="bygga-stage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
