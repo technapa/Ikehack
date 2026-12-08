@@ -1,0 +1,245 @@
+<p align="center">
+  <img src="Assets/icon.png" width="96" alt="TNIkea icon" />
+</p>
+
+<h1 align="center">TNIkea</h1>
+
+<p align="center">
+  <b>Studio 3D & CAD export for flat-pack furniture — STL · STEP · Fusion 360 · OBJ</b><br/>
+  <i>Studio 3D et export CAO pour meubles en kit — STL · STEP · Fusion 360 · OBJ</i>
+</p>
+
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0f62fe" />
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-8.0-512bd4" />
+  <img alt="UI" src="https://img.shields.io/badge/UI-WPF%20%2B%20WebView2-0f62fe" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2ea44f" />
+</p>
+
+<p align="center">
+  <a href="#-english">🇬🇧 English</a> · <a href="#-français">🇫🇷 Français</a>
+</p>
+
+![TNIkea screenshot](docs/antigravity/artefacts/85c31cf8/tnikea_live_screenshot.png)
+
+---
+
+## 🇬🇧 English
+
+### Overview
+
+**TNIkea** is a standalone Windows desktop app that turns well-known flat-pack furniture models into
+**interactive step-by-step 3D assembly guides** and **CAD-ready files**. Pick a model from the catalog
+(or type an article code), resize it parametrically, walk through the assembly steps, then export the
+whole piece — or a single panel — to STL for 3D printing, STEP for CAD, a Fusion 360 Python script for a
+fully editable model, or OBJ for rendering.
+
+Everything runs locally: no account, no network service, no telemetry.
+
+### Features
+
+| Area | What you get |
+|---|---|
+| **Catalog** | ~155 parametric models (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
+| **Article lookup** | Type an article code (e.g. `202.758.85`) or a name in the top bar to jump straight to the model. |
+| **3D stage** | Real-time viewer with orbit / zoom, view reset (`R`), part isolation and an exploded “show all” mode. |
+| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume and **French text-to-speech** narration of each step. |
+| **Parametric editing** | Width / height / depth sliders and archetype-specific options (shelves, drawer rows & columns, knobs, plinth…). Create a **custom piece** from any archetype, or reset to the original spec. |
+| **Bill of materials** | Panels and hardware with labels, sizes and quantities — exportable to **CSV**. |
+| **CAD export** | **STL** (binary) · **STEP AP214** · **Fusion 360 Python script** (editable bodies) · **OBJ + MTL** · **ZIP pack** with one file per part. |
+| **Export options** | Scale 1:1 (native mm), 1:5, 1:10, 1:12 (doll house), 1:20 (architecture) · drill holes on/off · hardware on/off · Z-up orientation · export of the isolated part only. |
+| **Quality of life** | Light / dark theme, “Show in folder” after each export, keyboard shortcuts. |
+
+### Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| `→` / `←` | Next / previous assembly step |
+| `R` | Reset the 3D view |
+| `Esc` | Leave part isolation |
+| `Enter` (in the code field) | Look up an article code |
+
+### Installation
+
+1. Download `TNIkea-v1.0.0-win-x64.zip` from the **Releases** page.
+2. Extract it anywhere (e.g. `C:\App\TNIkea\`).
+3. Run `TNIkea.exe`.
+
+**Requirements:** Windows 10/11 x64 and the
+[Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+(already installed on Windows 11). The release build is self-contained: no .NET install needed.
+
+Exports are written to `C:\App\TNIkea\Exports\` by default (a save dialog lets you choose another place).
+
+### Using the exports
+
+- **STL** → slicer (PrusaSlicer, Bambu Studio, Cura…). Use 1:10 or 1:12 for a printable miniature.
+- **STEP** → Fusion 360, FreeCAD, SolidWorks, Onshape… (File › Open / Import).
+- **Fusion 360 script (`.py`)** → Fusion 360 › *Utilities › Scripts and Add-ins › +* → select the file → *Run*.
+  Each panel becomes a separate, editable body.
+- **OBJ + MTL** → Blender, 3ds Max, any renderer.
+- **ZIP pack** → one STL per part, handy for CNC / laser cutting or printing parts separately.
+
+### Build from source
+
+```powershell
+git clone https://github.com/technapa/TNIkea.git
+cd TNIkea
+dotnet build -c Release
+dotnet run
+```
+
+Self-contained publish (as used for releases):
+
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained true -o publish
+```
+
+Built-in checks:
+
+```powershell
+# Writes STL / STEP / Fusion / OBJ / ZIP sample files from a KALLAX 2x2 test plan
+TNIkea.exe --test-export C:\Temp\TNIkeaTest
+
+# Starts the UI, triggers the quick exports and saves a screenshot, then quits
+TNIkea.exe --smoke-test C:\Temp\smoke_ui.png
+```
+
+### Architecture
+
+```
+TNIkea/
+├─ App.xaml(.cs)        Entry point, --test-export / --smoke-test switches
+├─ MainWindow.xaml(.cs) WPF host: WebView2 (virtual host tnikea.local), JS ⇄ C# messages, save dialogs
+├─ CadExporter.cs       Geometry engine: plan JSON → triangles → STL / STEP AP214 / Fusion .py / OBJ / ZIP
+└─ Assets/
+   ├─ index.html, styles.css   UI (TN v2 style)
+   ├─ app.js                   UI logic: catalog, steps, parametric controls, BOM, exports
+   ├─ bygga-catalog.js         Model catalog and parametric archetypes
+   ├─ bygga-stage.js           3D renderer
+   └─ bygga-runtime.js         Module runtime, rotation math, hardware renderer
+```
+
+The web UI posts messages such as `export_stl`, `export_step`, `export_fusion_py`, `export_obj`,
+`export_pack_zip`, `export_bom_csv` with the current plan; `CadExporter` rebuilds the exact geometry
+(same Euler rotation order as the 3D stage) and writes the file.
+
+### Disclaimer
+
+TNIkea is an independent personal project. It is **not affiliated with, endorsed by or sponsored by
+Inter IKEA Systems B.V.** or any related company. Product names are trademarks of their respective
+owners and are used only to identify the furniture models. Generated geometry is an approximation:
+always check dimensions before cutting or manufacturing anything.
+
+---
+
+## 🇫🇷 Français
+
+### Présentation
+
+**TNIkea** est une application de bureau Windows autonome qui transforme des modèles connus de meubles
+en kit en **notices de montage 3D interactives, pas à pas** et en **fichiers prêts pour la CAO**.
+Choisissez un modèle dans le catalogue (ou tapez un code article), redimensionnez-le, suivez les étapes
+de montage, puis exportez le meuble entier — ou un seul panneau — en STL pour l'impression 3D, en STEP
+pour la CAO, en script Python Fusion 360 pour un modèle entièrement modifiable, ou en OBJ pour le rendu.
+
+Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télémétrie.
+
+### Fonctionnalités
+
+| Domaine | Ce que vous obtenez |
+|---|---|
+| **Catalogue** | ~155 modèles paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
+| **Recherche par code** | Tapez un code article (ex. `202.758.85`) ou un nom dans la barre du haut pour ouvrir directement le modèle. |
+| **Scène 3D** | Visionneuse temps réel : orbite / zoom, recentrage (`R`), isolement d'une pièce, mode éclaté « Tout afficher ». |
+| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise et **lecture vocale en français** de chaque étape. |
+| **Édition paramétrique** | Curseurs largeur / hauteur / profondeur et options propres à chaque type (tablettes, rangées et colonnes de tiroirs, boutons, socle…). Créez un **meuble sur mesure** à partir de n'importe quel type, ou revenez aux cotes d'origine. |
+| **Nomenclature** | Panneaux et quincaillerie avec repères, dimensions et quantités — export **CSV**. |
+| **Export CAO** | **STL** (binaire) · **STEP AP214** · **Script Python Fusion 360** (corps modifiables) · **OBJ + MTL** · **Pack ZIP** avec un fichier par pièce. |
+| **Options d'export** | Échelle 1:1 (mm natifs), 1:5, 1:10, 1:12 (maison de poupée), 1:20 (maquette d'architecture) · perçages oui/non · quincaillerie oui/non · orientation Z vers le haut · export de la seule pièce isolée. |
+| **Confort** | Thème clair / sombre, « Afficher dans le dossier » après chaque export, raccourcis clavier. |
+
+### Raccourcis clavier
+
+| Touche | Action |
+|---|---|
+| `→` / `←` | Étape de montage suivante / précédente |
+| `R` | Recentrer la vue 3D |
+| `Échap` | Quitter l'isolement d'une pièce |
+| `Entrée` (champ code) | Rechercher un code article |
+
+### Installation
+
+1. Téléchargez `TNIkea-v1.0.0-win-x64.zip` depuis la page **Releases**.
+2. Décompressez-le où vous voulez (ex. `C:\App\TNIkea\`).
+3. Lancez `TNIkea.exe`.
+
+**Prérequis :** Windows 10/11 x64 et le
+[runtime Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)
+(déjà présent sous Windows 11). La version publiée est autonome : aucune installation de .NET n'est nécessaire.
+
+Les exports sont enregistrés par défaut dans `C:\App\TNIkea\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
+
+### Utiliser les exports
+
+- **STL** → trancheur (PrusaSlicer, Bambu Studio, Cura…). Choisissez 1:10 ou 1:12 pour une miniature imprimable.
+- **STEP** → Fusion 360, FreeCAD, SolidWorks, Onshape… (Fichier › Ouvrir / Importer).
+- **Script Fusion 360 (`.py`)** → Fusion 360 › *Utilitaires › Scripts et compléments › +* → choisir le fichier → *Exécuter*.
+  Chaque panneau devient un corps séparé et modifiable.
+- **OBJ + MTL** → Blender, 3ds Max, tout moteur de rendu.
+- **Pack ZIP** → un STL par pièce, pratique pour la découpe CNC / laser ou l'impression pièce par pièce.
+
+### Compiler depuis les sources
+
+```powershell
+git clone https://github.com/technapa/TNIkea.git
+cd TNIkea
+dotnet build -c Release
+dotnet run
+```
+
+Publication autonome (celle utilisée pour les releases) :
+
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained true -o publish
+```
+
+Vérifications intégrées :
+
+```powershell
+# Écrit des fichiers STL / STEP / Fusion / OBJ / ZIP d'exemple à partir d'un KALLAX 2x2 de test
+TNIkea.exe --test-export C:\Temp\TNIkeaTest
+
+# Lance l'interface, déclenche les exports rapides, enregistre une capture puis quitte
+TNIkea.exe --smoke-test C:\Temp\smoke_ui.png
+```
+
+### Architecture
+
+```
+TNIkea/
+├─ App.xaml(.cs)        Point d'entrée, options --test-export / --smoke-test
+├─ MainWindow.xaml(.cs) Hôte WPF : WebView2 (hôte virtuel tnikea.local), messages JS ⇄ C#, boîtes d'enregistrement
+├─ CadExporter.cs       Moteur géométrique : plan JSON → triangles → STL / STEP AP214 / Fusion .py / OBJ / ZIP
+└─ Assets/
+   ├─ index.html, styles.css   Interface (charte TN v2)
+   ├─ app.js                   Logique : catalogue, étapes, paramètres, nomenclature, exports
+   ├─ bygga-catalog.js         Catalogue des modèles et types paramétriques
+   ├─ bygga-stage.js           Rendu 3D
+   └─ bygga-runtime.js         Runtime des modules, calcul des rotations, rendu de la quincaillerie
+```
+
+L'interface web envoie des messages `export_stl`, `export_step`, `export_fusion_py`, `export_obj`,
+`export_pack_zip`, `export_bom_csv` avec le plan courant ; `CadExporter` reconstruit la géométrie exacte
+(même ordre de rotations d'Euler que la scène 3D) et écrit le fichier.
+
+### Avertissement
+
+TNIkea est un projet personnel indépendant. Il n'est **ni affilié à, ni approuvé, ni sponsorisé par
+Inter IKEA Systems B.V.** ou toute société liée. Les noms de produits sont des marques de leurs
+propriétaires respectifs et ne servent qu'à identifier les modèles de meubles. La géométrie générée est
+une approximation : vérifiez toujours les cotes avant toute découpe ou fabrication.
+
+---
+
+<p align="center"><sub>© 2026 TechNapa</sub></p>
