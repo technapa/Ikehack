@@ -917,7 +917,7 @@ namespace TNIkea
             sb.AppendLine("ISO-10303-21;");
             sb.AppendLine("HEADER;");
             sb.AppendLine("FILE_DESCRIPTION(('TNIkea Multi-Body B-Rep CAD Solid Export - Modifiable in Autodesk Fusion 360'),'2;1');");
-            sb.AppendLine($"FILE_NAME('{Path.GetFileName(filePath)}','{timestamp}',('TNIkea'),('TechNapa'),'TNIkea STEP AP214 Solid Kernel','TNIkea 1.0','');");
+            sb.AppendLine($"FILE_NAME('{StepStr(Path.GetFileName(filePath))}','{timestamp}',('TNIkea'),('TechNapa'),'TNIkea STEP AP214 Solid Kernel','TNIkea 1.0','');");
             sb.AppendLine("FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));");
             sb.AppendLine("ENDSEC;");
             sb.AppendLine("DATA;");
@@ -1177,7 +1177,7 @@ namespace TNIkea
         public static void WriteFusion360PythonScript(string filePath, PlanData plan, ExportOptions opts)
         {
             var sb = new StringBuilder(65536);
-            string modelTitle = $"{plan.Name} — {plan.Variant}".Replace("'", "\\'");
+            string modelTitle = PyStr($"{plan.Name} — {plan.Variant}");
             var partMap = plan.Parts.ToDictionary(p => p.Id, p => p);
 
             // Compute Z-up shift so model sits on XY plane (Z=0) in Fusion 360
@@ -1199,7 +1199,7 @@ namespace TNIkea
 
             sb.AppendLine("# -*- coding: utf-8 -*-");
             sb.AppendLine("# =============================================================================");
-            sb.AppendLine($"# TNIkea — Script Parametrique Autodesk Fusion 360 pour : {plan.Name} ({plan.Variant})");
+            sb.AppendLine($"# TNIkea — Script Parametrique Autodesk Fusion 360 pour : {OneLine(plan.Name)} ({OneLine(plan.Variant)})");
             sb.AppendLine("# Execution dans Fusion 360 : Onglet UTILITAIRES -> Scripts et complements (Shift+S)");
             sb.AppendLine("# Ce script cree les Parametres Utilisateur (fx) et construit chaque panneau");
             sb.AppendLine("# sous forme de Composant 3D modifiable avec Esquisses, Extrusions et Percages.");
@@ -1330,7 +1330,7 @@ namespace TNIkea
             File.WriteAllText(mtlPath, mtlSb.ToString(), new UTF8Encoding(false));
 
             var sb = new StringBuilder(tris.Count * 120);
-            sb.AppendLine($"# TNIkea Multi-Object OBJ Export: {plan.Name} {plan.Variant}");
+            sb.AppendLine($"# TNIkea Multi-Object OBJ Export: {OneLine(plan.Name)} {OneLine(plan.Variant)}");
             sb.AppendLine($"mtllib {mtlName}");
 
             int vIdx = 1;
@@ -1424,6 +1424,31 @@ namespace TNIkea
         }
 
         private static string F(double v) => v.ToString("0.###", Inv);
+
+        // Texte placé dans une chaîne Python entre apostrophes : échappe \ et ', sur une seule ligne.
+        private static string PyStr(string? s)
+        {
+            var sb = new StringBuilder();
+            foreach (char c in OneLine(s))
+            {
+                if (c == '\\' || c == '\'') sb.Append('\\');
+                sb.Append(c);
+            }
+            return sb.ToString();
+        }
+
+        // Texte sur une seule ligne (commentaires) : tout caractère de contrôle ou séparateur de ligne devient une espace.
+        private static string OneLine(string? s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            var sb = new StringBuilder(s.Length);
+            foreach (char c in s)
+                sb.Append(char.IsControl(c) || c == (char)0x2028 || c == (char)0x2029 ? ' ' : c);
+            return sb.ToString();
+        }
+
+        // Chaîne STEP (ISO 10303-21) : l'apostrophe est doublée.
+        private static string StepStr(string? s) => OneLine(s).Replace("'", "''");
 
         public static void RunSelfTest(string outDir)
         {
