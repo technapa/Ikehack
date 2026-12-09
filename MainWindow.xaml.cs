@@ -15,6 +15,20 @@ namespace TNIkea
     {
         private readonly string _defaultExportsDir = @"C:\App\TNIkea\Exports";
 
+        // Seule origine autorisée à piloter le pont C# (page locale servie par SetVirtualHostNameToFolderMapping).
+        private const string AppOrigin = "https://tnikea.local/";
+
+        // Dernier fichier réellement écrit par l'appli : seul chemin accepté par « open_file_location ».
+        private string? _lastExportPath;
+
+        // Bornes côté C# (les curseurs de la page restent dans ces plages).
+        private const double MinScale = 0.01, MaxScale = 1.0;
+        private const int MaxPlanElements = 20000;
+        private const double MaxPartSizeMm = 20000;
+
+        private static bool IsAppUri(string? uri) =>
+            uri != null && uri.StartsWith(AppOrigin, StringComparison.OrdinalIgnoreCase);
+
         public MainWindow()
         {
             InitializeComponent();
@@ -52,6 +66,11 @@ namespace TNIkea
                     assetsDir,
                     CoreWebView2HostResourceAccessKind.Allow
                 );
+
+                // La WebView ne quitte jamais la page locale de l'appli.
+                WebView.CoreWebView2.NavigationStarting += (s, a) => { if (!IsAppUri(a.Uri)) a.Cancel = true; };
+                WebView.CoreWebView2.FrameNavigationStarting += (s, a) => { if (!IsAppUri(a.Uri)) a.Cancel = true; };
+                WebView.CoreWebView2.NewWindowRequested += (s, a) => a.Handled = true;
 
                 WebView.CoreWebView2.WebMessageReceived += CoreWebView2_WebMessageReceived;
                 WebView.CoreWebView2.NavigationCompleted += CoreWebView2_NavigationCompleted;
@@ -106,6 +125,8 @@ namespace TNIkea
 
         private void CoreWebView2_WebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
         {
+            if (!IsAppUri(e.Source)) return;
+
             try
             {
                 string json = e.WebMessageAsJson;
@@ -137,7 +158,10 @@ namespace TNIkea
                         if (root.TryGetProperty("path", out var pathProp))
                         {
                             string? targetPath = pathProp.GetString();
-                            if (!string.IsNullOrWhiteSpace(targetPath) && File.Exists(targetPath))
+                            if (!string.IsNullOrWhiteSpace(targetPath)
+                                && _lastExportPath != null
+                                && string.Equals(Path.GetFullPath(targetPath), _lastExportPath, StringComparison.OrdinalIgnoreCase)
+                                && File.Exists(targetPath))
                             {
                                 Process.Start(new ProcessStartInfo
                                 {
@@ -184,6 +208,13 @@ namespace TNIkea
                 ZUpOrientation = !root.TryGetProperty("zUp", out var zup) || zup.ValueKind != JsonValueKind.False,
                 OnlyPartRef = root.TryGetProperty("onlyPartId", out var op) && op.ValueKind == JsonValueKind.String ? op.GetString() : null
             };
+
+            string? limitError = CheckPlanLimits(plan, options.Scale);
+            if (limitError != null)
+            {
+                SendToast("error", limitError, null);
+                return;
+            }
 
             bool quickExport = root.TryGetProperty("quick", out var qProp) && qProp.ValueKind == JsonValueKind.True;
 
@@ -332,6 +363,8 @@ namespace TNIkea
 
         private void SendToast(string status, string message, string? filePath)
         {
+            if (status == "success" && !string.IsNullOrWhiteSpace(filePath))
+                _lastExportPath = Path.GetFullPath(filePath);
             if (WebView?.CoreWebView2 == null) return;
             var payload = JsonSerializer.Serialize(new
             {
@@ -341,6 +374,24 @@ namespace TNIkea
                 filePath
             });
             WebView.CoreWebView2.PostWebMessageAsJson(payload);
+        }
+
+        // Revérifie côté C# ce que les curseurs de la page garantissent déjà (évite gel de l'appli ou fichier géant).
+        private static string? CheckPlanLimits(PlanData plan, double scale)
+        {
+            if (double.IsNaN(scale) || scale < MinScale || scale > MaxScale)
+                return "Échelle d'export hors limites.";
+            if (plan.Parts.Count + plan.Hardware.Count + plan.Items.Count > MaxPlanElements)
+                return "Modèle trop complexe pour être exporté.";
+            foreach (var p in plan.Parts)
+            {
+                foreach (double v in p.Size)
+                    if (double.IsNaN(v) || double.IsInfinity(v) || Math.Abs(v) > MaxPartSizeMm)
+                        return "Dimensions de pièce hors limites.";
+                if (p.Qty < 0 || p.Qty > MaxPlanElements)
+                    return "Quantité de pièces hors limites.";
+            }
+            return null;
         }
 
         private static string SanitizeFileName(string name)
