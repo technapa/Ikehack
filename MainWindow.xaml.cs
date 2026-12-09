@@ -53,7 +53,11 @@ namespace TNIkea
 
                 WebView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
                 WebView.CoreWebView2.Settings.IsStatusBarEnabled = false;
+#if DEBUG
                 WebView.CoreWebView2.Settings.AreDevToolsEnabled = true;
+#else
+                WebView.CoreWebView2.Settings.AreDevToolsEnabled = false;
+#endif
 
                 string assetsDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets");
                 if (!Directory.Exists(assetsDir))
