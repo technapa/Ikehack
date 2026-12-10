@@ -8,7 +8,7 @@ reporting instead: **Security** tab → **Report a vulnerability** on this repos
 Merci de ne pas ouvrir de ticket public pour un problème de sécurité. Utilisez le
 signalement privé de GitHub : onglet **Security** → **Report a vulnerability**.
 
-Please include the TNIkea version, the steps to reproduce and, if possible, the
+Please include the Ikehack version, the steps to reproduce and, if possible, the
 file or furniture model involved. You should get a first answer within two weeks.
 
 ## Supported versions / Versions suivies

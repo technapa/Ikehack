@@ -9,14 +9,14 @@ using Microsoft.Web.WebView2.Core;
 using SaveFileDialog = Microsoft.Win32.SaveFileDialog;
 using MessageBox = System.Windows.MessageBox;
 
-namespace TNIkea
+namespace Ikehack
 {
     public partial class MainWindow : Window
     {
-        private readonly string _defaultExportsDir = @"C:\App\TNIkea\Exports";
+        private readonly string _defaultExportsDir = @"C:\App\Ikehack\Exports";
 
         // Seule origine autorisée à piloter le pont C# (page locale servie par SetVirtualHostNameToFolderMapping).
-        private const string AppOrigin = "https://tnikea.local/";
+        private const string AppOrigin = "https://ikehack.local/";
 
         // Dernier fichier réellement écrit par l'appli : seul chemin accepté par « open_file_location ».
         private string? _lastExportPath;
@@ -43,7 +43,7 @@ namespace TNIkea
 
                 string userDataFolder = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "TNIkea",
+                    "Ikehack",
                     "WebView2"
                 );
                 Directory.CreateDirectory(userDataFolder);
@@ -66,7 +66,7 @@ namespace TNIkea
                 }
 
                 WebView.CoreWebView2.SetVirtualHostNameToFolderMapping(
-                    "tnikea.local",
+                    "ikehack.local",
                     assetsDir,
                     CoreWebView2HostResourceAccessKind.Allow
                 );
@@ -78,13 +78,13 @@ namespace TNIkea
 
                 WebView.CoreWebView2.WebMessageReceived += CoreWebView2_WebMessageReceived;
                 WebView.CoreWebView2.NavigationCompleted += CoreWebView2_NavigationCompleted;
-                WebView.CoreWebView2.Navigate("https://tnikea.local/index.html");
+                WebView.CoreWebView2.Navigate("https://ikehack.local/index.html");
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
                     "Erreur lors de l'initialisation du moteur graphique 3D WebView2 :\n" + ex.Message,
-                    "TNIkea — Erreur d'initialisation",
+                    "Ikehack — Erreur d'initialisation",
                     MessageBoxButton.OK,
                     MessageBoxImage.Error
                 );
@@ -409,7 +409,7 @@ namespace TNIkea
                     sb.Append('_');
             }
             string res = sb.ToString().Trim('_');
-            return string.IsNullOrEmpty(res) ? "Modele_TNIkea" : res;
+            return string.IsNullOrEmpty(res) ? "Modele_Ikehack" : res;
         }
     }
 }

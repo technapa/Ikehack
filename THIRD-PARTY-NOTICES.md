@@ -1,7 +1,7 @@
 # Third-party components / Composants tiers
 
-TNIkea ships the following third-party code. Each component keeps its own license.
-TNIkea embarque le code tiers suivant ; chaque composant garde sa propre licence.
+Ikehack ships the following third-party code. Each component keeps its own license.
+Ikehack embarque le code tiers suivant ; chaque composant garde sa propre licence.
 
 | Component | Version | Where | License | Source |
 |---|---|---|---|---|
@@ -15,12 +15,12 @@ them, start from the upstream repository above.
 
 ## Trademarks / Marques
 
-TNIkea is an independent, unofficial project. It is not affiliated with, sponsored or
+Ikehack is an independent, unofficial project. It is not affiliated with, sponsored or
 endorsed by Inter IKEA Systems B.V. or any IKEA company. IKEA and IKEA product names
 (KALLAX, BILLY, MALM…) are trademarks of Inter IKEA Systems B.V., used here only to say
 which product a model corresponds to. None of the licenses above grants any right in them.
 
-TNIkea est un projet indépendant et non officiel, sans lien avec Inter IKEA Systems B.V.
+Ikehack est un projet indépendant et non officiel, sans lien avec Inter IKEA Systems B.V.
 ni aucune société IKEA. IKEA et les noms de produits IKEA sont des marques d'Inter IKEA
 Systems B.V., citées uniquement pour indiquer à quel produit correspond un modèle.
 

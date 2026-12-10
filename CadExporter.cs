@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 
-namespace TNIkea
+namespace Ikehack
 {
     public struct Vec3
     {
@@ -878,7 +878,7 @@ namespace TNIkea
             using var fs = new FileStream(filePath, FileMode.Create, FileAccess.Write, FileShare.None);
             using var bw = new BinaryWriter(fs);
 
-            string hdrText = $"TNIkea Binary STL | {plan.Name} {plan.Variant} | Scale={opts.Scale.ToString(Inv)} | Units=mm";
+            string hdrText = $"Ikehack Binary STL | {plan.Name} {plan.Variant} | Scale={opts.Scale.ToString(Inv)} | Units=mm";
             byte[] hdr = new byte[80];
             byte[] strBytes = Encoding.ASCII.GetBytes(hdrText);
             Array.Copy(strBytes, hdr, Math.Min(strBytes.Length, 80));
@@ -916,8 +916,8 @@ namespace TNIkea
 
             sb.AppendLine("ISO-10303-21;");
             sb.AppendLine("HEADER;");
-            sb.AppendLine("FILE_DESCRIPTION(('TNIkea Multi-Body B-Rep CAD Solid Export - Modifiable in Autodesk Fusion 360'),'2;1');");
-            sb.AppendLine($"FILE_NAME('{StepStr(Path.GetFileName(filePath))}','{timestamp}',('TNIkea'),('TechNapa'),'TNIkea STEP AP214 Solid Kernel','TNIkea 1.0','');");
+            sb.AppendLine("FILE_DESCRIPTION(('Ikehack Multi-Body B-Rep CAD Solid Export - Modifiable in Autodesk Fusion 360'),'2;1');");
+            sb.AppendLine($"FILE_NAME('{StepStr(Path.GetFileName(filePath))}','{timestamp}',('Ikehack'),('TechNapa'),'Ikehack STEP AP214 Solid Kernel','Ikehack 1.0','');");
             sb.AppendLine("FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));");
             sb.AppendLine("ENDSEC;");
             sb.AppendLine("DATA;");
@@ -1199,7 +1199,7 @@ namespace TNIkea
 
             sb.AppendLine("# -*- coding: utf-8 -*-");
             sb.AppendLine("# =============================================================================");
-            sb.AppendLine($"# TNIkea — Script Parametrique Autodesk Fusion 360 pour : {OneLine(plan.Name)} ({OneLine(plan.Variant)})");
+            sb.AppendLine($"# Ikehack — Script Parametrique Autodesk Fusion 360 pour : {OneLine(plan.Name)} ({OneLine(plan.Variant)})");
             sb.AppendLine("# Execution dans Fusion 360 : Onglet UTILITAIRES -> Scripts et complements (Shift+S)");
             sb.AppendLine("# Ce script cree les Parametres Utilisateur (fx) et construit chaque panneau");
             sb.AppendLine("# sous forme de Composant 3D modifiable avec Esquisses, Extrusions et Percages.");
@@ -1321,7 +1321,7 @@ namespace TNIkea
             string mtlName = Path.GetFileName(mtlPath);
 
             var mtlSb = new StringBuilder();
-            mtlSb.AppendLine("# TNIkea Materials");
+            mtlSb.AppendLine("# Ikehack Materials");
             mtlSb.AppendLine("newmtl mat_board\nKd 0.95 0.96 0.97\nKs 0.1 0.1 0.1\n");
             mtlSb.AppendLine("newmtl mat_wood\nKd 0.88 0.78 0.62\nKs 0.1 0.1 0.1\n");
             mtlSb.AppendLine("newmtl mat_metal\nKd 0.75 0.78 0.82\nKs 0.4 0.4 0.4\n");
@@ -1330,7 +1330,7 @@ namespace TNIkea
             File.WriteAllText(mtlPath, mtlSb.ToString(), new UTF8Encoding(false));
 
             var sb = new StringBuilder(tris.Count * 120);
-            sb.AppendLine($"# TNIkea Multi-Object OBJ Export: {OneLine(plan.Name)} {OneLine(plan.Variant)}");
+            sb.AppendLine($"# Ikehack Multi-Object OBJ Export: {OneLine(plan.Name)} {OneLine(plan.Variant)}");
             sb.AppendLine($"mtllib {mtlName}");
 
             int vIdx = 1;
@@ -1361,7 +1361,7 @@ namespace TNIkea
         // 5. Write Complete Parts Pack (.ZIP) containing Assembled STL + Individual Flat-Laid Part STLs + STEP AP214 + Fusion 360 Script + BOM CSV
         public static void WritePartsZipPackage(string zipPath, PlanData plan, ExportOptions opts)
         {
-            string tempDir = Path.Combine(Path.GetTempPath(), "TNIkea_Export_" + Guid.NewGuid().ToString("N"));
+            string tempDir = Path.Combine(Path.GetTempPath(), "Ikehack_Export_" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(tempDir);
             try
             {
