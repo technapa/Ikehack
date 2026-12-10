@@ -15,19 +15,10 @@ namespace Ikehack
     {
         private readonly string _defaultExportsDir = @"C:\App\Ikehack\Exports";
 
-        // Seule origine autorisée à piloter le pont C# (page locale servie par SetVirtualHostNameToFolderMapping).
-        private const string AppOrigin = "https://ikehack.local/";
-
         // Dernier fichier réellement écrit par l'appli : seul chemin accepté par « open_file_location ».
         private string? _lastExportPath;
 
-        // Bornes côté C# (les curseurs de la page restent dans ces plages).
-        private const double MinScale = 0.01, MaxScale = 1.0;
-        private const int MaxPlanElements = 20000;
-        private const double MaxPartSizeMm = 20000;
-
-        private static bool IsAppUri(string? uri) =>
-            uri != null && uri.StartsWith(AppOrigin, StringComparison.OrdinalIgnoreCase);
+        private static bool IsAppUri(string? uri) => SecurityGuards.IsAppUri(uri);
 
         public MainWindow()
         {
@@ -53,11 +44,7 @@ namespace Ikehack
 
                 WebView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
                 WebView.CoreWebView2.Settings.IsStatusBarEnabled = false;
-#if DEBUG
-                WebView.CoreWebView2.Settings.AreDevToolsEnabled = true;
-#else
-                WebView.CoreWebView2.Settings.AreDevToolsEnabled = false;
-#endif
+                WebView.CoreWebView2.Settings.AreDevToolsEnabled = SecurityGuards.DevToolsEnabled;
 
                 string assetsDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets");
                 if (!Directory.Exists(assetsDir))
@@ -66,7 +53,7 @@ namespace Ikehack
                 }
 
                 WebView.CoreWebView2.SetVirtualHostNameToFolderMapping(
-                    "ikehack.local",
+                    SecurityGuards.AppHost,
                     assetsDir,
                     CoreWebView2HostResourceAccessKind.Allow
                 );
@@ -78,7 +65,7 @@ namespace Ikehack
 
                 WebView.CoreWebView2.WebMessageReceived += CoreWebView2_WebMessageReceived;
                 WebView.CoreWebView2.NavigationCompleted += CoreWebView2_NavigationCompleted;
-                WebView.CoreWebView2.Navigate("https://ikehack.local/index.html");
+                WebView.CoreWebView2.Navigate(SecurityGuards.AppOrigin + "index.html");
             }
             catch (Exception ex)
             {
@@ -162,9 +149,7 @@ namespace Ikehack
                         if (root.TryGetProperty("path", out var pathProp))
                         {
                             string? targetPath = pathProp.GetString();
-                            if (!string.IsNullOrWhiteSpace(targetPath)
-                                && _lastExportPath != null
-                                && string.Equals(Path.GetFullPath(targetPath), _lastExportPath, StringComparison.OrdinalIgnoreCase)
+                            if (SecurityGuards.IsAllowedRevealPath(targetPath, _lastExportPath)
                                 && File.Exists(targetPath))
                             {
                                 Process.Start(new ProcessStartInfo
@@ -213,7 +198,7 @@ namespace Ikehack
                 OnlyPartRef = root.TryGetProperty("onlyPartId", out var op) && op.ValueKind == JsonValueKind.String ? op.GetString() : null
             };
 
-            string? limitError = CheckPlanLimits(plan, options.Scale);
+            string? limitError = SecurityGuards.CheckPlanLimits(plan, options.Scale);
             if (limitError != null)
             {
                 SendToast("error", limitError, null);
@@ -378,24 +363,6 @@ namespace Ikehack
                 filePath
             });
             WebView.CoreWebView2.PostWebMessageAsJson(payload);
-        }
-
-        // Revérifie côté C# ce que les curseurs de la page garantissent déjà (évite gel de l'appli ou fichier géant).
-        private static string? CheckPlanLimits(PlanData plan, double scale)
-        {
-            if (double.IsNaN(scale) || scale < MinScale || scale > MaxScale)
-                return "Échelle d'export hors limites.";
-            if (plan.Parts.Count + plan.Hardware.Count + plan.Items.Count > MaxPlanElements)
-                return "Modèle trop complexe pour être exporté.";
-            foreach (var p in plan.Parts)
-            {
-                foreach (double v in p.Size)
-                    if (double.IsNaN(v) || double.IsInfinity(v) || Math.Abs(v) > MaxPartSizeMm)
-                        return "Dimensions de pièce hors limites.";
-                if (p.Qty < 0 || p.Qty > MaxPlanElements)
-                    return "Quantité de pièces hors limites.";
-            }
-            return null;
         }
 
         private static string SanitizeFileName(string name)

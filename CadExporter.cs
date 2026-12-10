@@ -1426,7 +1426,7 @@ namespace Ikehack
         private static string F(double v) => v.ToString("0.###", Inv);
 
         // Texte placé dans une chaîne Python entre apostrophes : échappe \ et ', sur une seule ligne.
-        private static string PyStr(string? s)
+        internal static string PyStr(string? s)
         {
             var sb = new StringBuilder();
             foreach (char c in OneLine(s))
@@ -1438,7 +1438,7 @@ namespace Ikehack
         }
 
         // Texte sur une seule ligne (commentaires) : tout caractère de contrôle ou séparateur de ligne devient une espace.
-        private static string OneLine(string? s)
+        internal static string OneLine(string? s)
         {
             if (string.IsNullOrEmpty(s)) return "";
             var sb = new StringBuilder(s.Length);
@@ -1448,7 +1448,7 @@ namespace Ikehack
         }
 
         // Chaîne STEP (ISO 10303-21) : l'apostrophe est doublée.
-        private static string StepStr(string? s) => OneLine(s).Replace("'", "''");
+        internal static string StepStr(string? s) => OneLine(s).Replace("'", "''");
 
         public static void RunSelfTest(string outDir)
         {
