@@ -32,6 +32,23 @@ public class RepositoryDocsTests
         Assert.DoesNotContain("tnikea", readme, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// L'ancien nom TNIkea ne doit plus apparaître dans le code livré avec l'appli
+    /// (sources C#, projet et fichiers Assets copiés dans le zip de la release).
+    [Fact]
+    public void Shipped_files_do_not_mention_the_old_name()
+    {
+        var files = Directory.GetFiles(Path.Combine(Root, "Assets"), "*", SearchOption.AllDirectories)
+            .Concat(Directory.GetFiles(Root, "*.cs"))
+            .Concat(Directory.GetFiles(Root, "*.xaml"))
+            .Concat(Directory.GetFiles(Root, "*.csproj"))
+            .Where(f => !f.EndsWith(".ico", StringComparison.OrdinalIgnoreCase) && !f.EndsWith(".png", StringComparison.OrdinalIgnoreCase));
+
+        var offenders = files.Where(f => File.ReadAllText(f).Contains("tnikea", StringComparison.OrdinalIgnoreCase))
+            .Select(f => Path.GetRelativePath(Root, f))
+            .ToList();
+        Assert.True(offenders.Count == 0, "Ancien nom TNIkea trouvé dans : " + string.Join(", ", offenders));
+    }
+
     [Theory]
     [InlineData("LICENSE")]
     [InlineData("THIRD-PARTY-NOTICES.md")]
