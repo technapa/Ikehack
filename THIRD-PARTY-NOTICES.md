@@ -1,0 +1,83 @@
+# Third-party components / Composants tiers
+
+TNIkea ships the following third-party code. Each component keeps its own license.
+TNIkea embarque le code tiers suivant ; chaque composant garde sa propre licence.
+
+| Component | Version | Where | License | Source |
+|---|---|---|---|---|
+| Bygga (builder, catalog, stage, runtime) | built bundle from usebygga.com, upstream commit of 2026-10-29 or earlier | `Assets/bygga-*.js` | MIT | https://github.com/Nutlope/bygga |
+| three.js (bundled inside `bygga-stage.js` / `bygga-builder.js`) | r186 (`three` ^0.186.1) | `Assets/bygga-stage.js`, `Assets/bygga-builder.js` | MIT | https://github.com/mrdoob/three.js |
+| Microsoft.Web.WebView2 (NuGet) | 1.0.2903.40 | `WebView2Loader.dll`, `Microsoft.Web.WebView2.*.dll` | Microsoft WebView2 SDK license (BSD-style, redistributable) | https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40/License |
+| Microsoft .NET 8 runtime (self-contained builds only) | 8.x | publish folder | MIT | https://github.com/dotnet/runtime |
+
+The Bygga bundles are minified build output, not the upstream sources. To review or update
+them, start from the upstream repository above.
+
+## Trademarks / Marques
+
+TNIkea is an independent, unofficial project. It is not affiliated with, sponsored or
+endorsed by Inter IKEA Systems B.V. or any IKEA company. IKEA and IKEA product names
+(KALLAX, BILLY, MALM…) are trademarks of Inter IKEA Systems B.V., used here only to say
+which product a model corresponds to. None of the licenses above grants any right in them.
+
+TNIkea est un projet indépendant et non officiel, sans lien avec Inter IKEA Systems B.V.
+ni aucune société IKEA. IKEA et les noms de produits IKEA sont des marques d'Inter IKEA
+Systems B.V., citées uniquement pour indiquer à quel produit correspond un modèle.
+
+Bygga's own notice: "The MIT license in LICENSE covers Bygga's own code, drawings and
+voice clips. It grants no rights in anyone else's trademarks." Catalog rows (names,
+product types and sizes) are derived from IKEA's public listings.
+
+---
+
+## Bygga — MIT License
+
+```
+MIT License
+
+Copyright (c) 2026 Bygga contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## three.js — MIT License
+
+```
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
