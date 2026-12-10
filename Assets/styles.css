@@ -1345,3 +1345,22 @@ input, select, button, textarea {
   border-radius: 3px;
   background: rgba(255, 255, 255, 0.2);
 }
+
+/* ==================== THÈME SOMBRE : ZONE 3D ====================
+   Le moteur Bygga dessine des traits noirs sur des faces blanches, sur fond transparent.
+   En thème sombre, on assombrit le fond et on inverse le rendu (puis on corrige la teinte)
+   pour obtenir des faces sombres et des traits clairs, toujours lisibles. */
+[data-theme="dark"] .stage-wrapper {
+  background: radial-gradient(circle at 50% 45%, #262c35 0%, #171a20 100%);
+}
+
+[data-theme="dark"] .stage-grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(230, 235, 242, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 235, 242, 0.05) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .stage-canvas,
+[data-theme="dark"] .stage-callout canvas {
+  filter: invert(0.9) hue-rotate(180deg);
+}

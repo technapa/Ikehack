@@ -161,6 +161,15 @@ namespace Ikehack
                             }
                         }
                         break;
+                    case "set_theme":
+                        if (WindowTheme.ParseSetTheme(root) is bool dark)
+                        {
+                            WindowTheme.Apply(this, dark);
+                            WebView.DefaultBackgroundColor = dark
+                                ? System.Drawing.Color.FromArgb(0x16, 0x19, 0x1E)
+                                : System.Drawing.Color.FromArgb(0xEE, 0xF1, 0xF5);
+                        }
+                        break;
                     case "open_exports_folder":
                         Directory.CreateDirectory(_defaultExportsDir);
                         Process.Start(new ProcessStartInfo

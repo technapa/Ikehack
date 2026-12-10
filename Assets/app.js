@@ -743,6 +743,10 @@
       const isDark = html.getAttribute("data-theme") === "dark";
       html.setAttribute("data-theme", isDark ? "light" : "dark");
       document.getElementById("theme-label").textContent = isDark ? "Thème Sombre" : "Thème Clair";
+      // La fenêtre Windows (barre de titre, fond) suit le thème de la page.
+      if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.postMessage({ action: "set_theme", dark: !isDark });
+      }
     });
 
     document.getElementById("rbtn-new-custom").addEventListener("click", () => {
