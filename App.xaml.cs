@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Windows;
 
-namespace TNIkea
+namespace Ikehack
 {
     public partial class App : System.Windows.Application
     {
@@ -33,7 +33,7 @@ namespace TNIkea
             {
                 SmokeTestScreenshotPath = e.Args.Length > 1
                     ? e.Args[1]
-                    : Path.Combine(@"C:\App\TNIkea\Exports", "smoke_ui.png");
+                    : Path.Combine(@"C:\App\Ikehack\Exports", "smoke_ui.png");
             }
 
             var mainWindow = new MainWindow();

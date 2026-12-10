@@ -8,11 +8,11 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
-    <AssemblyName>TNIkea</AssemblyName>
-    <RootNamespace>TNIkea</RootNamespace>
+    <AssemblyName>Ikehack</AssemblyName>
+    <RootNamespace>Ikehack</RootNamespace>
     <Version>1.0.0</Version>
     <Company>TechNapa</Company>
-    <Product>TNIkea — Studio 3D IKEA &amp; Export CAO (STL / Fusion 360)</Product>
+    <Product>Ikehack — Studio 3D &amp; export CAO pour meubles IKEA (non officiel)</Product>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 

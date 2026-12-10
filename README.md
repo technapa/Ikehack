@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Assets/icon.png" width="96" alt="TNIkea icon" />
+  <img src="Assets/icon.png" width="96" alt="Ikehack icon" />
 </p>
 
-<h1 align="center">TNIkea</h1>
+<h1 align="center">Ikehack</h1>
 
 <p align="center">
   <b>Studio 3D & CAD export for flat-pack furniture — STL · STEP · Fusion 360 · OBJ</b><br/>
@@ -20,7 +20,7 @@
   <a href="#-english">🇬🇧 English</a> · <a href="#-français">🇫🇷 Français</a>
 </p>
 
-![TNIkea screenshot](docs/antigravity/artefacts/85c31cf8/tnikea_live_screenshot.png)
+![Ikehack screenshot](docs/antigravity/artefacts/85c31cf8/tnikea_live_screenshot.png)
 
 ---
 
@@ -28,7 +28,7 @@
 
 ### Overview
 
-**TNIkea** is a standalone Windows desktop app that turns well-known flat-pack furniture models into
+**Ikehack** is a standalone Windows desktop app that turns well-known flat-pack furniture models into
 **interactive step-by-step 3D assembly guides** and **CAD-ready files**. Pick a model from the catalog
 (or type an article code), resize it parametrically, walk through the assembly steps, then export the
 whole piece — or a single panel — to STL for 3D printing, STEP for CAD, a Fusion 360 Python script for a
@@ -61,15 +61,15 @@ Everything runs locally: no account, no network service, no telemetry.
 
 ### Installation
 
-1. Download `TNIkea-v1.0.0-win-x64.zip` from the **Releases** page.
-2. Extract it anywhere (e.g. `C:\App\TNIkea\`).
-3. Run `TNIkea.exe`.
+1. Download `Ikehack-v1.0.0-win-x64.zip` from the **Releases** page.
+2. Extract it anywhere (e.g. `C:\App\Ikehack\`).
+3. Run `Ikehack.exe`.
 
 **Requirements:** Windows 10/11 x64 and the
 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 (already installed on Windows 11). The release build is self-contained: no .NET install needed.
 
-Exports are written to `C:\App\TNIkea\Exports\` by default (a save dialog lets you choose another place).
+Exports are written to `C:\App\Ikehack\Exports\` by default (a save dialog lets you choose another place).
 
 ### Using the exports
 
@@ -83,8 +83,8 @@ Exports are written to `C:\App\TNIkea\Exports\` by default (a save dialog lets y
 ### Build from source
 
 ```powershell
-git clone https://github.com/technapa/TNIkea.git
-cd TNIkea
+git clone https://github.com/technapa/Ikehack.git
+cd Ikehack
 dotnet build -c Release
 dotnet run
 ```
@@ -99,18 +99,18 @@ Built-in checks:
 
 ```powershell
 # Writes STL / STEP / Fusion / OBJ / ZIP sample files from a KALLAX 2x2 test plan
-TNIkea.exe --test-export C:\Temp\TNIkeaTest
+Ikehack.exe --test-export C:\Temp\IkehackTest
 
 # Starts the UI, triggers the quick exports and saves a screenshot, then quits
-TNIkea.exe --smoke-test C:\Temp\smoke_ui.png
+Ikehack.exe --smoke-test C:\Temp\smoke_ui.png
 ```
 
 ### Architecture
 
 ```
-TNIkea/
+Ikehack/
 ├─ App.xaml(.cs)        Entry point, --test-export / --smoke-test switches
-├─ MainWindow.xaml(.cs) WPF host: WebView2 (virtual host tnikea.local), JS ⇄ C# messages, save dialogs
+├─ MainWindow.xaml(.cs) WPF host: WebView2 (virtual host ikehack.local), JS ⇄ C# messages, save dialogs
 ├─ CadExporter.cs       Geometry engine: plan JSON → triangles → STL / STEP AP214 / Fusion .py / OBJ / ZIP
 └─ Assets/
    ├─ index.html, styles.css   UI (TN v2 style)
@@ -126,7 +126,7 @@ The web UI posts messages such as `export_stl`, `export_step`, `export_fusion_py
 
 ### Disclaimer
 
-TNIkea is an independent personal project. It is **not affiliated with, endorsed by or sponsored by
+Ikehack is an independent personal project. It is **not affiliated with, endorsed by or sponsored by
 Inter IKEA Systems B.V.** or any related company. Product names are trademarks of their respective
 owners and are used only to identify the furniture models. Generated geometry is an approximation:
 always check dimensions before cutting or manufacturing anything.
@@ -137,7 +137,7 @@ always check dimensions before cutting or manufacturing anything.
 
 ### Présentation
 
-**TNIkea** est une application de bureau Windows autonome qui transforme des modèles connus de meubles
+**Ikehack** est une application de bureau Windows autonome qui transforme des modèles connus de meubles
 en kit en **notices de montage 3D interactives, pas à pas** et en **fichiers prêts pour la CAO**.
 Choisissez un modèle dans le catalogue (ou tapez un code article), redimensionnez-le, suivez les étapes
 de montage, puis exportez le meuble entier — ou un seul panneau — en STL pour l'impression 3D, en STEP
@@ -170,15 +170,15 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 
 ### Installation
 
-1. Téléchargez `TNIkea-v1.0.0-win-x64.zip` depuis la page **Releases**.
-2. Décompressez-le où vous voulez (ex. `C:\App\TNIkea\`).
-3. Lancez `TNIkea.exe`.
+1. Téléchargez `Ikehack-v1.0.0-win-x64.zip` depuis la page **Releases**.
+2. Décompressez-le où vous voulez (ex. `C:\App\Ikehack\`).
+3. Lancez `Ikehack.exe`.
 
 **Prérequis :** Windows 10/11 x64 et le
 [runtime Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)
 (déjà présent sous Windows 11). La version publiée est autonome : aucune installation de .NET n'est nécessaire.
 
-Les exports sont enregistrés par défaut dans `C:\App\TNIkea\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
+Les exports sont enregistrés par défaut dans `C:\App\Ikehack\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
 
 ### Utiliser les exports
 
@@ -192,8 +192,8 @@ Les exports sont enregistrés par défaut dans `C:\App\TNIkea\Exports\` (une bo�
 ### Compiler depuis les sources
 
 ```powershell
-git clone https://github.com/technapa/TNIkea.git
-cd TNIkea
+git clone https://github.com/technapa/Ikehack.git
+cd Ikehack
 dotnet build -c Release
 dotnet run
 ```
@@ -208,18 +208,18 @@ Vérifications intégrées :
 
 ```powershell
 # Écrit des fichiers STL / STEP / Fusion / OBJ / ZIP d'exemple à partir d'un KALLAX 2x2 de test
-TNIkea.exe --test-export C:\Temp\TNIkeaTest
+Ikehack.exe --test-export C:\Temp\IkehackTest
 
 # Lance l'interface, déclenche les exports rapides, enregistre une capture puis quitte
-TNIkea.exe --smoke-test C:\Temp\smoke_ui.png
+Ikehack.exe --smoke-test C:\Temp\smoke_ui.png
 ```
 
 ### Architecture
 
 ```
-TNIkea/
+Ikehack/
 ├─ App.xaml(.cs)        Point d'entrée, options --test-export / --smoke-test
-├─ MainWindow.xaml(.cs) Hôte WPF : WebView2 (hôte virtuel tnikea.local), messages JS ⇄ C#, boîtes d'enregistrement
+├─ MainWindow.xaml(.cs) Hôte WPF : WebView2 (hôte virtuel ikehack.local), messages JS ⇄ C#, boîtes d'enregistrement
 ├─ CadExporter.cs       Moteur géométrique : plan JSON → triangles → STL / STEP AP214 / Fusion .py / OBJ / ZIP
 └─ Assets/
    ├─ index.html, styles.css   Interface (charte TN v2)
@@ -235,7 +235,7 @@ L'interface web envoie des messages `export_stl`, `export_step`, `export_fusion_
 
 ### Avertissement
 
-TNIkea est un projet personnel indépendant. Il n'est **ni affilié à, ni approuvé, ni sponsorisé par
+Ikehack est un projet personnel indépendant. Il n'est **ni affilié à, ni approuvé, ni sponsorisé par
 Inter IKEA Systems B.V.** ou toute société liée. Les noms de produits sont des marques de leurs
 propriétaires respectifs et ne servent qu'à identifier les modèles de meubles. La géométrie générée est
 une approximation : vérifiez toujours les cotes avant toute découpe ou fabrication.
