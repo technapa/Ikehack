@@ -1,4 +1,4 @@
-// TNIkea — Bygga Standalone Runtime Shim & Hardware/Tool Vector Renderer
+// Ikehack — Bygga Standalone Runtime Shim & Hardware/Tool Vector Renderer
 (function () {
   "use strict";
 
