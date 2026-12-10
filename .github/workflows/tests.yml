@@ -1,0 +1,51 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Lecture seule : la vérification ne publie rien et n'a besoin d'aucun secret.
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Regression tests (${{ matrix.configuration }})
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+
+    steps:
+      # Actions épinglées sur un commit précis (chaîne d'approvisionnement).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+
+      # Versions des dépendances figées par packages.lock.json.
+      - name: Restore (locked)
+        run: dotnet restore tests/Ikehack.Tests --locked-mode
+
+      - name: Test
+        run: dotnet test tests/Ikehack.Tests -c ${{ matrix.configuration }} --no-restore --logger "trx;LogFileName=results.trx"
+
+      - name: Keep test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-${{ matrix.configuration }}
+          path: tests/Ikehack.Tests/TestResults/*.trx
+          if-no-files-found: ignore
+          retention-days: 14
