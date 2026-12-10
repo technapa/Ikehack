@@ -18,8 +18,8 @@ namespace Ikehack
                 "Le titre affiche « Ikehack », le meuble KALLAX 2 × 2 apparaît en 3D avec ses cotes, aucun message d'erreur."),
 
             new ManualTestCase("voix", "Voix française",
-                new[] { "Vérifier que le son de l'ordinateur est allumé.", "Cliquer sur « Voix FR » dans la barre d'outils." },
-                "Une voix française lit le texte de l'étape affichée en bas de l'écran."),
+                new[] { "Vérifier que le son de l'ordinateur est allumé.", "Cliquer sur « Notice Pas-à-Pas », puis sur « Voix FR » dans la barre d'outils." },
+                "L'étape affichée en bas de l'écran est en français, et une voix française la lit avec un accent naturel."),
 
             new ManualTestCase("notice", "Notice animée pas à pas",
                 new[] { "Cliquer sur « Notice Pas-à-Pas ».", "Cliquer trois fois sur « Suivant ».", "Cliquer sur « Pause », puis sur « Reprendre »." },

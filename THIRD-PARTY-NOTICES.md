@@ -6,6 +6,7 @@ Ikehack embarque le code tiers suivant ; chaque composant garde sa propre licenc
 | Component | Version | Where | License | Source |
 |---|---|---|---|---|
 | Bygga (builder, catalog, stage, runtime) | built bundle from usebygga.com, upstream commit of 2026-10-29 or earlier | `Assets/bygga-*.js` | MIT | https://github.com/Nutlope/bygga |
+| French translation of the Bygga assembly-step texts | 2026-12-10 | `Assets/i18n/steps-fr.json` | MIT (derived from Bygga's step texts; machine-translated with DeepSeek, then checked automatically) | this repository |
 | three.js (bundled inside `bygga-stage.js` / `bygga-builder.js`) | r186 (`three` ^0.186.1) | `Assets/bygga-stage.js`, `Assets/bygga-builder.js` | MIT | https://github.com/mrdoob/three.js |
 | Microsoft.Web.WebView2 (NuGet) | 1.0.2903.40 | `WebView2Loader.dll`, `Microsoft.Web.WebView2.*.dll` | Microsoft WebView2 SDK license (BSD-style, redistributable) | https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40/License |
 | Microsoft .NET 8 runtime (self-contained builds only) | 8.x | publish folder | MIT | https://github.com/dotnet/runtime |
