@@ -49,7 +49,7 @@
 
 **Ikehack** is a standalone Windows desktop app that turns well-known flat-pack furniture models into
 **interactive step-by-step 3D assembly guides** and **CAD-ready files**. Pick a model from the catalog
-(or type an article code), resize it parametrically, walk through the assembly steps, then export the
+(or type its name in the top bar), resize it parametrically, walk through the assembly steps, then export the
 whole piece — or a single panel — to STL for 3D printing, STEP for CAD, a Fusion 360 Python script for a
 fully editable model, or OBJ for rendering.
 
@@ -60,7 +60,7 @@ Everything runs locally: no account, no network service, no telemetry.
 | Area | What you get |
 |---|---|
 | **Catalog** | 2,225 catalog entries built on 18 parametric archetypes (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
-| **Article lookup** | Type an article code (e.g. `202.758.85`) or a name in the top bar to jump straight to the model. |
+| **Quick search** | Type a name or dimensions in the top bar (e.g. `KALLAX`, `BILLY 80x202`) to open the first matching model. IKEA article codes are not included (the catalog has no article numbers). |
 | **3D stage** | Real-time viewer with orbit / zoom, view reset (`R`), part isolation and an exploded “show all” mode. |
 | **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume and **French text-to-speech** narration of each step. |
 | **Parametric editing** | Width / height / depth sliders and archetype-specific options (shelves, drawer rows & columns, knobs, plinth…). Create a **custom piece** from any archetype, or reset to the original spec. |
@@ -76,7 +76,7 @@ Everything runs locally: no account, no network service, no telemetry.
 | `→` / `←` | Next / previous assembly step |
 | `R` | Reset the 3D view |
 | `Esc` | Leave part isolation |
-| `Enter` (in the code field) | Look up an article code |
+| `Enter` (in the top search field) | Open the first matching model |
 
 ### Installation
 
@@ -174,7 +174,7 @@ MIT, see [LICENSE](LICENSE). Third-party code (Bygga, three.js) keeps its own MI
 
 **Ikehack** est une application de bureau Windows autonome qui transforme des modèles connus de meubles
 en kit en **notices de montage 3D interactives, pas à pas** et en **fichiers prêts pour la CAO**.
-Choisissez un modèle dans le catalogue (ou tapez un code article), redimensionnez-le, suivez les étapes
+Choisissez un modèle dans le catalogue (ou tapez son nom dans la barre du haut), redimensionnez-le, suivez les étapes
 de montage, puis exportez le meuble entier — ou un seul panneau — en STL pour l'impression 3D, en STEP
 pour la CAO, en script Python Fusion 360 pour un modèle entièrement modifiable, ou en OBJ pour le rendu.
 
@@ -185,7 +185,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 | Domaine | Ce que vous obtenez |
 |---|---|
 | **Catalogue** | 2 225 références construites sur 18 archétypes paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
-| **Recherche par code** | Tapez un code article (ex. `202.758.85`) ou un nom dans la barre du haut pour ouvrir directement le modèle. |
+| **Recherche rapide** | Tapez un nom ou des dimensions dans la barre du haut (ex. `KALLAX`, `BILLY 80x202`) pour ouvrir le premier modèle correspondant. Les codes article IKEA ne sont pas inclus (le catalogue ne contient pas de numéros d'article). |
 | **Scène 3D** | Visionneuse temps réel : orbite / zoom, recentrage (`R`), isolement d'une pièce, mode éclaté « Tout afficher ». |
 | **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise et **lecture vocale en français** de chaque étape. |
 | **Édition paramétrique** | Curseurs largeur / hauteur / profondeur et options propres à chaque type (tablettes, rangées et colonnes de tiroirs, boutons, socle…). Créez un **meuble sur mesure** à partir de n'importe quel type, ou revenez aux cotes d'origine. |
@@ -201,7 +201,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 | `→` / `←` | Étape de montage suivante / précédente |
 | `R` | Recentrer la vue 3D |
 | `Échap` | Quitter l'isolement d'une pièce |
-| `Entrée` (champ code) | Rechercher un code article |
+| `Entrée` (champ de recherche du haut) | Ouvrir le premier meuble correspondant |
 
 ### Installation
 
