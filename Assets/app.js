@@ -113,6 +113,45 @@
 
     // Charger KALLAX 2x2 par défaut
     selectProductBySlug("kallax-2x2");
+
+    // Traduction française des étapes (chargée à part : la notice reste en anglais si le fichier manque).
+    loadStepTranslations().then(() => updateStepDock());
+  }
+
+  // ==================== TRADUCTION DES ÉTAPES ====================
+  // Le moteur Bygga écrit ses étapes en anglais. i18n/steps-fr.json associe chaque modèle de phrase
+  // (nombres remplacés par {0}, {1}…) à sa traduction ; un texte absent reste en anglais (et est lu en anglais).
+  const stepTranslations = { fr: null };
+  const STEP_NUMBER = /\d+(?:\.\d+)?/g;
+
+  async function loadStepTranslations() {
+    try {
+      const res = await fetch("i18n/steps-fr.json");
+      if (res.ok) {
+        const map = await res.json();
+        if (map && typeof map === "object" && !Array.isArray(map)) stepTranslations.fr = map;
+      }
+    } catch (e) {
+      stepTranslations.fr = null;
+    }
+  }
+
+  function translateStepText(text) {
+    const src = String(text || "");
+    const map = stepTranslations.fr;
+    if (!src || !map) return { text: src, lang: "en" };
+    const numbers = [];
+    const key = src.replace(STEP_NUMBER, m => { numbers.push(m); return `{${numbers.length - 1}}`; });
+    const fr = Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    if (typeof fr !== "string" || !fr) return { text: src, lang: "en" };
+    const out = fr.replace(/\{(\d+)\}/g, (m, i) => numbers[+i] !== undefined ? numbers[+i].replace(".", ",") : m);
+    return { text: out, lang: "fr" };
+  }
+
+  function setStepText(el, text) {
+    const t = translateStepText(text);
+    el.textContent = t.text;
+    el.dataset.lang = t.lang;
   }
 
   function initStage() {
@@ -361,6 +400,9 @@
 
     badgesEl.innerHTML = "";
     scrubberEl.innerHTML = "";
+    // Textes de l'interface en français par défaut ; setStepText() marque les étapes restées en anglais.
+    headlineEl.dataset.lang = "fr";
+    detailEl.dataset.lang = "fr";
 
     steps.forEach((st, idx) => {
       const seg = document.createElement("div");
@@ -369,7 +411,7 @@
         if (idx < state.stepIndex) seg.classList.add("done");
         else if (idx === state.stepIndex) seg.classList.add("current");
       }
-      seg.title = `Étape ${idx + 1} : ${st.title}`;
+      seg.title = `Étape ${idx + 1} : ${translateStepText(st.title).text}`;
       seg.addEventListener("click", () => {
         state.stepIndex = idx;
         applyViewMode("step");
@@ -380,8 +422,9 @@
     if (state.viewMode === "step" && totalSteps > 0) {
       const st = steps[state.stepIndex] || steps[0];
       counterEl.textContent = `Étape ${state.stepIndex + 1} / ${totalSteps}`;
-      headlineEl.textContent = st.title || `Étape ${state.stepIndex + 1}`;
-      detailEl.textContent = st.body || st.detail || "";
+      if (st.title) setStepText(headlineEl, st.title);
+      else { headlineEl.textContent = `Étape ${state.stepIndex + 1}`; headlineEl.dataset.lang = "fr"; }
+      setStepText(detailEl, st.body || st.detail || "");
 
       (st.parts || []).forEach(pRef => {
         const refId = pRef.ref || pRef.id;
@@ -1030,12 +1073,26 @@
     if (!("speechSynthesis" in window) || !state.currentPlan) return;
     window.speechSynthesis.cancel();
 
-    const text = document.getElementById("step-headline").textContent + ". " +
-                 document.getElementById("step-detail-text").textContent;
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "fr-FR";
-    utter.rate = 1.0;
-    window.speechSynthesis.speak(utter);
+    // Chaque texte est lu avec une voix de sa langue (français traduit, sinon anglais d'origine).
+    const parts = ["step-headline", "step-detail-text"]
+      .map(id => document.getElementById(id))
+      .filter(el => el && el.textContent.trim())
+      .map(el => ({ text: el.textContent.trim(), lang: el.dataset.lang === "en" ? "en-US" : "fr-FR" }));
+    const chunks = [];
+    for (const p of parts) {
+      const last = chunks[chunks.length - 1];
+      if (last && last.lang === p.lang) last.text += ". " + p.text;
+      else chunks.push({ ...p });
+    }
+    const voices = window.speechSynthesis.getVoices();
+    for (const c of chunks) {
+      const utter = new SpeechSynthesisUtterance(c.text);
+      utter.lang = c.lang;
+      const voice = voices.find(v => v.lang === c.lang) || voices.find(v => v.lang.startsWith(c.lang.slice(0, 2)));
+      if (voice) utter.voice = voice;
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
   }
 
   function updateStatusbar() {

@@ -62,7 +62,7 @@ Everything runs locally: no account, no network service, no telemetry.
 | **Catalog** | 2,225 catalog entries built on 18 parametric archetypes (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
 | **Quick search** | Type a name or dimensions in the top bar (e.g. `KALLAX`, `BILLY 80x202`) to open the first matching model. IKEA article codes are not included (the catalog has no article numbers). |
 | **3D stage** | Real-time viewer with orbit / zoom, view reset (`R`), part isolation and an exploded “show all” mode. |
-| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume and **French text-to-speech** narration of each step. |
+| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume **assembly steps translated into French** and read aloud (French voice; any untranslated step falls back to its English text and an English voice). |
 | **Parametric editing** | Width / height / depth sliders and archetype-specific options (shelves, drawer rows & columns, knobs, plinth…). Create a **custom piece** from any archetype, or reset to the original spec. |
 | **Bill of materials** | Panels and hardware with labels, sizes and quantities — exportable to **CSV**. |
 | **CAD export** | **STL** (binary) · **STEP AP214** · **Fusion 360 Python script** (editable bodies) · **OBJ + MTL** · **ZIP pack** with one file per part. |
@@ -187,7 +187,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 | **Catalogue** | 2 225 références construites sur 18 archétypes paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
 | **Recherche rapide** | Tapez un nom ou des dimensions dans la barre du haut (ex. `KALLAX`, `BILLY 80x202`) pour ouvrir le premier modèle correspondant. Les codes article IKEA ne sont pas inclus (le catalogue ne contient pas de numéros d'article). |
 | **Scène 3D** | Visionneuse temps réel : orbite / zoom, recentrage (`R`), isolement d'une pièce, mode éclaté « Tout afficher ». |
-| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise et **lecture vocale en français** de chaque étape. |
+| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise, **étapes traduites en français** et lues à voix haute (une étape non traduite reste en anglais et est lue par une voix anglaise). |
 | **Édition paramétrique** | Curseurs largeur / hauteur / profondeur et options propres à chaque type (tablettes, rangées et colonnes de tiroirs, boutons, socle…). Créez un **meuble sur mesure** à partir de n'importe quel type, ou revenez aux cotes d'origine. |
 | **Nomenclature** | Panneaux et quincaillerie avec repères, dimensions et quantités — export **CSV**. |
 | **Export CAO** | **STL** (binaire) · **STEP AP214** · **Script Python Fusion 360** (corps modifiables) · **OBJ + MTL** · **Pack ZIP** avec un fichier par pièce. |
