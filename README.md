@@ -131,6 +131,11 @@ Inter IKEA Systems B.V.** or any related company. Product names are trademarks o
 owners and are used only to identify the furniture models. Generated geometry is an approximation:
 always check dimensions before cutting or manufacturing anything.
 
+### License
+
+MIT, see [LICENSE](LICENSE). Third-party code (Bygga, three.js) keeps its own MIT license, see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The license grants no rights in IKEA trademarks.
+
 ---
 
 ## 🇫🇷 Français
@@ -239,6 +244,11 @@ Ikehack est un projet personnel indépendant. Il n'est **ni affilié à, ni appr
 Inter IKEA Systems B.V.** ou toute société liée. Les noms de produits sont des marques de leurs
 propriétaires respectifs et ne servent qu'à identifier les modèles de meubles. La géométrie générée est
 une approximation : vérifiez toujours les cotes avant toute découpe ou fabrication.
+
+### Licence
+
+MIT, voir [LICENSE](LICENSE). Le code tiers (Bygga, three.js) garde sa propre licence MIT, voir
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). La licence ne donne aucun droit sur les marques IKEA.
 
 ---
 
