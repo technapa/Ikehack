@@ -14,13 +14,32 @@
   <img alt=".NET" src="https://img.shields.io/badge/.NET-8.0-512bd4" />
   <img alt="UI" src="https://img.shields.io/badge/UI-WPF%20%2B%20WebView2-0f62fe" />
   <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2ea44f" />
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/technapa/Ikehack/releases/latest"><b>⬇ Download for Windows / Télécharger pour Windows</b></a>
 </p>
 
 <p align="center">
   <a href="#-english">🇬🇧 English</a> · <a href="#-français">🇫🇷 Français</a>
 </p>
 
-![Ikehack screenshot](docs/antigravity/artefacts/85c31cf8/tnikea_live_screenshot.png)
+![Ikehack — 3D studio with dimensions](docs/screenshots/01-studio.png)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/03-notice-pas-a-pas.png" alt="Step-by-step assembly guide" /><br/><sub><b>Step-by-step guide</b> · notice pas à pas animée</sub></td>
+    <td width="50%"><img src="docs/screenshots/02-eclate-pieces.png" alt="Exploded view with part labels" /><br/><sub><b>Exploded parts</b> · éclaté et repères des pièces</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/04-export-cao.png" alt="CAD export options" /><br/><sub><b>CAD export</b> · STEP, Fusion 360, STL, ZIP, OBJ</sub></td>
+    <td><img src="docs/screenshots/05-debit-pieces.png" alt="Bill of materials" /><br/><sub><b>Bill of materials</b> · fiche de débit et quincaillerie</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/06-theme-sombre.png" alt="Dark theme" /><br/><sub><b>Dark theme</b> · thème sombre</sub></td>
+  </tr>
+</table>
 
 ---
 
@@ -40,7 +59,7 @@ Everything runs locally: no account, no network service, no telemetry.
 
 | Area | What you get |
 |---|---|
-| **Catalog** | ~155 parametric models (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
+| **Catalog** | 2,225 catalog entries built on 18 parametric archetypes (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
 | **Article lookup** | Type an article code (e.g. `202.758.85`) or a name in the top bar to jump straight to the model. |
 | **3D stage** | Real-time viewer with orbit / zoom, view reset (`R`), part isolation and an exploded “show all” mode. |
 | **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume and **French text-to-speech** narration of each step. |
@@ -61,13 +80,16 @@ Everything runs locally: no account, no network service, no telemetry.
 
 ### Installation
 
-1. Download `Ikehack-v1.0.0-win-x64.zip` from the **Releases** page.
+1. Download `Ikehack-v1.0.0-win-x64.zip` from the [**Releases**](https://github.com/technapa/Ikehack/releases/latest) page.
 2. Extract it anywhere (e.g. `C:\App\Ikehack\`).
 3. Run `Ikehack.exe`.
 
 **Requirements:** Windows 10/11 x64 and the
 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 (already installed on Windows 11). The release build is self-contained: no .NET install needed.
+
+The executable is not code-signed: on first launch Windows SmartScreen may show “Windows protected your PC”.
+Click **More info → Run anyway**. The SHA-256 of the zip is listed in the release notes so you can check the download.
 
 Exports are written to `C:\App\Ikehack\Exports\` by default (a save dialog lets you choose another place).
 
@@ -162,7 +184,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 
 | Domaine | Ce que vous obtenez |
 |---|---|
-| **Catalogue** | ~155 modèles paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
+| **Catalogue** | 2 225 références construites sur 18 archétypes paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
 | **Recherche par code** | Tapez un code article (ex. `202.758.85`) ou un nom dans la barre du haut pour ouvrir directement le modèle. |
 | **Scène 3D** | Visionneuse temps réel : orbite / zoom, recentrage (`R`), isolement d'une pièce, mode éclaté « Tout afficher ». |
 | **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise et **lecture vocale en français** de chaque étape. |
@@ -183,13 +205,16 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 
 ### Installation
 
-1. Téléchargez `Ikehack-v1.0.0-win-x64.zip` depuis la page **Releases**.
+1. Téléchargez `Ikehack-v1.0.0-win-x64.zip` depuis la page [**Releases**](https://github.com/technapa/Ikehack/releases/latest).
 2. Décompressez-le où vous voulez (ex. `C:\App\Ikehack\`).
 3. Lancez `Ikehack.exe`.
 
 **Prérequis :** Windows 10/11 x64 et le
 [runtime Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)
 (déjà présent sous Windows 11). La version publiée est autonome : aucune installation de .NET n'est nécessaire.
+
+L'exécutable n'est pas signé : au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur ».
+Cliquez sur **Informations complémentaires → Exécuter quand même**. L'empreinte SHA-256 du zip figure dans les notes de version pour vérifier le téléchargement.
 
 Les exports sont enregistrés par défaut dans `C:\App\Ikehack\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
 
