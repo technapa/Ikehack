@@ -9,7 +9,6 @@
 
   const catalogMod = req(18687);
   const customMod = req(65721);
-  const codeMod = req(79729);
   const builderMod = req(66598);
   const stageMod = req(80090);
 
@@ -244,17 +243,25 @@
     return true;
   }
 
+  // Recherche par nom / dimensions : chaque mot doit apparaître (ordre libre),
+  // sans tenir compte des majuscules ni des accents (BESTA trouve BESTÅ, 80×202 = 80x202).
+  function normalizeSearch(text) {
+    return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/×/g, "x").replace(/(\d)\s*x\s*(?=\d)/g, "$1x");
+  }
+
+  function matchesQuery(item, query) {
+    const tokens = normalizeSearch(query).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return true;
+    const [w, h, d] = getSpecDims(item);
+    const hay = normalizeSearch(`${item.name} ${item.variant} ${item.category || ""} ${item.kind || ""} ${(item.keywords || []).join(" ")} ${w}x${h} ${w}x${h}x${d}`);
+    return tokens.every(t => hay.includes(t));
+  }
+
   function renderCatalogList() {
     const listEl = document.getElementById("catalog-list");
-    const q = state.searchQuery.trim().toLowerCase();
-
-    const filtered = ALL_PRODUCTS.filter(item => {
-      if (!matchesCategory(item, state.categoryFilter)) return false;
-      if (!q) return true;
-      const [w, h, d] = getSpecDims(item);
-      const hay = `${item.name} ${item.variant} ${item.category || ""} ${item.kind || ""} ${(item.keywords || []).join(" ")} ${w}x${h} ${w}x${h}x${d}`.toLowerCase();
-      return hay.includes(q);
-    });
+    const filtered = ALL_PRODUCTS.filter(item =>
+      matchesCategory(item, state.categoryFilter) && matchesQuery(item, state.searchQuery));
 
     document.getElementById("catalog-count-badge").textContent = filtered.length.toLocaleString("fr-FR");
 
@@ -678,6 +685,13 @@
     }
   }
 
+  // Message dans la barre d'état (texte seul : jamais d'HTML venant de la saisie).
+  function showStatusMessage(text, kind) {
+    document.getElementById("status-toast").className = "status-toast visible " + (kind === "success" ? "success" : "error");
+    document.getElementById("status-toast-msg").textContent = text;
+    document.getElementById("status-toast-open").style.display = "none";
+  }
+
   function bindWebViewMessages() {
     if (!window.chrome || !window.chrome.webview) return;
 
@@ -686,13 +700,10 @@
       if (!data) return;
 
       if (data.type === "export_result") {
-        const toast = document.getElementById("status-toast");
-        const msg = document.getElementById("status-toast-msg");
         const openBtn = document.getElementById("status-toast-open");
 
-        toast.className = "status-toast visible " + (data.status === "success" ? "success" : "error");
-        msg.textContent = data.message || "";
         state.lastExportFilePath = data.filePath || null;
+        showStatusMessage(data.message || "", data.status === "success" ? "success" : "error");
         openBtn.style.display = state.lastExportFilePath ? "inline-block" : "none";
       }
     });
@@ -713,18 +724,21 @@
     const runCodeLookup = () => {
       const val = codeInput.value.trim();
       if (!val) return;
-      const res = codeMod.B ? codeMod.B(val) : null;
-      if (res && res.item && res.item.slug) {
-        selectProductBySlug(res.item.slug);
-        return;
-      }
       state.searchQuery = val;
       document.getElementById("catalog-search").value = val;
+      document.getElementById("btn-clear-search").style.display = "flex";
       renderCatalogList();
       const first = document.querySelector(".catalog-item");
       if (first && first.dataset.slug) {
+        document.getElementById("status-toast").classList.remove("visible");
         selectProductBySlug(first.dataset.slug);
+        return;
       }
+      // Aucun résultat : on le dit clairement au lieu de ne rien faire.
+      const looksLikeArticleCode = /^\d{3}[.\s-]?\d{3}[.\s-]?\d{2}$/.test(val);
+      showStatusMessage(looksLikeArticleCode
+        ? "Les codes article ne sont pas disponibles hors ligne : tapez le nom du meuble (ex : KALLAX, BILLY 80x202)."
+        : `Aucun meuble ne correspond à « ${val} ». Essayez un nom (KALLAX, BILLY…) ou des dimensions (80x202).`, "error");
     };
 
     document.getElementById("btn-lookup-code").addEventListener("click", runCodeLookup);
