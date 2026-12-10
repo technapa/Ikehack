@@ -20,6 +20,14 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
   </ItemGroup>
 
+  <!-- Le projet de tests vit dans tests\ : ne pas compiler ses sources dans l'appli. -->
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+    <Page Remove="tests\**" />
+    <InternalsVisibleTo Include="Ikehack.Tests" />
+  </ItemGroup>
+
   <ItemGroup>
     <Resource Include="Assets\icon.ico" />
     <Resource Include="Assets\icon.png" />

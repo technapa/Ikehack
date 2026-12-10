@@ -105,6 +105,14 @@ Ikehack.exe --test-export C:\Temp\IkehackTest
 Ikehack.exe --smoke-test C:\Temp\smoke_ui.png
 ```
 
+Regression tests (xUnit, `tests/Ikehack.Tests`): CAD export escaping, WebView2 bridge guards,
+export limits, DevTools switch and the page's Content Security Policy. Run them in both configurations:
+
+```powershell
+dotnet test tests/Ikehack.Tests -c Debug
+dotnet test tests/Ikehack.Tests -c Release
+```
+
 ### Architecture
 
 ```
@@ -217,6 +225,15 @@ Ikehack.exe --test-export C:\Temp\IkehackTest
 
 # Lance l'interface, déclenche les exports rapides, enregistre une capture puis quitte
 Ikehack.exe --smoke-test C:\Temp\smoke_ui.png
+```
+
+Tests de régression (xUnit, `tests/Ikehack.Tests`) : échappement des exports CAO, contrôles du pont
+WebView2, limites d'export, désactivation de F12 et politique de sécurité (CSP) de la page. À lancer
+dans les deux configurations :
+
+```powershell
+dotnet test tests/Ikehack.Tests -c Debug
+dotnet test tests/Ikehack.Tests -c Release
 ```
 
 ### Architecture
