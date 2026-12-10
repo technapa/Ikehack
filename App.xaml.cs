@@ -38,6 +38,13 @@ namespace Ikehack
 
             var mainWindow = new MainWindow();
             mainWindow.Show();
+
+            // Recette manuelle : fenêtre flottante qui guide les tests un par un.
+            if (e.Args.Length > 0 && e.Args[0] == "--recette")
+            {
+                var recette = new RecetteWindow { Owner = mainWindow };
+                recette.Show();
+            }
         }
     }
 }
