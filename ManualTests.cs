@@ -30,8 +30,8 @@ namespace Ikehack
                 "Les panneaux s'étalent à plat avec leurs repères (A, B, C…) ; l'interface passe en sombre puis revient en clair sans défaut d'affichage."),
 
             new ManualTestCase("recherche", "Recherche rapide par nom",
-                new[] { "Taper BILLY 80x202 dans le champ de recherche en haut, puis appuyer sur Entrée.", "Taper 202.758.85 à la place, puis cliquer sur « Charger »." },
-                "BILLY 80 × 202 cm se charge dans la vue 3D et le catalogue est filtré ; pour le code article, un message en bas explique que les codes ne sont pas disponibles et qu'il faut taper un nom."),
+                new[] { "Taper BILLY 80x202 dans le champ de recherche en haut, puis appuyer sur Entrée.", "Coller le lien https://www.ikea.com/fr/fr/p/kallax-etagere-blanc-80275887/ à la place, puis cliquer sur « Charger »." },
+                "BILLY 80 × 202 cm se charge dans la vue 3D et le catalogue est filtré ; avec le lien IKEA, une étagère KALLAX s'ouvre."),
 
             new ManualTestCase("export-dossier", "Export rapide et « Afficher dans le dossier »",
                 new[] { "Ouvrir l'onglet « Export STL / Fusion » à droite.", "Cliquer sur « Export Rapide » de la carte STL.", "Dans la barre d'état en bas, cliquer sur « Afficher dans le dossier »." },
