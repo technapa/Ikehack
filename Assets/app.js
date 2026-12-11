@@ -772,6 +772,11 @@
       const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
       if (!data) return;
 
+      if (data.type === "speak_result") {
+        onSpeakResult(data);
+        return;
+      }
+
       if (data.type === "export_result") {
         const openBtn = document.getElementById("status-toast-open");
 
@@ -1112,9 +1117,34 @@
     });
   }
 
-  function speakCurrentStep() {
-    if (!("speechSynthesis" in window) || !state.currentPlan) return;
+  // Voix : en français, la voix neuronale de l'appli (Voice\, hors ligne) si elle répond, sinon la voix de Windows.
+  // Une étape restée en anglais est lue par une voix anglaise de Windows.
+  const voiceState = { requestId: 0, pending: null };
+
+  function speakWithBrowser(chunks) {
+    if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
+    const voices = window.speechSynthesis.getVoices();
+    for (const c of chunks) {
+      const utter = new SpeechSynthesisUtterance(c.text);
+      utter.lang = c.lang;
+      const voice = voices.find(v => v.lang === c.lang) || voices.find(v => v.lang.startsWith(c.lang.slice(0, 2)));
+      if (voice) utter.voice = voice;
+      utter.rate = 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  function onSpeakResult(data) {
+    const pending = voiceState.pending;
+    if (!pending || data.requestId !== pending.id) return;
+    voiceState.pending = null;
+    if (!data.ok) speakWithBrowser(pending.chunks);
+  }
+
+  function speakCurrentStep() {
+    if (!state.currentPlan) return;
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 
     // Chaque texte est lu avec une voix de sa langue (français traduit, sinon anglais d'origine).
     const parts = ["step-headline", "step-detail-text"]
@@ -1127,15 +1157,17 @@
       if (last && last.lang === p.lang) last.text += ". " + p.text;
       else chunks.push({ ...p });
     }
-    const voices = window.speechSynthesis.getVoices();
-    for (const c of chunks) {
-      const utter = new SpeechSynthesisUtterance(c.text);
-      utter.lang = c.lang;
-      const voice = voices.find(v => v.lang === c.lang) || voices.find(v => v.lang.startsWith(c.lang.slice(0, 2)));
-      if (voice) utter.voice = voice;
-      utter.rate = 1.0;
-      window.speechSynthesis.speak(utter);
+    if (!chunks.length) return;
+
+    const host = window.chrome && window.chrome.webview;
+    if (host && chunks.every(c => c.lang === "fr-FR")) {
+      const id = ++voiceState.requestId;
+      voiceState.pending = { id, chunks };
+      host.postMessage({ action: "speak", text: chunks.map(c => c.text).join(" "), requestId: id });
+      return;
     }
+    if (host) host.postMessage({ action: "stop_speaking" });
+    speakWithBrowser(chunks);
   }
 
   function updateStatusbar() {

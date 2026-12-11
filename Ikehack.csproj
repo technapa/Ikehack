@@ -33,6 +33,9 @@
     <Resource Include="Assets\icon.png" />
     <None Include="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Voix neuronale française (préparée par tools/fetch_voice.py, absente du dépôt) -->
+    <None Include="Voice\**\*" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Voice')" />
+    <None Include="licenses\**\*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Assets\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

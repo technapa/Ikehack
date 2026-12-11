@@ -43,3 +43,6 @@ project-backups/
 *.gguf
 *.tmp
 *.trace
+
+# --- Voix neuronale (régénérée par tools/fetch_voice.py) ---
+Voice/

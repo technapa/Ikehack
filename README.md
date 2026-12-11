@@ -62,7 +62,7 @@ Everything runs locally: no account, no network service, no telemetry.
 | **Catalog** | 2,225 catalog entries built on 18 parametric archetypes (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
 | **Quick search** | Type a name or dimensions in the top bar (e.g. `KALLAX`, `BILLY 80x202`) to open the first matching model, or paste the link of an IKEA product page: the name is read from the address, offline. Article codes typed alone are not recognized (the catalog has no article numbers). |
 | **3D stage** | Real-time viewer with orbit / zoom, view reset (`R`), part isolation and an exploded “show all” mode. |
-| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume **assembly steps translated into French** and read aloud (French voice; any untranslated step falls back to its English text and an English voice). |
+| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume **assembly steps translated into French** and read aloud by a natural-sounding **offline neural French voice** (Piper “siwis” via sherpa-onnx; Windows voices as fallback, English voice for any untranslated step). |
 | **Parametric editing** | Width / height / depth sliders and archetype-specific options (shelves, drawer rows & columns, knobs, plinth…). Create a **custom piece** from any archetype, or reset to the original spec. |
 | **Bill of materials** | Panels and hardware with labels, sizes and quantities — exportable to **CSV**. |
 | **CAD export** | **STL** (binary) · **STEP AP214** · **Fusion 360 Python script** (editable bodies) · **OBJ + MTL** · **ZIP pack** with one file per part. |
@@ -107,9 +107,12 @@ Exports are written to `C:\App\Ikehack\Exports\` by default (a save dialog lets 
 ```powershell
 git clone https://github.com/technapa/Ikehack.git
 cd Ikehack
+python tools/fetch_voice.py   # optional: offline neural French voice (~85 MB, checksums pinned)
 dotnet build -c Release
 dotnet run
 ```
+
+Without `Voice/`, narration falls back to the Windows voices.
 
 Self-contained publish (as used for releases):
 
@@ -187,7 +190,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 | **Catalogue** | 2 225 références construites sur 18 archétypes paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
 | **Recherche rapide** | Tapez un nom ou des dimensions dans la barre du haut (ex. `KALLAX`, `BILLY 80x202`) pour ouvrir le premier modèle correspondant, ou collez le lien d'une page produit IKEA : le nom est lu dans l'adresse, sans connexion. Un code article tapé seul n'est pas reconnu (le catalogue ne contient pas de numéros d'article). |
 | **Scène 3D** | Visionneuse temps réel : orbite / zoom, recentrage (`R`), isolement d'une pièce, mode éclaté « Tout afficher ». |
-| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise, **étapes traduites en français** et lues à voix haute (une étape non traduite reste en anglais et est lue par une voix anglaise). |
+| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise, **étapes traduites en français** et lues par une **voix française neuronale hors ligne**, plus naturelle (Piper « siwis » via sherpa-onnx ; voix Windows en secours, voix anglaise pour une étape non traduite). |
 | **Édition paramétrique** | Curseurs largeur / hauteur / profondeur et options propres à chaque type (tablettes, rangées et colonnes de tiroirs, boutons, socle…). Créez un **meuble sur mesure** à partir de n'importe quel type, ou revenez aux cotes d'origine. |
 | **Nomenclature** | Panneaux et quincaillerie avec repères, dimensions et quantités — export **CSV**. |
 | **Export CAO** | **STL** (binaire) · **STEP AP214** · **Script Python Fusion 360** (corps modifiables) · **OBJ + MTL** · **Pack ZIP** avec un fichier par pièce. |
@@ -232,9 +235,12 @@ Les exports sont enregistrés par défaut dans `C:\App\Ikehack\Exports\` (une bo
 ```powershell
 git clone https://github.com/technapa/Ikehack.git
 cd Ikehack
+python tools/fetch_voice.py   # facultatif : voix française neuronale hors ligne (~85 Mo, empreintes vérifiées)
 dotnet build -c Release
 dotnet run
 ```
+
+Sans le dossier `Voice/`, la lecture vocale utilise les voix de Windows.
 
 Publication autonome (celle utilisée pour les releases) :
 
