@@ -10,7 +10,7 @@
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
     <AssemblyName>Ikehack</AssemblyName>
     <RootNamespace>Ikehack</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Company>TechNapa</Company>
     <Product>Ikehack — Studio 3D &amp; export CAO pour meubles IKEA (non officiel)</Product>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
