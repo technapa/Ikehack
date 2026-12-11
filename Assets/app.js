@@ -282,6 +282,36 @@
     return true;
   }
 
+  // ==================== LIEN PRODUIT IKEA ====================
+  // Une adresse de page produit contient le nom du meuble, par exemple
+  // https://www.ikea.com/fr/fr/p/kallax-etagere-blanc-80275887/ . On en tire une recherche
+  // (nom, type de meuble, nombres) du plus précis au plus large. Aucune requête réseau.
+  const IKEA_TYPE_WORDS = {
+    etagere: "shelving", etageres: "shelving", bibliotheque: "bookcase", commode: "chest",
+    chevet: "nightstand", lit: "bed", superpose: "bunk", mezzanine: "loft", berceau: "cot",
+    bureau: "desk", armoire: "wardrobe", penderie: "wardrobe", chaise: "chair", fauteuil: "armchair",
+    canape: "sofa", tabouret: "stool", buffet: "sideboard", tv: "tv", banc: "bench", pouf: "pouffe",
+    desserte: "trolley", coiffeuse: "dressing", lavabo: "wash", cuisine: "kitchen", mural: "wall",
+    murale: "wall", angle: "corner", tiroirs: "drawers", tiroir: "drawer", table: "table",
+    chaussures: "shoe", vitrine: "cabinet", rangement: "storage",
+  };
+
+  function parseIkeaProductLink(text) {
+    const m = /(?:^|\/\/|\.)ikea\.[a-z.]+\/(?:[a-z]{2}\/[a-z]{2}\/)?p\/([a-z0-9-]+?)-s?\d{8}\/?(?:[?#].*)?$/i.exec(String(text).trim());
+    if (!m) return null;
+    const words = normalizeSearch(m[1]).split("-").filter(Boolean);
+    const name = words[0];
+    if (!name || !/^[a-z]+$/.test(name)) return null;
+    const rest = words.slice(1);
+    const types = [...new Set(rest.map(w => IKEA_TYPE_WORDS[w] || (/^[a-z]+$/.test(w) && w.length > 3 ? w : null)).filter(Boolean))];
+    const known = [...new Set(rest.map(w => IKEA_TYPE_WORDS[w]).filter(Boolean))];
+    const numbers = rest.filter(w => /^\d+(x\d+)*$/.test(w));
+    const queries = [
+      [name, ...known, ...numbers], [name, ...known], [name, ...types], [name],
+    ].map(q => q.join(" "));
+    return { name, queries: [...new Set(queries)] };
+  }
+
   // Recherche par nom / dimensions : chaque mot doit apparaître (ordre libre),
   // sans tenir compte des majuscules ni des accents (BESTA trouve BESTÅ, 80×202 = 80x202).
   function normalizeSearch(text) {
@@ -764,24 +794,37 @@
   // ==================== BINDINGS UI ====================
   function bindTopbarAndRibbon() {
     const codeInput = document.getElementById("article-code-input");
-    const runCodeLookup = () => {
-      const val = codeInput.value.trim();
-      if (!val) return;
-      state.searchQuery = val;
-      document.getElementById("catalog-search").value = val;
+    // Applique une recherche au catalogue et ouvre le premier meuble trouvé (true si trouvé).
+    const openFirstMatch = query => {
+      state.searchQuery = query;
+      document.getElementById("catalog-search").value = query;
       document.getElementById("btn-clear-search").style.display = "flex";
       renderCatalogList();
       const first = document.querySelector(".catalog-item");
-      if (first && first.dataset.slug) {
-        document.getElementById("status-toast").classList.remove("visible");
-        selectProductBySlug(first.dataset.slug);
+      if (!first || !first.dataset.slug) return false;
+      document.getElementById("status-toast").classList.remove("visible");
+      selectProductBySlug(first.dataset.slug);
+      return true;
+    };
+
+    const runCodeLookup = () => {
+      const val = codeInput.value.trim();
+      if (!val) return;
+
+      // Lien de produit IKEA collé : on lit le nom dans l'adresse, sans rien télécharger.
+      const link = parseIkeaProductLink(val);
+      if (link) {
+        if (link.queries.some(openFirstMatch)) return;
+        showStatusMessage(`Lien IKEA reconnu (${link.name.toUpperCase()}), mais ce meuble n'est pas dans le catalogue d'Ikehack.`, "error");
         return;
       }
+
+      if (openFirstMatch(val)) return;
       // Aucun résultat : on le dit clairement au lieu de ne rien faire.
       const looksLikeArticleCode = /^\d{3}[.\s-]?\d{3}[.\s-]?\d{2}$/.test(val);
       showStatusMessage(looksLikeArticleCode
-        ? "Les codes article ne sont pas disponibles hors ligne : tapez le nom du meuble (ex : KALLAX, BILLY 80x202)."
-        : `Aucun meuble ne correspond à « ${val} ». Essayez un nom (KALLAX, BILLY…) ou des dimensions (80x202).`, "error");
+        ? "Les codes article seuls ne sont pas reconnus : collez plutôt le lien de la page produit IKEA, ou tapez le nom du meuble (ex : KALLAX)."
+        : `Aucun meuble ne correspond à « ${val} ». Essayez un nom (KALLAX, BILLY…), des dimensions (80x202) ou un lien IKEA.`, "error");
     };
 
     document.getElementById("btn-lookup-code").addEventListener("click", runCodeLookup);
