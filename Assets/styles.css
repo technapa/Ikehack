@@ -1364,3 +1364,21 @@ input, select, button, textarea {
 [data-theme="dark"] .stage-callout canvas {
   filter: invert(0.9) hue-rotate(180deg);
 }
+
+/* ==================== RUBAN ADAPTATIF ====================
+   Le ruban complet demande ~1640 px. En dessous, libellés courts ; sur écran étroit, icônes seules
+   (l'info-bulle de chaque bouton garde le libellé complet). Dernier recours : défilement horizontal. */
+.rbtn-short { display: none; }
+.ribbon { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.ribbon-group { flex-shrink: 0; }
+.ribbon-label { white-space: nowrap; }
+
+@media (max-width: 1699px) {
+  .rbtn-long { display: none; }
+  .rbtn-short { display: inline; }
+}
+
+@media (max-width: 1099px) {
+  .ribbon-buttons .rbtn-short { display: none; }
+  .ribbon-buttons .rbtn { padding: 0 8px; }
+}

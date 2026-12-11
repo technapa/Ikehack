@@ -63,17 +63,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M12 5v14M5 12h14"/>
           </svg>
-          Nouveau Sur-Mesure
+          <span class="rbtn-long">Nouveau Sur-Mesure</span><span class="rbtn-short">Sur-mesure</span>
         </button>
         <button class="rbtn" id="rbtn-reset-spec" title="Restaurer les dimensions d'origine du modèle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
             <path d="M3 3v5h5"/>
           </svg>
-          Origine
+          <span class="rbtn-long">Origine</span><span class="rbtn-short">Origine</span>
         </button>
       </div>
-      <div class="ribbon-label">Projet &amp; Sur-Mesure</div>
+      <div class="ribbon-label"><span class="rbtn-long">Projet &amp; Sur-Mesure</span><span class="rbtn-short">Projet</span></div>
     </div>
 
     <!-- Groupe 2 : Modes de Vue 3D -->
@@ -84,7 +84,7 @@
             <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
             <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
           </svg>
-          Vue 3D &amp; Cotes
+          <span class="rbtn-long">Vue 3D &amp; Cotes</span><span class="rbtn-short">Vue 3D</span>
         </button>
         <button class="rbtn" id="mode-layout" data-mode="layout" title="Disposition éclatée à plat de tous les panneaux et de la quincaillerie">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -93,22 +93,22 @@
             <rect x="14" y="14" width="7" height="7" rx="1"/>
             <rect x="3" y="14" width="7" height="7" rx="1"/>
           </svg>
-          Éclaté &amp; Pièces
+          <span class="rbtn-long">Éclaté &amp; Pièces</span><span class="rbtn-short">Éclaté</span>
         </button>
         <button class="rbtn" id="mode-step" data-mode="step" title="Notice de montage 3D animée étape par étape avec loupe quincaillerie">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <polygon points="5 3 19 12 5 21 5 3"/>
           </svg>
-          Notice Pas-à-Pas
+          <span class="rbtn-long">Notice Pas-à-Pas</span><span class="rbtn-short">Notice</span>
         </button>
         <button class="rbtn" id="mode-done" data-mode="done" title="Vue finale assemblée sans lignes de cotes">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M20 6L9 17l-5-5"/>
           </svg>
-          Modèle Fini
+          <span class="rbtn-long">Modèle Fini</span><span class="rbtn-short">Fini</span>
         </button>
       </div>
-      <div class="ribbon-label">Modes de Vue 3D</div>
+      <div class="ribbon-label"><span class="rbtn-long">Modes de Vue 3D</span><span class="rbtn-short">Vues</span></div>
     </div>
 
     <!-- Groupe 3 : Caméra & Animation -->
@@ -119,24 +119,24 @@
             <circle cx="12" cy="12" r="3"/>
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
           </svg>
-          Recadrer
+          <span class="rbtn-long">Recadrer</span><span class="rbtn-short">Recadrer</span>
         </button>
         <button class="rbtn" id="rbtn-replay" title="Rejouer l'animation de l'étape active">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <path d="M1 4v6h6"/>
             <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
           </svg>
-          Rejouer
+          <span class="rbtn-long">Rejouer</span><span class="rbtn-short">Rejouer</span>
         </button>
         <button class="rbtn" id="rbtn-speak" title="Lire à voix haute l'instruction de l'étape en français (Synthèse vocale)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
-          Voix FR
+          <span class="rbtn-long">Voix FR</span><span class="rbtn-short">Voix</span>
         </button>
       </div>
-      <div class="ribbon-label">Caméra &amp; Audio</div>
+      <div class="ribbon-label"><span class="rbtn-long">Caméra &amp; Audio</span><span class="rbtn-short">Caméra</span></div>
     </div>
 
     <!-- Groupe 4 : Export Impression 3D (STL) -->
@@ -148,7 +148,7 @@
             <polyline points="7 10 12 15 17 10"/>
             <line x1="12" y1="15" x2="12" y2="3"/>
           </svg>
-          Exporter .STL (3D)
+          <span class="rbtn-long">Exporter .STL (3D)</span><span class="rbtn-short">.STL</span>
         </button>
         <button class="rbtn rbtn-cad" id="rbtn-export-zip" title="Exporter un pack .ZIP contenant chaque pièce à plat en .STL + Modèle assemblé + STEP + Script Fusion 360 + CSV">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
@@ -156,10 +156,17 @@
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
             <line x1="12" y1="22.08" x2="12" y2="12"/>
           </svg>
-          Pack .ZIP Pièces
+          <span class="rbtn-long">Pack .ZIP Pièces</span><span class="rbtn-short">.ZIP</span>
+        </button>
+        <button class="rbtn rbtn-cad" id="rbtn-export-obj" title="Exporter le maillage en Wavefront .OBJ + matériaux .MTL (rendu, Blender, jeux)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9"/>
+            <ellipse cx="12" cy="12" rx="9" ry="4"/>
+          </svg>
+          <span class="rbtn-long">Maillage .OBJ</span><span class="rbtn-short">.OBJ</span>
         </button>
       </div>
-      <div class="ribbon-label">Impression 3D (.STL)</div>
+      <div class="ribbon-label"><span class="rbtn-long">Impression 3D &amp; maillage</span><span class="rbtn-short">Maillage</span></div>
     </div>
 
     <!-- Groupe 5 : Export CAO Modifiable (Autodesk Fusion 360) -->
@@ -171,24 +178,17 @@
             <path d="M2 17l10 5 10-5"/>
             <path d="M2 12l10 5 10-5"/>
           </svg>
-          Solide .STEP (Fusion 360)
+          <span class="rbtn-long">Solide .STEP (Fusion 360)</span><span class="rbtn-short">.STEP</span>
         </button>
         <button class="rbtn rbtn-cad" id="rbtn-export-fusion-py" title="Générer un script API Python paramétrique (.py) pour Autodesk Fusion 360 avec UserParameters modifiables">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <polyline points="16 18 22 12 16 6"/>
             <polyline points="8 6 2 12 8 18"/>
           </svg>
-          Script Fusion (.py)
-        </button>
-        <button class="rbtn" id="rbtn-export-obj" title="Exporter en Wavefront .OBJ + matériaux .MTL">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <circle cx="12" cy="12" r="9"/>
-            <ellipse cx="12" cy="12" rx="9" ry="4"/>
-          </svg>
-          .OBJ
+          <span class="rbtn-long">Script Fusion (.py)</span><span class="rbtn-short">Fusion .py</span>
         </button>
       </div>
-      <div class="ribbon-label">CAO Modifiable (Fusion 360 / STEP)</div>
+      <div class="ribbon-label"><span class="rbtn-long">CAO modifiable (Fusion 360 / STEP)</span><span class="rbtn-short">CAO</span></div>
     </div>
   </nav>
 
