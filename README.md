@@ -13,7 +13,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0f62fe" />
   <img alt=".NET" src="https://img.shields.io/badge/.NET-8.0-512bd4" />
   <img alt="UI" src="https://img.shields.io/badge/UI-WPF%20%2B%20WebView2-0f62fe" />
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-2ea44f" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.1.0-2ea44f" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f" />
 </p>
 
@@ -80,7 +80,7 @@ Everything runs locally: no account, no network service, no telemetry.
 
 ### Installation
 
-1. Download `Ikehack-v1.0.0-win-x64.zip` from the [**Releases**](https://github.com/technapa/Ikehack/releases/latest) page.
+1. Download `Ikehack-v1.1.0-win-x64.zip` from the [**Releases**](https://github.com/technapa/Ikehack/releases/latest) page.
 2. Extract it anywhere (e.g. `C:\App\Ikehack\`).
 3. Run `Ikehack.exe`.
 
@@ -208,7 +208,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 
 ### Installation
 
-1. Téléchargez `Ikehack-v1.0.0-win-x64.zip` depuis la page [**Releases**](https://github.com/technapa/Ikehack/releases/latest).
+1. Téléchargez `Ikehack-v1.1.0-win-x64.zip` depuis la page [**Releases**](https://github.com/technapa/Ikehack/releases/latest).
 2. Décompressez-le où vous voulez (ex. `C:\App\Ikehack\`).
 3. Lancez `Ikehack.exe`.
 
