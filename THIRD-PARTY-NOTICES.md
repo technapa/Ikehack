@@ -9,6 +9,10 @@ Ikehack embarque le code tiers suivant ; chaque composant garde sa propre licenc
 | French translation of the Bygga assembly-step texts | 2026-12-10 | `Assets/i18n/steps-fr.json` | MIT (derived from Bygga's step texts; machine-translated with DeepSeek, then checked automatically) | this repository |
 | three.js (bundled inside `bygga-stage.js` / `bygga-builder.js`) | r186 (`three` ^0.186.1) | `Assets/bygga-stage.js`, `Assets/bygga-builder.js` | MIT | https://github.com/mrdoob/three.js |
 | Microsoft.Web.WebView2 (NuGet) | 1.0.2903.40 | `WebView2Loader.dll`, `Microsoft.Web.WebView2.*.dll` | Microsoft WebView2 SDK license (BSD-style, redistributable) | https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40/License |
+| sherpa-onnx offline TTS engine (`sherpa-onnx-offline-tts.exe`, run as a separate program) | v1.13.8 | `Voice/` | Apache-2.0 (`licenses/sherpa-onnx-LICENSE.txt`) | https://github.com/k2-fsa/sherpa-onnx |
+| espeak-ng (phonemizer built into the sherpa-onnx TTS program) and its data | csukuangfj/espeak-ng @ ed530aa | `Voice/sherpa-onnx-offline-tts.exe`, `Voice/siwis/espeak-ng-data/` | GPL-3.0 (`licenses/espeak-ng-COPYING.txt`) | Source: https://github.com/csukuangfj/espeak-ng/tree/ed530aa113046142eb5115cf2fc9157854d0ffe1 |
+| ONNX Runtime | bundled with sherpa-onnx v1.13.8 | `Voice/onnxruntime*.dll` | MIT (`licenses/onnxruntime-LICENSE.txt`) | https://github.com/microsoft/onnxruntime |
+| Piper voice “siwis” (fr_FR, medium) | sherpa-onnx `tts-models` release | `Voice/siwis/fr_FR-siwis-medium.onnx` | Voice model: MIT (rhasspy/piper-voices). Training data: SIWIS French Speech Synthesis Database, University of Edinburgh, CC BY 4.0 — https://datashare.is.ed.ac.uk/handle/10283/2353 | https://huggingface.co/rhasspy/piper-voices |
 | Microsoft .NET 8 runtime (self-contained builds only) | 8.x | publish folder | MIT | https://github.com/dotnet/runtime |
 
 The Bygga bundles are minified build output, not the upstream sources. To review or update

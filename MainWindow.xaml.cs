@@ -14,6 +14,9 @@ namespace Ikehack
     public partial class MainWindow : Window
     {
         private readonly string _defaultExportsDir = @"C:\App\Ikehack\Exports";
+        private readonly NeuralVoice _voice = new(
+            Path.Combine(AppContext.BaseDirectory, "Voice"),
+            Path.Combine(Path.GetTempPath(), "Ikehack-voix"));
 
         // Dernier fichier réellement écrit par l'appli : seul chemin accepté par « open_file_location ».
         private string? _lastExportPath;
@@ -24,6 +27,7 @@ namespace Ikehack
         {
             InitializeComponent();
             Loaded += MainWindow_Loaded;
+            Closed += (_, _) => _voice.Dispose();
         }
 
         private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -160,6 +164,12 @@ namespace Ikehack
                                 });
                             }
                         }
+                        break;
+                    case "speak":
+                        HandleSpeak(root);
+                        break;
+                    case "stop_speaking":
+                        _voice.Stop();
                         break;
                     case "set_theme":
                         if (WindowTheme.ParseSetTheme(root) is bool dark)
@@ -357,6 +367,20 @@ namespace Ikehack
 
             File.WriteAllText(dlg.FileName, sb.ToString(), new UTF8Encoding(true));
             SendToast("success", $"Nomenclature & fiche de débit CSV exportée : {Path.GetFileName(dlg.FileName)}", dlg.FileName);
+        }
+
+        // Voix neuronale : la page envoie {action:"speak", text, requestId} et reçoit speak_result ;
+        // ok=false lui fait utiliser la voix Windows à la place.
+        private async void HandleSpeak(JsonElement root)
+        {
+            if (!root.TryGetProperty("text", out var t) || t.ValueKind != JsonValueKind.String) return;
+            int requestId = root.TryGetProperty("requestId", out var r) && r.TryGetInt32(out int id) ? id : 0;
+            string text = t.GetString() ?? "";
+            bool ok;
+            try { ok = text.Length <= NeuralVoice.MaxTextLength * 2 && await _voice.SpeakAsync(text); }
+            catch (Exception) { ok = false; }
+            if (WebView?.CoreWebView2 == null) return;
+            WebView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "speak_result", requestId, ok }));
         }
 
         private void SendToast(string status, string message, string? filePath)

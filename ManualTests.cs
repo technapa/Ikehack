@@ -19,7 +19,7 @@ namespace Ikehack
 
             new ManualTestCase("voix", "Voix française",
                 new[] { "Vérifier que le son de l'ordinateur est allumé.", "Cliquer sur « Notice Pas-à-Pas », puis sur « Voix FR » dans la barre d'outils." },
-                "L'étape affichée en bas de l'écran est en français, et une voix française la lit avec un accent naturel."),
+                "L'étape affichée en bas de l'écran est en français, et une voix française naturelle (voix neuronale « siwis », pas la voix robotique de Windows) la lit en une à deux secondes."),
 
             new ManualTestCase("notice", "Notice animée pas à pas",
                 new[] { "Cliquer sur « Notice Pas-à-Pas ».", "Cliquer trois fois sur « Suivant ».", "Cliquer sur « Pause », puis sur « Reprendre »." },
