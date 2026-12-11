@@ -18,7 +18,7 @@ namespace Ikehack
                 "Le titre affiche « Ikehack », le meuble KALLAX 2 × 2 apparaît en 3D avec ses cotes, aucun message d'erreur."),
 
             new ManualTestCase("voix", "Voix française",
-                new[] { "Vérifier que le son de l'ordinateur est allumé.", "Cliquer sur « Notice Pas-à-Pas », puis sur « Voix FR » dans la barre d'outils." },
+                new[] { "Vérifier que le son de l'ordinateur est allumé.", "Cliquer sur « Notice Pas-à-Pas » (« Notice » sur écran moyen), puis sur « Voix FR » (« Voix » sur écran moyen) dans la barre d'outils." },
                 "L'étape affichée en bas de l'écran est en français, et une voix française naturelle (voix neuronale « siwis », pas la voix robotique de Windows) la lit en une à deux secondes."),
 
             new ManualTestCase("notice", "Notice animée pas à pas",
@@ -26,7 +26,7 @@ namespace Ikehack
                 "Chaque étape s'anime (pièce qui glisse, flèche), le numéro d'étape avance, Pause arrête l'animation et Reprendre la relance."),
 
             new ManualTestCase("eclate", "Vue éclatée et thème sombre",
-                new[] { "Cliquer sur « Éclaté & Pièces ».", "Cliquer sur « Thème Sombre », puis sur « Thème Clair »." },
+                new[] { "Cliquer sur « Éclaté & Pièces » (« Éclaté » sur écran moyen).", "Cliquer sur « Thème Sombre », puis sur « Thème Clair »." },
                 "Les panneaux s'étalent à plat avec leurs repères (A, B, C…) ; l'interface passe en sombre puis revient en clair sans défaut d'affichage."),
 
             new ManualTestCase("recherche", "Recherche rapide par nom",
