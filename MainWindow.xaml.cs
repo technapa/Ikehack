@@ -96,9 +96,10 @@ namespace Ikehack
                     File.WriteAllText(file, root.GetProperty("project").GetRawText());
                     WorkshopFiles.ReadProject(file);
                     var plan = CadExporter.ParsePlanJson(root.GetProperty("plan").GetRawText());
-                    if (SecurityGuards.CheckPlanLimits(plan, 1) != null || plan.Items.Count != 19)
+                    if (SecurityGuards.CheckPlanLimits(plan, 1) != null || plan.Items.Count != 34)
                         throw new InvalidDataException("Assemblage inattendu.");
-                    WorkshopFiles.WriteCutPack(Path.Combine(target,"Decoupe.zip"),root.GetProperty("sheets"));
+                    WorkshopFiles.WriteCutPack(Path.Combine(target,"Decoupe.zip"),root.GetProperty("sheets"),root.GetProperty("bores"));
+                    WorkshopFiles.WriteFusion(Path.Combine(target,"Bibliotheque.py"),root.GetProperty("plan"));
                     WorkshopFiles.Write3mf(Path.Combine(target,"Bibliotheque.3mf"),plan);
                     CadExporter.WriteStepAp214(Path.Combine(target,"Bibliotheque.step"),plan,new ExportOptions());
                     await PrintWorkshop(Path.Combine(target,"Bibliotheque.pdf"));
@@ -158,6 +159,7 @@ namespace Ikehack
                 string action = root.TryGetProperty("action", out var actProp) ? (actProp.GetString() ?? "") : "";
                 switch (action)
                 {
+                    case "work_fusion":
                     case "work_open":
                     case "work_save":
                     case "work_pdf":
@@ -256,6 +258,7 @@ namespace Ikehack
                 }
                 var (ext, title) = action switch
                 {
+                    "work_fusion" => ("py", "Script paramétrique Fusion 360"),
                     "work_save" => ("ikehack", "Projet Ikehack"),
                     "work_pdf" => ("pdf", "Dossier de fabrication"),
                     "work_dxf" => ("zip", "Plans DXF et débit CSV"),
@@ -281,8 +284,11 @@ namespace Ikehack
                         case "work_pdf":
                             await PrintWorkshop(tmp);
                             break;
+                        case "work_fusion":
+                            WorkshopFiles.WriteFusion(tmp, message.GetProperty("plan"));
+                            break;
                         case "work_dxf":
-                            await System.Threading.Tasks.Task.Run(() => WorkshopFiles.WriteCutPack(tmp, message.GetProperty("sheets")));
+                            await System.Threading.Tasks.Task.Run(() => WorkshopFiles.WriteCutPack(tmp, message.GetProperty("sheets"), message.GetProperty("bores")));
                             break;
                         case "export_3mf":
                             var plan = CadExporter.ParsePlanJson(message.GetProperty("plan").GetRawText());

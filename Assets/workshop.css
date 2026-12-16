@@ -56,3 +56,10 @@
   #wk-print :is(td,th) {padding:1.6mm;border-color:#cdd7e0}
   .wk-break {break-before:page}
 }
+.wk-drill {height:29vh;margin:12px auto}
+.wk-drill svg {height:100%;width:100%}
+#wk-side input[type=number]{width:100%}
+#wk-tabs button{padding:10px 8px}
+#wk-tools{display:flex;flex-wrap:wrap;gap:4px}
+#wk-tools[hidden]{display:none}
+@media print{#wk-print table{font-size:9pt} #wk-print h3{margin-top:5mm;break-after:avoid} #wk-print h2{break-after:avoid}}

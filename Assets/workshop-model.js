@@ -30,6 +30,7 @@
     const parts=[],items=[],cuts=[],openings=[];
     let width=0,height=0,depth=0;
     for (const u of p.units) {
+      Joinery.validate(u,number,check);
       number(u.w,150,6000,"Largeur"); number(u.h,150,4000,"Hauteur");
       number(u.d,80,1500,"Profondeur"); number(u.t,8,60,"Épaisseur");
       number(u.cols,1,10,"Colonnes"); number(u.rows,0,20,"Tablettes");
@@ -43,7 +44,10 @@
     let left=-width/2;
     p.units.forEach((u,index)=>{
       const {w,h,d,t,cols,rows,finish}=u;
+      const c=Joinery.options(u);
       const back=u.back?3:0, door=u.doors?t:0, inner=d-back-door;
+      check(!c.drawers||inner>=c.runner+t+5,"Coulisses trop longues. Réduisez leur longueur ou augmentez la profondeur.");
+      check(!c.drawers||!door||rows>0,"Prévoyez une tablette de séparation sous les portes.");
       const inside=h-2*t, free=w-(cols+1)*t;
       check(inner>=50 && free>=cols*50 && inside-rows*t>=50*(rows+1),
         "Caisson "+(index+1)+" trop petit pour ces épaisseurs ou ces subdivisions.");
@@ -61,6 +65,7 @@
         cuts.push({label,name,l:flat[0],w:flat[1],t:size[axis],m:mat});
         parts.push({id:label,label,name,size,shape:"box",material:mat===4?"back":mat===1?"wood":"board",qty:1});
         items.push({key:label,ref:label,kind:"part",final:{pos,rot:[0,0,0]},states:[],holes:[]});
+        return parts.at(-1);
       }
       add("Côté gauche",[t,h,inner],[left+t/2,h/2,z],0);
       add("Côté droit",[t,h,inner],[left+w-t/2,h/2,z],0);
@@ -72,9 +77,11 @@
         spans.push(span);
         if(j) add("Cloison "+j,[t,inside,inner],[left+start-t/2,h/2,z],0);
         levels.forEach((y,k)=>add("Tablette "+(j+1)+"."+(k+1),[span,t,inner],[left+start+span/2,y+t/2,z],1));
+        Joinery.drawerSet({add,c,u,span,x:left+start+span/2,front:base+back+inner,bottom:t,top:levels[0]??h-t,column:j,check});
         if(door){
           const a=Math.round(j*w/cols)+2,b=Math.round((j+1)*w/cols)-2;
-          add("Façade "+(j+1),[b-a,h-4,t],[left+(a+b)/2,h/2,base+d-t/2],2);
+          const low=c.drawers?levels[0]:0;
+          add("Façade "+(j+1),[b-a,h-low-4,t],[left+(a+b)/2,(h+low)/2,base+d-t/2],2);
         }
       }
       if(back)add("Fond rapporté",[w,h,back],[left+w/2,h/2,base+back/2],2,4);
@@ -101,7 +108,8 @@
       check(Array.isArray(s.scraps)&&s.scraps.length<=30,"Liste de chutes incorrecte.");
       for(const a of s.scraps){number(a.l,10,6500,"Longueur de chute");number(a.w,10,4500,"Largeur de chute");}
     }
-    return {plan,cuts,materials,openings,width,height,depth};
+    const data={plan,cuts,materials,openings,width,height,depth};
+    return {...data,...Joinery.analyse(p,data)};
   }
 
   // Guillotine cuts. Try several orders and both first-cut directions.

@@ -1,7 +1,7 @@
 // Run from the repository root with node tests/workshop.cjs.
 const assert=require("node:assert/strict");
 global.window=global.self=global;
-for (const moduleName of ["bygga-runtime","bygga-catalog","workshop-model"]) require("../Assets/"+moduleName+".js");
+for (const moduleName of ["bygga-runtime","bygga-catalog","joinery","workshop-model"]) require("../Assets/"+moduleName+".js");
 const M=WorkshopModel, catalog=__BYGGA_REQUIRE__(18687);
 for(const entry of catalog.z){
   const p=M.fromSpec(catalog.i(entry.slug));
@@ -56,3 +56,53 @@ for(let n=0;n<100;n++){
   }
 }
 console.log("100 agencements vérifiés : volumes, débit, fil, marges et trait de scie.");
+
+function fixture(changes){
+  return M.design(M.project("Atelier",{...M.cabinet(1875,2430,450),cols:3,doors:true,rows:3,...changes}));
+}
+const library=fixture({});
+assert.equal(library.bores.length,137);
+assert.equal(library.bores.filter(b=>b.kind==="Boîtier").length,9);
+assert.equal(library.bores.filter(b=>b.kind==="Platine").length,18);
+assert.equal(library.bores.filter(b=>b.kind==="Poignée").length,6);
+assert.equal(library.hardware.find(([k])=>k.startsWith("Tourillon"))[1],52);
+for(const model of [library,fixture({drawers:2}),fixture({drawers:1,doors:false,cols:1}),fixture({t:20,rows:1,cols:2,drawers:3})]){
+  assert.deepEqual(model.errors,[]);
+  const joints=new Map();
+  for(const [i,it] of model.plan.items.entries()){
+    const part=model.plan.parts[i];
+    for(const h of it.holes){
+      const axis=h.n.findIndex(Boolean);
+      assert.equal(h.p[axis],part.size[axis]*h.n[axis]/2);
+      assert.ok(h.depth<=part.size[axis]);
+      if(h.kind==="Tourillon"){
+        const arr=joints.get(h.link)||[];
+        arr.push({n:h.n,xyz:h.p.map((v,k)=>v+it.final.pos[k]),depth:h.depth});
+        joints.set(h.link,arr);
+      }
+    }
+    for(const [j,a] of model.plan.items.slice(0,i).entries())
+      assert.ok(a.final.pos.some((v,k)=>Math.abs(v-it.final.pos[k])>=(part.size[k]+model.plan.parts[j].size[k])/2));
+  }
+  for(const pair of joints.values()){
+    assert.equal(pair.length,2);
+    const [a,b]=pair;
+    assert.deepEqual(a.xyz,b.xyz);
+    assert.ok(a.n.every((n,i)=>n+b.n[i]===0));
+    assert.equal(a.depth+b.depth,32);
+  }
+}
+assert.equal(fixture({drawers:2}).cuts.length,49);
+assert.throws(()=>fixture({drawers:1,runner:500}));
+assert.ok(fixture({cupDepth:18}).errors.length);
+assert.ok(fixture({cupInset:12}).errors.length);
+assert.ok(fixture({d:90}).errors.length);
+assert.ok(fixture({pitch:0}).bores.filter(b=>b.kind==="Poignée").length===3);
+assert.ok(fixture({drawers:1,slideRating:1,doorRating:1}).warnings.filter(s=>s.includes("dépassée")).length===2);
+const light=fixture({payload:0}).analysis[0], loaded=fixture({payload:150}).analysis[0];
+assert.ok(loaded.sag[0].def>light.sag[0].def);
+const strong=fixture({payload:150,elastic:6000}).analysis[0];
+assert.equal(loaded.sag[0].def,2*strong.sag[0].def);
+assert.ok(fixture({push:500}).warnings.some(w=>w.includes("Basculement")));
+assert.equal(fixture({join:false,pulls:false,doors:false}).bores.length,0);
+console.log("Assemblages appairés, tiroirs, charnières, conflits et contrôles mécaniques vérifiés.");

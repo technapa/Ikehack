@@ -19,7 +19,7 @@
     const d=M.design(p);
     for(const key of d.materials.keys())if(!p.stock.some(s=>s.key===key))
       p.stock.push({key,l:2800,w:2070,price:0,owned:0,scraps:[]});
-    M.design(p);
+    if(p.stock.length>120)throw new Error("Trop de formats en stock.");
     return [d,M.layout(p,d)];
   };
   function apply(p,record=true){
@@ -63,6 +63,62 @@
       ${btn("scrap:"+i,"+ Chute") }`).join("")}
       <h3>Autres achats</h3>${num("extras","Quincaillerie, chants et autres frais (€)",project.extras,.01)}`;
   }
+  let exploded=false, realistic=true, borePage=0;
+  function adjust(mechanical){
+    const u=project.units[index],v=Joinery.options(u),prefix="units."+index+".";
+    const field=(k,title,step=1)=>num(prefix+k,title,v[k],step);
+    const unit=select("unit","Caisson",index,project.units.map((a,i)=>"C"+(i+1)+" · "+a.w+" × "+a.h+" × "+a.d));
+    if(mechanical)return unit+`<h3>Hypothèses par caisson</h3><div class="wk-grid">
+      ${field("payload","kg par tablette")}${field("drawerLoad","kg par tiroir")}
+      ${field("density","Densité (kg/m³)")}${field("elastic","Module E (MPa)")}
+      ${field("allowable","Limite (MPa)")}${field("push","Effort en tête (N)")}</div>
+      <h3>Capacités fabricant · kg</h3>${field("doorRating","Jeu de charnières par porte")}${field("slideRating","Paire de coulisses par tiroir")}<p>0 = inconnue. Utilisez les limites du fabricant pour vos dimensions.</p>
+      <p>Valeurs initiales illustratives, indépendantes du décor. Renseignez les données de vos panneaux. La densité s’applique à toutes les pièces du caisson.</p>`;
+    return unit+`<h3>Assemblage · mm</h3>${tick(prefix+"join","Tourillons de 30 mm",v.join)}
+      <div class="wk-grid">${field("dowel","Diamètre")}${field("offset","Recul avant / arrière")}</div>
+      <h3>Charnières à gauche</h3><div class="wk-grid">${field("hingeCount","Par porte")}${field("cup","Ø boîtier")}
+      ${field("cupDepth","Profondeur",.1)}${field("cupInset","Axe depuis le bord",.1)}${field("plate","Recul de platine")}</div>
+      <p>Platine à deux avant-trous espacés de 32 mm. Boîtier seul, vis de fixation à adapter.</p>
+      <h3>Poignées</h3>${tick(prefix+"pulls","Prévoir des poignées",v.pulls)}${field("pitch","Entraxe · 0 pour un bouton")}
+      <h3>Coulisses latérales</h3><div class="wk-grid">${field("runner","Longueur")}${field("slide","Jeu par côté",.1)}</div>
+      <p>Avant-trous à 30 mm des extrémités. Contrôlez les gabarits réels de la quincaillerie avant de percer.</p>`;
+  }
+  const lines=list=>list.map(v=>`<p>${esc(v)}</p>`).join("");
+  const hardware=()=>`<h3>Quincaillerie et accessoires à prévoir</h3>${table(["Désignation","Quantité"],design.hardware)}
+    ${design.steps.map(([tag,...list])=>`<h3>${tag} · Ordre de montage</h3>${lines(list.map((s,i)=>(i+1)+". "+s))}`).join("")}`;
+  function mechanics(){
+    return `<h2>Vérifications mécaniques indicatives</h2>
+      <p>Modèle simplifié, sans certification de charge. Tablettes sur deux appuis, charge uniforme et poids propre, flexion instantanée. Critère choisi : portée / 300. Le fluage, les chocs, les fixations, les assemblages et le voilement ne sont pas calculés.</p>
+      <p>Basculement vers l’avant autour du pied avant, caisson seul, portes à 90°, tiroirs chargés en pleine extension, tablettes vides. Effort horizontal en tête. Quincaillerie et ancrage exclus. Un solde positif ne garantit pas la stabilité.</p>
+      ${design.analysis.map(({tag,mass,sag,c,restoring,tipping,maxDoor,maxDrawer})=>`<h3>${tag} · ${mm(mass)} kg de panneaux · Solde ${mm(restoring-tipping)} N·m</h3>
+        <p>Densité ${c.density} kg/m³ · E ${c.elastic} MPa · ${c.payload} kg/tablette · ${c.drawerLoad} kg/tiroir · Effort ${c.push} N<br>Moment du poids ${mm(restoring)} N·m − effort en tête ${mm(tipping)} N·m.</p>
+        ${maxDoor?'<p>Porte la plus lourde : '+mm(maxDoor)+' kg · Limite du jeu de charnières : '+(c.doorRating||"inconnue")+' kg</p>':""}
+        ${maxDrawer?'<p>Tiroir chargé le plus lourd : '+mm(maxDrawer)+' kg · Limite de la paire de coulisses : '+(c.slideRating||"inconnue")+' kg</p>':""}
+        ${sag.length?table(["Repère","Portée mm","Flèche mm","L/300 mm","MPa","Limite MPa","Calcul"],sag.map(v=>[v.id,v.L,mm(v.def),mm(v.limit),mm(v.stress),c.allowable,v.def>v.limit||v.stress>c.allowable?"Dépassement":"Sous seuils"])):"<p>Pas de tablette à calculer.</p>"}`).join("")}
+      <h3>À vérifier avant fabrication</h3>${lines([...design.errors,...design.warnings])}
+      <p>Faire vérifier le meuble et son ancrage par une personne qualifiée. Les seuils de calcul ne constituent pas une charge maximale autorisée.</p>`;
+  }
+  function drilling(print){
+    const groups=new Map();
+    for(const b of design.bores){
+      if(!print&&!b.id.startsWith("C"+(index+1)+"-"))continue;
+      const title=b.id+" · "+b.face+" · "+b.w+" × "+b.h+" mm";
+      if(!groups.has(title))groups.set(title,[]);
+      groups.get(title).push(b);
+    }
+    const list=[...groups];
+    if(!list.length)return "<p>Aucun perçage prévu.</p>";
+    borePage=Math.min(borePage,list.length-1);
+    const intro=`<h3>Perçages · mm</h3><p>Axes du meuble assemblé, vus en projection sans miroir. X vers la droite, Y vers le haut, Z vers l’avant. Origine au minimum des deux axes de la face. Contrôler le sens de chaque face avant report.</p>`;
+    if(print)return intro+table(["Repère","Face","Axes","U","V","Ø","Prof.","Opération","Lien"],design.bores.map(b=>[b.id,b.face,b.axes,mm(b.x),mm(b.y),b.dia,b.depth,b.kind,b.link]));
+    const [title,points]=list[borePage],{w,h,axes}=points[0],r=Math.max(w,h)/110;
+    return intro+select("bore","Face à inspecter",borePage,list.map(a=>a[0]))+
+      `<div class="wk-drill"><svg viewBox="${-5*r} ${-4*r} ${w+10*r} ${h+9*r}"><rect width="${w}" height="${h}" stroke="#43729e" fill="#e2edf8" stroke-width="${r*.16}"/>
+        ${points.map((b,i)=>`<circle cx="${b.x}" cy="${h-b.y}" r="${Math.max(b.dia/2,r*.65)}" fill="#184c9d"><title>${i+1} · ${b.kind} · ${b.x} / ${b.y}</title></circle>`).join("")}
+        <g font-size="${r*2.7}" fill="currentColor"><text x="0" y="${h+3*r}">0</text><text x="${w}" y="${h+3*r}">${axes[0]}</text><text x="${-3*r}" y="0">${axes[2]}</text></g></svg></div>
+        ${table(["N°","Opération",axes[0],axes[2],"Ø","Profondeur","Lien"],points.map((b,i)=>[i+1,b.kind,mm(b.x),mm(b.y),b.dia,b.depth,b.link]))}`;
+  }
+
   function controls(){
     const u=project.units[index],prefix="units."+index+".",o=design.openings[index];
     const field=(id,label)=>num(prefix+id,label,u[id]);
@@ -72,7 +128,9 @@
       <h3>Dimensions hors tout · mm</h3><div class="wk-grid">${field("w","Largeur")}${field("h","Hauteur")}${field("d","Profondeur")}${field("t","Épaisseur")}</div>
       ${select(prefix+"finish","Panneaux",u.finish,M.finishes.slice(0,4))}
       <div class="wk-grid">${field("cols","Colonnes")}${field("rows","Tablettes / colonne")}</div>
-      ${tick(prefix+"doors","Une façade par colonne · retrait de 2 mm",u.doors)}
+      ${tick(prefix+"doors","Porte au-dessus des tiroirs, retrait 2 mm",u.doors)}
+      ${num(prefix+"drawers","Tiroirs bas par colonne · 0 à 6",Joinery.options(u).drawers)}
+      <p>Les tiroirs occupent la première ouverture. Réglez la longueur des coulisses dans Assemblages.</p>
       ${tick(prefix+"back","Fond HDF rapporté · 3 mm",u.back)}
       ${u.rows?`<label>Dessous des tablettes depuis le bas (mm)<input data-prop="${prefix}levels" value="${esc(u.levels)}" placeholder="${o.levels.join(", ")}"></label><p>Séparez les hauteurs par des virgules. Laissez vide pour une répartition régulière.</p>`:""}
       <h3>Ouvertures utiles · mm</h3><p>Largeurs par colonne : ${o.spans.join(" / ")}<br>Hauteurs du bas vers le haut : ${o.gaps.join(" / ")}<br>Profondeur : ${o.inner}</p>
@@ -80,9 +138,9 @@
   }
   function preview(){
     if(!stage)stage=new (window.__BYGGA_REQUIRE__(80090).Stage)($("wk-stage"),{interactive:true,callout:false,labels:true,loop:true});
-    const plan=structuredClone(design.plan);
-    if(hide)plan.items=plan.items.filter((it,i)=>!plan.parts[i].name.startsWith("Façade"));
+    const plan=WorkshopView.preview(design,project,hide,exploded);
     stage.setPlan(plan);
+    if(realistic)WorkshopView.texture(stage,design);
     stage.setMode({kind:"assembled",dims:true});
     stage.resetView();
   }
@@ -123,14 +181,22 @@
   function render(){
     const p=project,r=result,area=$("wk-area"),setSide=value=>refreshFields($("wk-side"),value);
     $("wk-name").value=p.name;
-    document.querySelectorAll("#wk-tabs button").forEach((el,i)=>el.classList.toggle("chosen",i===tab));
+    document.querySelectorAll("#wk-tabs button").forEach((el,i)=>el.classList.toggle("chosen",el.dataset.do==="tab:"+tab));
     $("wk-stage").hidden=tab!==0;
     area.hidden=tab===0;
     $("wk-tools").hidden=tab!==0;
+    $("wk-motion").textContent=exploded?"Refermer":"Ouvrir portes et tiroirs";
+    $("wk-texture").textContent=realistic?"Vue technique":"Matières";
     $("wk-hide").textContent=hide?"Afficher les façades":"Masquer les façades";
     $("wk-summary").textContent=`${design.width} × ${design.height} × ${design.depth} mm   ·   ${design.cuts.length} pièces   ·   ${r.sheets.length} panneau${r.sheets.length>1?"x":""} / chute${r.sheets.length>1?"s":""}   ·   ${r.missing.length?"Débit incomplet":euro(r.cost)+(r.buy.some(b=>b.qty&&!b.price)?" (prix manquants)":"")}`;
     $("wk-alert").textContent=r.missing.length?"Hors format : "+r.missing.slice(0,5).map(c=>c.label+" ("+c.l+" × "+c.w+")").join(", ")+" — adaptez le stock avant l’export.":"";
-    $("wk-alert").hidden=!r.missing.length;
+    if(design.errors.length)$("wk-alert").textContent=design.errors[0]+" Voir Assemblages.";
+    $("wk-alert").hidden=!r.missing.length&&!design.errors.length;
+    if(tab===4){
+      setSide(adjust(false));
+      area.innerHTML="<h2>Assemblages · "+design.bores.length+" perçages au total</h2>"+lines(design.errors)+drilling(false)+hardware();
+    }
+    if(tab===5){setSide(adjust(true));area.innerHTML=mechanics();}
     $("wk-back").disabled=!past.length;$("wk-next").disabled=!future.length;
     if(tab===0){setSide(controls());preview();}
     if(tab===1){
@@ -149,14 +215,15 @@
     }
     if(tab===3){
       setSide(`<h3>Dossier de fabrication</h3>${btn("pdf","Enregistrer le PDF","primary")}${btn("dxf","Plans DXF + débit CSV (.zip)")}
-      <p>Contours de coupe en mm à l’échelle 1:1, sans parcours machine ni perçages.</p>
-      <h3>Assemblage des caissons</h3><div class="wk-line">${btn("step","STEP")}${btn("stl","STL")}${btn("obj","OBJ")}${btn("3mf","3MF")}</div>
+      <p>Contours 1:1, plans de perçage séparés par face et listes CSV. Sans parcours machine.</p>
+      ${btn("fusion","Fusion 360 · panneaux percés (.py)")}<p>Modèle piloté par les paramètres de chaque panneau. Vérifiez la position des assemblages après édition.</p>
+      <h3>Volumes bruts sans perçages</h3><div class="wk-line">${btn("step","STEP")}${btn("stl","STL")}${btn("obj","OBJ")}${btn("3mf","3MF")}</div>
       <p>Modèle complet en mm, façades incluses. Les pièces libres figurent uniquement dans le dossier de fabrication.</p>
       <h3>Avant fabrication</h3><p>Contrôlez les dimensions réelles, les charges, les fixations, les chants et le dégagement des charnières. Le calcul couvre les panneaux bruts. Il ne valide ni la stabilité ni les assemblages.</p>`);
       area.innerHTML=`<h2>${r.missing.length?"Budget incomplet":"Budget estimé"} · ${euro(r.cost)}</h2>${purchases()}
       <p>Frais annexes : ${euro(p.extras)} · Surface utilisée : ${r.yield.toFixed(1)} %</p>
       <p>${r.buy.some(b=>b.qty&&!b.price)?"Prix à compléter dans Découpe pour les panneaux à 0 €.":""}</p>
-      <h3>Élévation de face · sans façades</h3><div class="wk-diagram">${elevation()}</div>`;
+      ${lines(design.warnings)}<h3>Élévation de face · sans façades</h3><div class="wk-diagram">${elevation()}</div>`;
     }
   }
   function report(){
@@ -165,10 +232,13 @@
     <div class="wk-elevation">${elevation()}</div>
     ${table(["Caisson","L × H × P","Ép.","Dessous des tablettes depuis le bas","Façades"],p.units.map((a,i)=>["C"+(i+1),[a.w,a.h,a.d].join(" × "),a.t,design.openings[i].levels.join(", ")||"—",a.doors?a.cols:0]))}
     <p>Montants toute hauteur. Dessus et dessous entre montants. Fond rapporté de 3 mm si prévu. Façades en applique, retrait de 2 mm par bord.</p>
-    <p>Valider cotes, chants, fixations, stabilité et quincaillerie avant fabrication. Aucun perçage inclus.</p>
+    <p>Valider cotes, chants, fixations, stabilité et quincaillerie avant fabrication. Les perçages sont des propositions à vérifier avec les gabarits réels.</p>
     <h2>Achats · ${euro(r.cost)} ${r.buy.some(b=>b.qty&&!b.price)?"(prix incomplets)":""}</h2>${purchases()}
     <p>Frais annexes inclus : ${euro(p.extras)} · Rendement : ${r.yield.toFixed(1)} %</p>
     <p style="white-space:pre-wrap">${esc(p.notes)}</p><h2 class="wk-break">Débit · mm</h2>${cuts()}
+    <div class="wk-break">${hardware()}</div>
+    <div class="wk-break">${drilling(true)}</div>
+    <div class="wk-break">${mechanics()}</div>
     ${r.sheets.map((s,i)=>`<section class="wk-break"><h2>${sheetName(s,i)}</h2>
       <p>Trait ${p.kerf} mm · Marge ${p.margin} mm · ${p.grain?"Fil suivant la longueur":"Rotation autorisée"} · Origine en haut à gauche, Y vers le bas</p>
       <div class="wk-map">${board(s)}</div>
@@ -176,16 +246,16 @@
   }
   // Used by --test-workshop in a fresh output directory. Never modify the saved draft.
   window.workshopExample=()=>{
-    const unit={...M.cabinet(1875,2430,450),cols:3,doors:true,rows:3};
+    const unit={...M.cabinet(1875,2430,450),cols:3,doors:true,rows:3,drawers:1,runner:350,finish:1,levels:"250,950,1650"};
     project=M.project("Bibliothèque à trois colonnes",unit);
     project.notes="Exemple de conception. Les tarifs sont fictifs. Vérifier la portée des tablettes et le système de fixation.";
     project.extras=45;
     calc(project);
-    project.stock[0].price=65;project.stock[1].price=25;
+    for(const s of project.stock)s.price=({"1-18":95,"2-12":52,"2-6":36,"4-3":25})[s.key]??0;
     [design,result]=calc(project);
-    if(result.missing.length)throw new Error("Exemple incomplet.");
+    if(result.missing.length||design.errors.length)throw new Error("Exemple incomplet.");
     report();
-    return {project,plan:design.plan,sheets:sheetData()};
+    return {project,plan:design.plan,sheets:sheetData(),bores:design.bores};
   };
   function sheetData(){return result.sheets.map(s=>({l:s.l,w:s.w,placed:s.placed}));}
   function send(action,properties={}){
@@ -202,6 +272,8 @@
       case "open":send("work_open");return;
       case "save":send("work_save",{project});return;
       case "tab":tab=+i;render();$("wk-area").scrollTop=$("wk-side").scrollTop=0;return;
+      case "motion":exploded=!exploded;hide=false;render();return;
+      case "texture":realistic=!realistic;render();return;
       case "hide":hide=!hide;render();return;
       case "reset":stage.resetView();return;
       case "copy":case "add":
@@ -212,10 +284,12 @@
       case "dropLoose":p.loose.splice(+i,1);break;
       case "scrap":p.stock[i].scraps.push({l:800,w:600});break;
       case "dropScrap":p.stock[i].scraps.splice(+j,1);break;
-      case "pdf":case "dxf":
+      case "fusion":case "pdf":case "dxf":
+        if(design.errors.length)throw new Error("Résolvez les conflits dans Assemblages.");
+        if(key==="fusion"){send("work_fusion",{plan:design.plan});return;}
         if(result.missing.length)throw new Error("Corrigez les pièces hors format dans Découpe.");
         if(key==="pdf"){report();send("work_pdf");}
-        else send("work_dxf",{sheets:sheetData()});
+        else send("work_dxf",{sheets:sheetData(),bores:design.bores});
         return;
       case "stl":case "step":case "obj":case "3mf":
         send("export_"+key,{plan:design.plan,scaleFactor:1,zUp:true,includeHoles:false});return;
@@ -256,7 +330,8 @@
     };
     dialog.onchange=e=>guard(()=>{
       const el=e.target,id=el.dataset.prop;if(!id)return;
-      if(id==="unit"){index=+el.value;render();return;}
+      if(id==="unit"){index=+el.value;borePage=0;render();return;}
+      if(id==="bore"){borePage=+el.value;render();return;}
       if(id==="page"){page=+el.value;render();return;}
       const p=structuredClone(project),path=id.split("."),key=path.pop();
       const obj=path.reduce((a,k)=>a[k],p);
