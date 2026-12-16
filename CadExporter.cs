@@ -1202,7 +1202,7 @@ namespace Ikehack
             sb.AppendLine($"# Ikehack — Script Parametrique Autodesk Fusion 360 pour : {OneLine(plan.Name)} ({OneLine(plan.Variant)})");
             sb.AppendLine("# Execution dans Fusion 360 : Onglet UTILITAIRES -> Scripts et complements (Shift+S)");
             sb.AppendLine("# Ce script cree les Parametres Utilisateur (fx) et construit chaque panneau");
-            sb.AppendLine("# sous forme de Composant 3D modifiable avec Esquisses, Extrusions et Percages.");
+            sb.AppendLine("# sous forme de composant rectangulaire parametre, sans percages.");
             sb.AppendLine("# Note : L'API interne de Fusion 360 utilise le centimetre (cm) : 10 mm = 1.0 cm.");
             sb.AppendLine("# =============================================================================");
             sb.AppendLine("import adsk.core, adsk.fusion, traceback, math");
@@ -1239,7 +1239,7 @@ namespace Ikehack
             }
 
             sb.AppendLine();
-            sb.AppendLine("        def create_panel_body(comp, body_name, corners_mm):");
+            sb.AppendLine("        def create_panel_body(comp, body_name, corners_mm, param):");
             sb.AppendLine("            # corners_mm: 8 points [v0..v7] in mm; v0..v3 = bottom face, v0->v4 = extrusion vector");
             sb.AppendLine("            p0 = adsk.core.Point3D.create(corners_mm[0][0]/10.0, corners_mm[0][1]/10.0, corners_mm[0][2]/10.0)");
             sb.AppendLine("            p1 = adsk.core.Point3D.create(corners_mm[1][0]/10.0, corners_mm[1][1]/10.0, corners_mm[1][2]/10.0)");
@@ -1258,10 +1258,21 @@ namespace Ikehack
             sb.AppendLine("            sub.name = body_name");
             sb.AppendLine("            sk = sub.sketches.add(sub.xYConstructionPlane)");
             sb.AppendLine("            lines = sk.sketchCurves.sketchLines");
-            sb.AppendLine("            lines.addTwoPointRectangle(adsk.core.Point3D.create(0, 0, 0), adsk.core.Point3D.create(len_u, len_v, 0))");
+            sb.AppendLine("            rect = lines.addTwoPointRectangle(sk.originPoint, adsk.core.Point3D.create(len_u, len_v, 0))");
+            sb.AppendLine("            orient = adsk.fusion.DimensionOrientations");
+            sb.AppendLine("            for i in range(2):");
+            sb.AppendLine("                line = rect.item(i)");
+            sb.AppendLine("                a, b = line.startSketchPoint, line.endSketchPoint");
+            sb.AppendLine("                horizontal = abs(a.geometry.x-b.geometry.x) > abs(a.geometry.y-b.geometry.y)");
+            sb.AppendLine("                axis = orient.HorizontalDimensionOrientation if horizontal else orient.VerticalDimensionOrientation");
+            sb.AppendLine("                label = adsk.core.Point3D.create(b.geometry.x+1, b.geometry.y+1, 0)");
+            sb.AppendLine("                dim = sk.sketchDimensions.addDistanceDimension(a, b, axis, label)");
+            sb.AppendLine("                dim.parameter.expression = param + ('_W' if horizontal else '_H')");
             sb.AppendLine("            prof = sk.profiles.item(0)");
             sb.AppendLine("            extInput = sub.features.extrudeFeatures.createInput(prof, adsk.fusion.FeatureOperations.NewBodyFeatureOperation)");
-            sb.AppendLine("            extInput.setDistanceExtent(False, adsk.core.ValueInput.createByReal(len_w))");
+            sb.AppendLine("            distance = adsk.core.ValueInput.createByString(param + '_D')");
+            sb.AppendLine("            extent = adsk.fusion.DistanceExtentDefinition.create(distance)");
+            sb.AppendLine("            extInput.setOneSideExtent(extent, adsk.fusion.ExtentDirections.PositiveExtentDirection)");
             sb.AppendLine("            ext = sub.features.extrudeFeatures.add(extInput)");
             sb.AppendLine("            ext.bodies.item(0).name = body_name");
             sb.AppendLine("            uVec = adsk.core.Vector3D.create(ux/len_u, uy/len_u, uz/len_u)");
@@ -1269,7 +1280,7 @@ namespace Ikehack
             sb.AppendLine("            wVec = adsk.core.Vector3D.create(wx/len_w, wy/len_w, wz/len_w)");
             sb.AppendLine("            mat = adsk.core.Matrix3D.create()");
             sb.AppendLine("            mat.setWithCoordinateSystem(p0, uVec, vVec, wVec)");
-            sb.AppendLine("            occ.transform = mat");
+            sb.AppendLine("            occ.transform2 = mat");
             sb.AppendLine();
 
             int idx = 1;
@@ -1299,14 +1310,14 @@ namespace Ikehack
                         Vec3 w = TransformPoint(c, item.Pos, item.Rot, opts) + shift;
                         return $"[{F(w.X)},{F(w.Y)},{F(w.Z)}]";
                     });
-                    sb.AppendLine($"        create_panel_body(rootComp, '{bName}', [{string.Join(",", coords)}])");
+                    sb.AppendLine($"        create_panel_body(rootComp, '{bName}', [{string.Join(",", coords)}], 'Part_{SanitizeIdentifier(lbl)}')");
                 }
             }
 
             sb.AppendLine("        if design.snapshots.hasPendingSnapshot:");
             sb.AppendLine("            design.snapshots.add()");
             sb.AppendLine("        app.activeViewport.fit()");
-            sb.AppendLine($"        if ui: ui.messageBox('Modele 3D {modelTitle} genere avec succes !\\nLes parametres sont indicatifs. Modifiez les esquisses directement.')");
+            sb.AppendLine($"        if ui: ui.messageBox('Modele 3D {modelTitle} genere avec succes !\\nLes parametres Part_ pilotent les panneaux. Les cotes Total_ sont indicatives. Verifiez les positions apres modification.')");
             sb.AppendLine("    except:");
             sb.AppendLine("        if ui: ui.messageBox('Erreur lors de la generation Fusion 360:\\n{}'.format(traceback.format_exc()))");
 

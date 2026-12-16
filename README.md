@@ -13,7 +13,7 @@
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0f62fe" />
   <img alt=".NET" src="https://img.shields.io/badge/.NET-8.0-512bd4" />
   <img alt="UI" src="https://img.shields.io/badge/UI-WPF%20%2B%20WebView2-0f62fe" />
-  <img alt="Version" src="https://img.shields.io/badge/version-1.2.0-2ea44f" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-2ea44f" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f" />
 </p>
 
@@ -45,9 +45,9 @@
 
 ## 🇬🇧 English
 
-### Workshop · version 1.2.0 from source
+### Workshop · version 1.3.0 from source
 
-Open **Atelier de fabrication** to design rectangular cabinets in millimetres. Use the selected model as a dimensional starting point, save an editable project, plan cuts and estimate purchases. The [workshop guide](docs/ATELIER.md) covers the fabrication PDF, DXF, CSV and 3MF outputs. The prebuilt 1.1.0 download predates this feature.
+Open **Atelier de fabrication** to design rectangular cabinets in millimetres. Use the selected model as a dimensional starting point, save an editable project, plan cuts and estimate purchases. Add drawers, doors, handles and dowels, inspect drilling patterns, and compare shelf deflection and overturning scenarios. The [workshop guide](docs/ATELIER.md) covers the fabrication PDF, DXF, CSV and 3MF outputs. The prebuilt 1.1.0 download predates this feature.
 
 ### Overview
 
@@ -178,9 +178,9 @@ MIT, see [LICENSE](LICENSE). Third-party code (Bygga, three.js) keeps its own MI
 
 ## 🇫🇷 Français
 
-### Atelier de fabrication · version 1.2.0 depuis les sources
+### Atelier de fabrication · version 1.3.0 depuis les sources
 
-Le bouton **Atelier de fabrication** ouvre un éditeur de caissons en millimètres. Le [guide de l’atelier](docs/ATELIER.md) détaille les projets, les plans de coupe, le budget et les exports PDF, DXF, CSV et 3MF. Le téléchargement 1.1.0 décrit ci-dessous est antérieur à cet atelier.
+Le bouton **Atelier de fabrication** ouvre un éditeur de caissons en millimètres. Ajoutez tiroirs, portes, poignées et tourillons, examinez les perçages puis contrôlez les hypothèses de charge. Le [guide de l’atelier](docs/ATELIER.md) détaille les projets, les plans de coupe, le budget et les exports PDF, DXF, CSV et 3MF. Le téléchargement 1.1.0 décrit ci-dessous est antérieur à cet atelier.
 
 ### Présentation
 

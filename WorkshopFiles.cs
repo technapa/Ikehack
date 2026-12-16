@@ -40,7 +40,85 @@ internal static class WorkshopFiles
             dxf.Append($"0\nLINE\n8\n{layer}\n10\n{F(xs[i])}\n20\n{F(ys[i])}\n30\n0\n11\n{F(xs[i+1])}\n21\n{F(ys[i+1])}\n31\n0\n");
     }
 
-    internal static void WriteCutPack(string path, JsonElement sheets)
+    internal static void WriteFusion(string path, JsonElement plan)
+    {
+        if (plan.GetProperty("items").GetArrayLength() is < 1 or > 600 ||
+            plan.GetProperty("parts").GetArrayLength() is < 1 or > 600)
+            throw new InvalidDataException("Nombre de panneaux incorrect.");
+        var parts = plan.GetProperty("parts").EnumerateArray().ToDictionary(p => p.GetProperty("id").GetString()!);
+        var panels = new List<object>();
+        int count = 0;
+        foreach (var item in plan.GetProperty("items").EnumerateArray())
+        {
+            var part = parts[item.GetProperty("ref").GetString()!];
+            var size = Vector(part.GetProperty("size"));
+            var final = item.GetProperty("final");
+            var pos = Vector(final.GetProperty("pos"));
+            if (size.Any(v=>v<=0 || v>20000) || Vector(final.GetProperty("rot")).Any(v=>v!=0))
+                throw new InvalidDataException("Dimensions ou rotation non prises en charge.");
+            var holes = new List<object>();
+            foreach (var hole in item.GetProperty("holes").EnumerateArray())
+            {
+                var n = Vector(hole.GetProperty("n"));
+                var p = Vector(hole.GetProperty("p"));
+                double r = hole.GetProperty("r").GetDouble(), depth = hole.GetProperty("depth").GetDouble();
+                int axis = Array.FindIndex(n,v=>Math.Abs(v)==1);
+                if (++count>20000 || axis<0 || n.Count(v=>v!=0)!=1 || r is <=0 or >100 || depth<=0 || depth>size[axis]
+                    || Math.Abs(p[axis]-n[axis]*size[axis]/2)>0.001
+                    || Enumerable.Range(0,3).Any(k=>k!=axis && Math.Abs(p[k])+r>=size[k]/2))
+                    throw new InvalidDataException("Perçage hors panneau.");
+                holes.Add(new { n,p,r,depth });
+            }
+            string name=part.GetProperty("label").GetString()+" "+part.GetProperty("name").GetString();
+            panels.Add(new { name,size,pos,holes });
+        }
+        using var stream=typeof(WorkshopFiles).Assembly.GetManifestResourceStream("Ikehack.WorkshopFusion.py")!;
+        using var reader=new StreamReader(stream);
+        File.WriteAllText(path,reader.ReadToEnd().Replace("__IKEHACK_DATA__",CadExporter.PyStr(JsonSerializer.Serialize(panels))));
+    }
+
+    private static double[] Vector(JsonElement value)
+    {
+        if (value.GetArrayLength()!=3) throw new InvalidDataException("Vecteur incomplet.");
+        var v=value.EnumerateArray().Select(x=>x.GetDouble()).ToArray();
+        if (v.Any(x=>!double.IsFinite(x)||Math.Abs(x)>100000)) throw new InvalidDataException("Coordonnée hors limites.");
+        return v;
+    }
+
+    private static void Drilling(ZipArchive zip, JsonElement bores, HashSet<string> ids)
+    {
+        if (bores.GetArrayLength()>20000) throw new InvalidDataException("Trop de perçages.");
+        var csv=new StringBuilder("Repère;Face;Axes;U_mm;V_mm;Diamètre_mm;Profondeur_mm;Opération;Liaison\r\n");
+        var faces=new Dictionary<string,string> { ["Gauche"]="Z/Y",["Droite"]="Z/Y",["Haut"]="X/Z",
+            ["Bas"]="X/Z",["Avant"]="X/Y",["Arrière"]="X/Y" };
+        foreach(var group in bores.EnumerateArray().GroupBy(b=>(Id:b.GetProperty("id").GetString()!,Face:b.GetProperty("face").GetString()!)))
+        {
+            var (id,face)=group.Key;
+            if(!ids.Contains(id)||!faces.TryGetValue(face,out var axes)) throw new InvalidDataException("Face de perçage inconnue.");
+            var first=group.First();
+            double w=first.GetProperty("w").GetDouble(), h=first.GetProperty("h").GetDouble();
+            if(w is <=0 or >20000 || h is <=0 or >20000) throw new InvalidDataException("Face hors limites.");
+            var dxf=new StringBuilder("0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n");
+            Rectangle(dxf,"REFERENCE",0,0,w,h);
+            foreach(var b in group)
+            {
+                double x=b.GetProperty("x").GetDouble(), y=b.GetProperty("y").GetDouble();
+                double r=b.GetProperty("dia").GetDouble()/2, depth=b.GetProperty("depth").GetDouble();
+                string kind=b.GetProperty("kind").GetString()!, link=b.GetProperty("link").GetString()!;
+                if(r is <=0 or >100 || depth is <=0 or >100 || x<r || y<r || x+r>w || y+r>h ||
+                    kind.Length is 0 or >50 || !char.IsLetter(kind[0]) || kind.Any(ch=>!char.IsLetter(ch)&&ch!=' ') ||
+                    link.Length>40 || (link.Length>0 && !char.IsAsciiLetter(link[0])) || link.Any(ch=>!char.IsAsciiLetterOrDigit(ch)&&ch!='-'))
+                    throw new InvalidDataException("Opération non valide.");
+                dxf.Append($"0\nCIRCLE\n8\nPROF_{F(depth)}\n10\n{F(x)}\n20\n{F(y)}\n30\n0\n40\n{F(r)}\n");
+                csv.Append($"{id};{face};{axes};{F(x)};{F(y)};{F(2*r)};{F(depth)};{kind};{link}\r\n");
+            }
+            Entry(zip,$"Percages/{id}-{face}.dxf",dxf.Append("0\nENDSEC\n0\nEOF\n").ToString().Replace("\n","\r\n"));
+        }
+        Entry(zip,"Percages.csv",csv.ToString(),true);
+    }
+
+
+    internal static void WriteCutPack(string path, JsonElement sheets, JsonElement bores=default)
     {
         if (sheets.GetArrayLength() is < 1 or > 600) throw new InvalidDataException("Nombre de plans incorrect.");
         string[] finishes = { "Mélaminé blanc", "Chêne", "Contreplaqué", "MDF", "HDF" };
@@ -79,6 +157,7 @@ internal static class WorkshopFiles
             Entry(zip, $"Panneau-{sheet:D3}.dxf", dxf.Append("0\nENDSEC\n0\nEOF\n").ToString().Replace("\n","\r\n"));
         }
         Entry(zip, "Debit.csv", csv.ToString(), true);
+        if (bores.ValueKind==JsonValueKind.Array) Drilling(zip,bores,ids);
     }
 
     internal static void Write3mf(string path, PlanData plan)

@@ -458,7 +458,7 @@
             <div>
               <div class="export-card-title">Script Python pour Fusion 360</div>
               <div class="export-card-desc">
-                Génère un script Python (`.py`) pour <em>Fusion 360 &rarr; Utilitaires &rarr; Scripts et compléments</em> qui reconstruit des panneaux rectangulaires sans perçages. Les paramètres sont indicatifs et ne pilotent pas les esquisses.
+                Les paramètres Part_ pilotent les panneaux rectangulaires, sans perçages. Les dimensions Total_ restent indicatives. Pour les perçages, utilisez l’export Fusion de l’atelier.
               </div>
             </div>
             <span class="export-format-tag">.PY</span>
@@ -558,7 +558,7 @@
       <button data-do="close">Fermer</button>
     </header>
     <nav id="wk-tabs">
-      <button data-do="tab:0">Conception</button><button data-do="tab:1">Débit</button>
+      <button data-do="tab:0">Conception</button><button data-do="tab:4">Assemblages</button><button data-do="tab:5">Mécanique</button><button data-do="tab:1">Débit</button>
       <button data-do="tab:2">Découpe</button><button data-do="tab:3">Budget et exports</button>
       <span id="wk-summary"></span>
     </nav>
@@ -567,14 +567,16 @@
       <aside id="wk-side"></aside>
       <main>
         <div id="wk-stage" class="stage"></div>
-        <div id="wk-tools"><button id="wk-hide" data-do="hide">Masquer les façades</button><button data-do="reset">Recadrer</button></div>
+        <div id="wk-tools"><button id="wk-hide" data-do="hide">Masquer les façades</button><button data-do="motion" id="wk-motion">Ouvrir</button><button data-do="texture" id="wk-texture">Vue technique</button><button data-do="reset">Recadrer</button></div>
         <div id="wk-area" hidden></div>
       </main>
     </div>
     <footer id="wk-status" role="status"></footer>
   </dialog>
   <div id="wk-print"></div>
+  <script src="joinery.js"></script>
   <script src="workshop-model.js"></script>
+  <script src="workshop-view.js"></script>
   <script src="workshop.js"></script>
   <script src="app.js"></script>
 </body>
