@@ -1,0 +1,5 @@
+<Project>
+  <Target Name="LocalLauncher" DependsOnTargets="ResolveFrameworkReferences;_GetAppHostPaths">
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)" AppHostDestinationPath="$(MSBuildProjectDirectory)\bin\Publication\Ikehack.exe" AppBinaryName="lib\Ikehack.dll" IntermediateAssembly="$(MSBuildProjectDirectory)\bin\Publication\lib\Ikehack.dll" WindowsGraphicalUserInterface="true" />
+  </Target>
+</Project>

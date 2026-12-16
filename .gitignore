@@ -46,3 +46,6 @@ project-backups/
 
 # --- Voix neuronale (régénérée par tools/fetch_voice.py) ---
 Voice/
+
+# Projets personnels de fabrication
+*.ikehack

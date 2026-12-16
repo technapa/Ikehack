@@ -84,6 +84,33 @@ namespace Ikehack
 
         private async void CoreWebView2_NavigationCompleted(object? sender, CoreWebView2NavigationCompletedEventArgs e)
         {
+            if (App.WorkshopTestDirectory is string target)
+            {
+                try
+                {
+                    if (!e.IsSuccess) throw new IOException("Chargement de l’atelier impossible.");
+                    var json = await WebView.CoreWebView2.ExecuteScriptAsync("window.workshopExample()");
+                    using var doc = JsonDocument.Parse(json);
+                    var root = doc.RootElement;
+                    var file = Path.Combine(target, "Bibliotheque.ikehack");
+                    File.WriteAllText(file, root.GetProperty("project").GetRawText());
+                    WorkshopFiles.ReadProject(file);
+                    var plan = CadExporter.ParsePlanJson(root.GetProperty("plan").GetRawText());
+                    if (SecurityGuards.CheckPlanLimits(plan, 1) != null || plan.Items.Count != 19)
+                        throw new InvalidDataException("Assemblage inattendu.");
+                    WorkshopFiles.WriteCutPack(Path.Combine(target,"Decoupe.zip"),root.GetProperty("sheets"));
+                    WorkshopFiles.Write3mf(Path.Combine(target,"Bibliotheque.3mf"),plan);
+                    CadExporter.WriteStepAp214(Path.Combine(target,"Bibliotheque.step"),plan,new ExportOptions());
+                    await PrintWorkshop(Path.Combine(target,"Bibliotheque.pdf"));
+                    Environment.Exit(0);
+                }
+                catch (Exception ex)
+                {
+                    File.WriteAllText(Path.Combine(target,"erreur.txt"), ex.ToString());
+                    Environment.Exit(2);
+                }
+                return;
+            }
             if (string.IsNullOrWhiteSpace(App.SmokeTestScreenshotPath))
                 return;
 
@@ -131,6 +158,13 @@ namespace Ikehack
                 string action = root.TryGetProperty("action", out var actProp) ? (actProp.GetString() ?? "") : "";
                 switch (action)
                 {
+                    case "work_open":
+                    case "work_save":
+                    case "work_pdf":
+                    case "work_dxf":
+                    case "export_3mf":
+                        WorkshopCommand(action, root.Clone());
+                        break;
                     case "export_stl":
                         HandleExport(root, "stl");
                         break;
@@ -195,6 +229,76 @@ namespace Ikehack
             {
                 SendToast("error", "Erreur d'exécution : " + ex.Message, null);
             }
+        }
+
+        private async System.Threading.Tasks.Task PrintWorkshop(string path)
+        {
+            var settings = WebView.CoreWebView2.Environment.CreatePrintSettings();
+            settings.ShouldPrintBackgrounds = true;
+            settings.ShouldPrintHeaderAndFooter = false;
+            settings.PageWidth = 210 / 25.4;
+            settings.PageHeight = 297 / 25.4;
+            if (!await WebView.CoreWebView2.PrintToPdfAsync(path, settings))
+                throw new IOException("Impression PDF impossible.");
+        }
+
+        private async void WorkshopCommand(string action, JsonElement message)
+        {
+            try
+            {
+                if (action == "work_open")
+                {
+                    var open = new Microsoft.Win32.OpenFileDialog { Filter = "Projet Ikehack|*.ikehack" };
+                    if (open.ShowDialog(this) != true) return;
+                    var project = WorkshopFiles.ReadProject(open.FileName);
+                    WebView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "work_open", project }));
+                    return;
+                }
+                var (ext, title) = action switch
+                {
+                    "work_save" => ("ikehack", "Projet Ikehack"),
+                    "work_pdf" => ("pdf", "Dossier de fabrication"),
+                    "work_dxf" => ("zip", "Plans DXF et débit CSV"),
+                    "export_3mf" => ("3mf", "Assemblage 3MF"),
+                    _ => throw new InvalidOperationException()
+                };
+                var save = new SaveFileDialog { Title = title, Filter = $"{title}|*.{ext}", DefaultExt = "." + ext,
+                    InitialDirectory = _defaultExportsDir, FileName = "Atelier." + ext, OverwritePrompt = true };
+                if (save.ShowDialog(this) != true) return;
+                if (!Path.GetExtension(save.FileName).Equals("." + ext, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Extension attendue : ." + ext);
+                string tmp = Path.Combine(Path.GetDirectoryName(save.FileName)!, $"{Guid.NewGuid():N}.{ext}");
+                try
+                {
+                    switch (action)
+                    {
+                        case "work_save":
+                            string data = message.GetProperty("project").GetRawText();
+                            if (Encoding.UTF8.GetByteCount(data) > WorkshopFiles.ProjectLimit)
+                                throw new InvalidDataException("Projet trop volumineux.");
+                            File.WriteAllText(tmp, data);
+                            break;
+                        case "work_pdf":
+                            await PrintWorkshop(tmp);
+                            break;
+                        case "work_dxf":
+                            await System.Threading.Tasks.Task.Run(() => WorkshopFiles.WriteCutPack(tmp, message.GetProperty("sheets")));
+                            break;
+                        case "export_3mf":
+                            var plan = CadExporter.ParsePlanJson(message.GetProperty("plan").GetRawText());
+                            if (SecurityGuards.CheckPlanLimits(plan, 1) is string error)
+                                throw new InvalidDataException(error);
+                            if (plan.Items.Count > 600 || plan.Parts.Any(p => p.Shape != "box" || p.Pieces.Count != 0))
+                                throw new InvalidDataException("Le 3MF de l’atelier accepte uniquement les panneaux.");
+                            await System.Threading.Tasks.Task.Run(() => WorkshopFiles.Write3mf(tmp, plan));
+                            break;
+                    }
+                    File.Move(tmp, save.FileName, true);
+                }
+                finally { if (File.Exists(tmp)) File.Delete(tmp); }
+                SendToast("success", "Enregistré dans " + save.FileName, save.FileName);
+            }
+            catch (Exception ex) { if (IsLoaded) SendToast("error", ex.Message, null); }
         }
 
         private void HandleExport(JsonElement root, string format)

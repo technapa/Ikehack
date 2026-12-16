@@ -13,6 +13,7 @@ public class RepositoryDocsTests
     [InlineData("README.md")]
     [InlineData("docs/ARCHITECTURE.md")]
     [InlineData("docs/VALIDATION.md")]
+    [InlineData("docs/ATELIER.md")]
     public void Local_images_and_links_exist(string document)
     {
         string path = Path.Combine(Root, document);

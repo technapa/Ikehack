@@ -1158,7 +1158,7 @@ namespace Ikehack
 
             if (solidIds.Count == 0)
             {
-                solidIds.Add(EmitSolidBox("Default_Panel", new double[] { 770, 770, 390 }, new double[] { 0, 0, 0 }, new double[] { 0, 0, 0 }, new Vec3(0, 0, 0)));
+                throw new InvalidDataException("Aucun solide à exporter dans ce plan.");
             }
 
             string itemsList = string.Join(",", solidIds.Select(s => $"#{s}")) + $",#{worldAxis}";
@@ -1306,7 +1306,7 @@ namespace Ikehack
             sb.AppendLine("        if design.snapshots.hasPendingSnapshot:");
             sb.AppendLine("            design.snapshots.add()");
             sb.AppendLine("        app.activeViewport.fit()");
-            sb.AppendLine($"        if ui: ui.messageBox('Modele 3D parametrique {modelTitle} genere avec succes !\\nVous pouvez modifier les cotes dans Modifier -> Modifier les parametres (fx).')");
+            sb.AppendLine($"        if ui: ui.messageBox('Modele 3D {modelTitle} genere avec succes !\\nLes parametres sont indicatifs. Modifiez les esquisses directement.')");
             sb.AppendLine("    except:");
             sb.AppendLine("        if ui: ui.messageBox('Erreur lors de la generation Fusion 360:\\n{}'.format(traceback.format_exc()))");
 

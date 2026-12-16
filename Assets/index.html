@@ -6,6 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
   <title>Ikehack — Studio CAO 3D &amp; notices interactives pour meubles IKEA (non officiel)</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="workshop.css" />
 </head>
 <body>
   <!-- ==================== TOPBAR (40px) ==================== -->
@@ -38,6 +39,7 @@
     </div>
 
     <div class="topbar-actions">
+      <button class="btn-top" id="open-workshop" title="Concevoir, chiffrer et fabriquer des caissons">Atelier de fabrication</button>
       <button class="btn-top" id="btn-open-exports-dir" title="Ouvrir le dossier C:\App\Ikehack\Exports dans l'Explorateur Windows">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
           <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
@@ -180,7 +182,7 @@
           </svg>
           <span class="rbtn-long">Solide .STEP (Fusion 360)</span><span class="rbtn-short">.STEP</span>
         </button>
-        <button class="rbtn rbtn-cad" id="rbtn-export-fusion-py" title="Générer un script API Python paramétrique (.py) pour Autodesk Fusion 360 avec UserParameters modifiables">
+        <button class="rbtn rbtn-cad" id="rbtn-export-fusion-py" title="Reconstituer les volumes des panneaux dans Fusion 360">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
             <polyline points="16 18 22 12 16 6"/>
             <polyline points="8 6 2 12 8 18"/>
@@ -420,7 +422,7 @@
 
             <label class="check-row">
               <input type="checkbox" id="chk-include-holes" checked />
-              <span>Usiner les perçages externes d'assemblage (CSG)</span>
+              <span>Perçages externes approximatifs (STL et OBJ uniquement)</span>
             </label>
             <label class="check-row">
               <input type="checkbox" id="chk-include-hardware" />
@@ -439,7 +441,7 @@
             <div>
               <div class="export-card-title">Solide CAO Modifiable — Fusion 360</div>
               <div class="export-card-desc">
-                Génère un fichier <strong>ISO 10303-21 (.STEP AP214)</strong> contenant chaque panneau comme un corps solide B-Rep indépendant (`MANIFOLD_SOLID_BREP`) directement modifiable dans <strong>Autodesk Fusion 360</strong>, SolidWorks ou FreeCAD.
+                Génère un fichier <strong>ISO 10303-21 (.STEP AP214)</strong> avec des volumes rectangulaires simplifiés, sans perçages. Chaque volume est un solide B-Rep indépendant (`MANIFOLD_SOLID_BREP`) directement modifiable dans <strong>Autodesk Fusion 360</strong>, SolidWorks ou FreeCAD.
               </div>
             </div>
             <span class="export-format-tag">.STEP</span>
@@ -454,9 +456,9 @@
         <div class="export-card">
           <div class="export-card-top">
             <div>
-              <div class="export-card-title">Script Paramétrique API Fusion 360</div>
+              <div class="export-card-title">Script Python pour Fusion 360</div>
               <div class="export-card-desc">
-                Génère un script Python (`.py`) pour <em>Fusion 360 &rarr; Utilitaires &rarr; Scripts et compléments</em> qui reconstruit tous les composants, esquisses, extrusions, perçages et crée les paramètres utilisateur (`Largeur_Totale`, `Hauteur_Totale`, `Profondeur_Totale`).
+                Génère un script Python (`.py`) pour <em>Fusion 360 &rarr; Utilitaires &rarr; Scripts et compléments</em> qui reconstruit des panneaux rectangulaires sans perçages. Les paramètres sont indicatifs et ne pilotent pas les esquisses.
               </div>
             </div>
             <span class="export-format-tag">.PY</span>
@@ -473,7 +475,7 @@
             <div>
               <div class="export-card-title">Impression 3D — Maillage STL Binaire</div>
               <div class="export-card-desc">
-                Exporte le meuble complet assemblé (avec soustraction booléenne des perçages et chanfreins) prêt pour Bambu Studio, PrusaSlicer, OrcaSlicer ou Cura.
+                Exporte un maillage approximatif. Vérifiez sa fermeture et ses cotes dans votre trancheur avant impression.
               </div>
             </div>
             <span class="export-format-tag">.STL</span>
@@ -544,6 +546,36 @@
   <script src="bygga-catalog.js"></script>
   <script src="bygga-builder.js"></script>
   <script src="bygga-stage.js"></script>
+  <dialog id="workshop" aria-label="Atelier de fabrication">
+    <header>
+      <strong>Atelier</strong>
+      <input id="wk-name" maxlength="70" data-prop="name" aria-label="Nom du projet">
+      <button data-do="new" title="Repartir des dimensions du modèle sélectionné dans le catalogue">Nouveau depuis le modèle</button>
+      <button data-do="open">Ouvrir</button>
+      <button data-do="save" class="primary">Enregistrer sous…</button>
+      <button id="wk-back" data-do="undo">Annuler</button>
+      <button id="wk-next" data-do="redo">Rétablir</button>
+      <button data-do="close">Fermer</button>
+    </header>
+    <nav id="wk-tabs">
+      <button data-do="tab:0">Conception</button><button data-do="tab:1">Débit</button>
+      <button data-do="tab:2">Découpe</button><button data-do="tab:3">Budget et exports</button>
+      <span id="wk-summary"></span>
+    </nav>
+    <div id="wk-alert" hidden></div>
+    <div id="wk-work">
+      <aside id="wk-side"></aside>
+      <main>
+        <div id="wk-stage" class="stage"></div>
+        <div id="wk-tools"><button id="wk-hide" data-do="hide">Masquer les façades</button><button data-do="reset">Recadrer</button></div>
+        <div id="wk-area" hidden></div>
+      </main>
+    </div>
+    <footer id="wk-status" role="status"></footer>
+  </dialog>
+  <div id="wk-print"></div>
+  <script src="workshop-model.js"></script>
+  <script src="workshop.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

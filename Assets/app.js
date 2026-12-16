@@ -113,6 +113,7 @@
 
     // Charger KALLAX 2x2 par défaut
     selectProductBySlug("kallax-2x2");
+    window.initWorkshop(() => state.currentSpec);
 
     // Traduction française des étapes (chargée à part : la notice reste en anglais si le fichier manque).
     loadStepTranslations().then(() => updateStepDock());
@@ -639,7 +640,7 @@
       <div>• <strong>Volume enveloppe :</strong> ${Math.round(w * 10)} × ${Math.round(h * 10)} × ${Math.round(d * 10)} mm</div>
       <div>• <strong>Corps solides B-Rep (STEP) :</strong> ${partItems.length} panneaux indépendants</div>
       <div>• <strong>Quincaillerie 3D :</strong> ${hwItems.length} fixations positionnées</div>
-      <div>• <strong>Usinages / Perçages CSG :</strong> ${totalHoles} alésages calculés</div>
+      <div>• <strong>Perçages du plan source :</strong> ${totalHoles} alésages calculés</div>
       <div>• <strong>Séquence de montage :</strong> ${(plan.steps || []).length} étapes animées</div>
     `;
   }
