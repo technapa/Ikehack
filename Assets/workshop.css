@@ -1,0 +1,58 @@
+#open-workshop,#workshop button.primary { background:var(--accent); color:white; border-color:transparent; font-weight:600 }
+@media(max-width:1450px){.brand-subtitle{display:none}.brand-block{min-width:auto}}
+#workshop { margin:auto;width:98vw;height:96vh;max-width:none;max-height:none;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:13px }
+#workshop[open] {display:flex;flex-direction:column}
+#workshop::backdrop {background:#0b1c3566}
+#workshop header,#wk-tabs,#wk-status {display:flex;align-items:center;gap:8px;background:var(--panel);padding:10px 16px;border-bottom:1px solid var(--border)}
+#workshop header strong {font-size:17px;margin-right:8px}
+#workshop button,#workshop input,#workshop select,#workshop textarea {border:1px solid var(--border-strong);border-radius:5px;background:var(--panel-alt);padding:7px 9px;min-width:0}
+#workshop button {cursor:pointer;white-space:nowrap}
+#workshop button:hover {border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+#workshop button:disabled {opacity:.45;cursor:default}
+#workshop input,#workshop textarea {user-select:text}
+#workshop input[type=checkbox]{accent-color:var(--accent)}
+#wk-name {flex:1;font-weight:600}
+#wk-tabs {padding:0 16px;gap:2px;flex-wrap:wrap}
+#wk-tabs button {border:none;border-radius:0;border-bottom:3px solid transparent;padding:12px;background:none;color:var(--muted)}
+#wk-tabs .chosen {border-color:var(--accent);font-weight:600;color:var(--accent)}
+#wk-summary {margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;padding:6px}
+#wk-work {display:grid;grid-template-columns:310px minmax(0,1fr);flex:1;min-height:0}
+#wk-work main {position:relative;min-height:0}
+#wk-side,#wk-area {background:var(--panel);padding:16px;overflow:auto;min-height:0;height:100%;scrollbar-width:thin}
+#wk-side {border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+#wk-side>* {flex-shrink:0}
+#wk-side label,#wk-area label {display:flex;flex-direction:column;gap:4px;font-size:12px;min-width:0}
+#wk-side .wk-check,.wk-line {display:flex;align-items:center;gap:6px;flex-direction:row}
+.wk-line {align-items:end;flex-wrap:wrap}
+.wk-line>* {flex:1}
+.wk-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#workshop h3 {font-size:13px;padding:8px 0;border-bottom:1px solid var(--border);margin-top:5px}
+#workshop h2 {font-size:18px}
+#workshop p {line-height:1.55;color:var(--muted)}
+#wk-area {padding:24px}
+#wk-area p {margin:10px 0}
+#wk-tools {position:absolute;bottom:15px;left:15px;z-index:5}
+#wk-tools button {margin-right:6px}
+#wk-alert,#wk-status.bad {padding:9px 16px;color:var(--danger);background:var(--danger-soft)}
+#wk-status {border-top:1px solid var(--border);color:var(--muted);overflow-wrap:anywhere;user-select:text}
+:is(#workshop,#wk-print) table {border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
+:is(#workshop,#wk-print) :is(td,th) {text-align:left;border-bottom:1px solid var(--border);padding:8px}
+#workshop th {background:var(--panel-alt);color:var(--muted)}
+#workshop tbody tr:hover {background:var(--accent-soft)}
+.wk-diagram {height:46vh;margin:16px auto}
+.wk-diagram svg,#wk-print svg {width:100%;height:100%}
+#wk-print {display:none}
+@media print {
+  @page {size:A4;margin:13mm}
+  html,body {width:auto!important;height:auto!important;display:block!important;overflow:visible!important;background:white!important;color:#142941!important}
+  body>*:not(#wk-print),#workshop[open] {display:none!important}
+  #workshop::backdrop {display:none!important;background:transparent}
+  #wk-print {display:block;font:10pt/1.4 'Segoe UI';overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #wk-print h1,#wk-print h2 {margin-bottom:4mm}
+  #wk-print p {margin:3mm 0}
+  #wk-print .wk-elevation {height:69mm}
+  #wk-print .wk-map {height:125mm}
+  #wk-print tr {break-inside:avoid}
+  #wk-print :is(td,th) {padding:1.6mm;border-color:#cdd7e0}
+  .wk-break {break-before:page}
+}

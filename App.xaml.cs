@@ -7,10 +7,18 @@ namespace Ikehack
     public partial class App : System.Windows.Application
     {
         public static string? SmokeTestScreenshotPath { get; private set; }
+        internal static string? WorkshopTestDirectory { get; private set; }
 
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
+            if (e.Args.Length == 2 && e.Args[0] == "--test-workshop")
+            {
+                var target = Path.GetFullPath(e.Args[1]);
+                if (Directory.Exists(target) || File.Exists(target)) { Environment.Exit(3); return; }
+                WorkshopTestDirectory = Directory.CreateDirectory(target).FullName;
+            }
 
             if (e.Args.Length > 0 && e.Args[0] == "--test-export")
             {
