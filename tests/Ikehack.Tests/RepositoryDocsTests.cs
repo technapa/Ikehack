@@ -9,18 +9,22 @@ public class RepositoryDocsTests
 {
     private static readonly string Root = TestHelpers.RepoRoot();
 
-    [Fact]
-    public void Readme_local_images_and_links_exist()
+    [Theory]
+    [InlineData("README.md")]
+    [InlineData("docs/ARCHITECTURE.md")]
+    [InlineData("docs/VALIDATION.md")]
+    public void Local_images_and_links_exist(string document)
     {
-        string readme = File.ReadAllText(Path.Combine(Root, "README.md"));
-        var targets = Regex.Matches(readme, "(?:src=\"|\\]\\()([^\")#]+)")
+        string path = Path.Combine(Root, document);
+        string directory = Path.GetDirectoryName(path)!;
+        var targets = Regex.Matches(File.ReadAllText(path), "(?:src=\"|\\]\\()([^\")#]+)")
             .Select(m => m.Groups[1].Value.Trim())
             .Where(t => !t.StartsWith("http", StringComparison.OrdinalIgnoreCase) && !t.StartsWith("mailto:", StringComparison.OrdinalIgnoreCase))
             .Distinct()
             .ToList();
 
         Assert.NotEmpty(targets);
-        var missing = targets.Where(t => !File.Exists(Path.Combine(Root, t.Replace('/', Path.DirectorySeparatorChar)))).ToList();
+        var missing = targets.Where(t => !File.Exists(Path.Combine(directory, t))).ToList();
         Assert.True(missing.Count == 0, "Fichiers manquants : " + string.Join(", ", missing));
     }
 

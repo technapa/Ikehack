@@ -130,8 +130,9 @@ Ikehack.exe --test-export C:\Temp\IkehackTest
 Ikehack.exe --smoke-test C:\Temp\smoke_ui.png
 ```
 
-Regression tests (xUnit, `tests/Ikehack.Tests`): CAD export escaping, WebView2 bridge guards,
-export limits, DevTools switch and the page's Content Security Policy. Run them in both configurations:
+Run the regression tests locally. They cover CAD exports, WebView2 security, translation, voice,
+search and the ribbon. Run both configurations to check F12 behavior. See the [architecture](docs/ARCHITECTURE.md)
+and [validation guide](docs/VALIDATION.md) (in French).
 
 ```powershell
 dotnet test tests/Ikehack.Tests -c Debug
@@ -258,9 +259,9 @@ Ikehack.exe --test-export C:\Temp\IkehackTest
 Ikehack.exe --smoke-test C:\Temp\smoke_ui.png
 ```
 
-Tests de régression (xUnit, `tests/Ikehack.Tests`) : échappement des exports CAO, contrôles du pont
-WebView2, limites d'export, désactivation de F12 et politique de sécurité (CSP) de la page. À lancer
-dans les deux configurations :
+Les tests locaux couvrent notamment les exports CAO, la sécurité de WebView2, la traduction,
+la voix, la recherche et le ruban. Exécuter les deux configurations pour vérifier le comportement
+de F12. Voir [l’architecture](docs/ARCHITECTURE.md) et [la procédure de validation](docs/VALIDATION.md).
 
 ```powershell
 dotnet test tests/Ikehack.Tests -c Debug
