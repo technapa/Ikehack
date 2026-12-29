@@ -23,7 +23,7 @@ namespace Ikehack
 
         static NeuralVoice()
         {
-            // Pages de code Windows (1252…) : nécessaires à EncodeForAnsiArgv sous .NET 8.
+            // Pages de code Windows (1252…) : nécessaires à EncodeForAnsiArgv sous .NET.
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
         }
 

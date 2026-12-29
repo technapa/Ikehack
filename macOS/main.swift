@@ -140,7 +140,8 @@ import AVFoundation
                     } else if let result = try await Task.detached(operation: {
                         try Files.run(action: action, request: data, url: url)
                     }).value {
-                        reply(["type":"work_open", "project":try JSONSerialization.jsonObject(with: result)])
+                        guard let id = body["requestId"] as? Int else { throw Failure("Demande d’ouverture invalide.") }
+                        reply(["type":"work_open", "requestId":id, "project":try JSONSerialization.jsonObject(with: result)])
                         return
                     }
                     lastExport = url

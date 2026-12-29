@@ -571,7 +571,15 @@
         <div id="wk-area" hidden></div>
       </main>
     </div>
-    <footer id="wk-status" role="status"></footer>
+    <footer class="wk-footer">
+      <span id="wk-status" role="status"></span>
+      <button id="wk-clear">Effacer le brouillon…</button>
+    </footer>
+    <dialog id="wk-confirm" aria-labelledby="wk-confirm-title" aria-describedby="wk-confirm-text">
+      <h3 id="wk-confirm-title">Effacer le brouillon local ?</h3>
+      <p id="wk-confirm-text">Les modifications non enregistrées et l’historique d’annulation seront perdus. Vos fichiers .ikehack et vos exports seront conservés.</p>
+      <div><button id="wk-cancel" autofocus>Annuler</button><button id="wk-erase">Effacer le brouillon</button></div>
+    </dialog>
   </dialog>
   <div id="wk-print"></div>
   <script src="joinery.js"></script>

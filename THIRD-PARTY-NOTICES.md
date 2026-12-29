@@ -3,6 +3,9 @@
 Ikehack ships the following third-party code. Each component keeps its own license.
 Ikehack embarque le code tiers suivant ; chaque composant garde sa propre licence.
 
+WebView2, sherpa-onnx, espeak-ng, ONNX Runtime and siwis are Windows-only. The Mac app uses WebKit and the system voices.
+WebView2, sherpa-onnx, espeak-ng, ONNX Runtime et siwis concernent uniquement Windows. La version Mac utilise WebKit et les voix du système.
+
 | Component | Version | Where | License | Source |
 |---|---|---|---|---|
 | Bygga (builder, catalog, stage, runtime) | built bundle from usebygga.com, upstream commit of 2026-10-29 or earlier | `Assets/bygga-*.js` | MIT | https://github.com/Nutlope/bygga |
@@ -13,7 +16,7 @@ Ikehack embarque le code tiers suivant ; chaque composant garde sa propre licenc
 | espeak-ng (phonemizer built into the sherpa-onnx TTS program) and its data | csukuangfj/espeak-ng @ ed530aa | `Voice/sherpa-onnx-offline-tts.exe`, `Voice/siwis/espeak-ng-data/` | GPL-3.0 (`licenses/espeak-ng-COPYING.txt`) | Source: https://github.com/csukuangfj/espeak-ng/tree/ed530aa113046142eb5115cf2fc9157854d0ffe1 |
 | ONNX Runtime | bundled with sherpa-onnx v1.13.8 | `Voice/onnxruntime*.dll` | MIT (`licenses/onnxruntime-LICENSE.txt`) | https://github.com/microsoft/onnxruntime |
 | Piper voice “siwis” (fr_FR, medium) | sherpa-onnx `tts-models` release | `Voice/siwis/fr_FR-siwis-medium.onnx` | Voice model: MIT (rhasspy/piper-voices). Training data: SIWIS French Speech Synthesis Database, University of Edinburgh, CC BY 4.0 — https://datashare.is.ed.ac.uk/handle/10283/2353 | https://huggingface.co/rhasspy/piper-voices |
-| Microsoft .NET 8 runtime (self-contained builds only) | 8.x | publish folder | MIT | https://github.com/dotnet/runtime |
+| Microsoft .NET 10 runtime | 10.x | Windows lib / macOS Engine | MIT | https://github.com/dotnet/runtime |
 
 The Bygga bundles are minified build output, not the upstream sources. To review or update
 them, start from the upstream repository above.

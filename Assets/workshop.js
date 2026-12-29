@@ -7,6 +7,7 @@
   const host=window.chrome?.webview, cache="ikehack.atelier.v1";
   let project,design,result,index=0,tab=0,page=0,stage,source,hide=false;
   const past=[],future=[];
+  let openSequence=0, pendingOpen=null;
   const btn=(id,label,style="")=>`<button type="button" data-do="${id}" class="${style}">${label}</button>`;
   const num=(id,label,v,step=1)=>`<label>${label}<input type="number" step="${step}" data-prop="${id}" value="${v}"></label>`;
   const tick=(id,label,v)=>`<label class="wk-check"><input type="checkbox" data-prop="${id}" ${v?"checked":""}>${label}</label>`;
@@ -22,15 +23,19 @@
     if(p.stock.length>120)throw new Error("Trop de formats en stock.");
     return [d,M.layout(p,d)];
   };
-  function apply(p,record=true){
+  function apply(p,record=true,persist=true){
     const [d,r]=calc(p);
     if(project&&record){
       past.push(project);if(past.length>60)past.shift();future.length=0;
     }
     project=p;design=d;result=r;
     index=Math.min(index,p.units.length-1);page=0;
-    msg("Brouillon enregistré sur cet ordinateur.");
-    try{localStorage.setItem(cache,JSON.stringify(p));}catch{msg("Brouillon indisponible. Enregistrez le fichier.",true);}
+    if(persist){
+      try{
+        localStorage.setItem(cache,JSON.stringify(p));
+        msg("Brouillon enregistré sur cet ordinateur.");
+      }catch{msg("Brouillon indisponible. Enregistrez le fichier.",true);}
+    }
     render();
   }
   function seed(){ return M.fromSpec(source()); }
@@ -269,7 +274,9 @@
       case "undo":if(past.length){future.push(project);apply(past.pop(),false);}return;
       case "redo":if(future.length){past.push(project);apply(future.pop(),false);}return;
       case "new":index=tab=0;apply(seed());return;
-      case "open":send("work_open");return;
+      case "open":
+        pendingOpen=++openSequence;
+        send("work_open",{requestId:pendingOpen});return;
       case "save":send("work_save",{project});return;
       case "tab":tab=+i;render();$("wk-area").scrollTop=$("wk-side").scrollTop=0;return;
       case "motion":exploded=!exploded;hide=false;render();return;
@@ -313,8 +320,30 @@
       try{
         const saved=localStorage.getItem(cache);
         if(saved){apply(JSON.parse(saved),false);return;}
-      }catch{msg("Le brouillon précédent est illisible.",true);}
-      apply(seed(),false);
+        msg("Le brouillon sera enregistré à la première modification.");
+      }catch{msg("Brouillon illisible. Enregistrez vos modifications dans un fichier.",true);}
+      apply(seed(),false,false);
+    };
+    const confirm=$("wk-confirm");
+    $("wk-clear").onclick=()=>confirm.showModal();
+    $("wk-cancel").onclick=()=>confirm.close();
+    $("wk-erase").onclick=()=>{
+      confirm.close();
+      try{
+        localStorage.removeItem(cache);
+        if(localStorage.getItem(cache)!==null)throw new Error();
+      }catch{
+        msg("Effacement impossible. Le projet reste ouvert.",true);
+        return;
+      }
+      pendingOpen=null;
+      past.length=future.length=0;
+      index=tab=page=borePage=0;
+      hide=exploded=false;
+      $("wk-print").replaceChildren();
+      $("wk-area").replaceChildren();
+      apply(seed(),false,false);
+      msg("Brouillon effacé. Vos fichiers sont conservés.");
     };
     dialog.onclose=()=>{stage?.dispose();stage=null;};
     dialog.onclick=e=>{
@@ -322,7 +351,7 @@
       if(cmd)guard(()=>action(cmd));
     };
     dialog.onkeydown=e=>{
-      if(!e.ctrlKey&&!e.metaKey)return;
+      if(confirm.open||(!e.ctrlKey&&!e.metaKey))return;
       const key=e.metaKey&&e.shiftKey&&e.key.toLowerCase()==="z"?"y":e.key.toLowerCase();
       if(["s","o","z","y"].includes(key)&&(!["z","y"].includes(key)||!e.target.matches("input,textarea"))){
         e.preventDefault();e.target.blur();guard(()=>action(({s:"save",o:"open",z:"undo",y:"redo"})[key]));
@@ -341,7 +370,10 @@
     });
     host?.addEventListener("message",e=>{
       const v=e.data;
-      if(v?.type==="work_open")guard(()=>{M.design(v.project);index=tab=0;apply(v.project);msg("Projet ouvert.");});
+      if(v?.type==="work_open"&&pendingOpen!==null&&v.requestId===pendingOpen){
+        pendingOpen=null;
+        guard(()=>{M.design(v.project);index=tab=0;apply(v.project);msg("Projet ouvert.");});
+      }
       if(v?.type==="export_result"&&dialog.open)msg(v.message,v.status==="error");
     });
   };

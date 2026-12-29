@@ -54,6 +54,20 @@ public class RepositoryDocsTests
         Assert.True(offenders.Count == 0, "Ancien nom TNIkea trouvé dans : " + string.Join(", ", offenders));
     }
 
+    [Fact]
+    public void Distribution_documents_match_the_current_version()
+    {
+        var project = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "Ikehack.csproj"));
+        Assert.Equal("net10.0-windows", project.Descendants("TargetFramework").Single().Value);
+        var version = project.Descendants("Version").Single().Value;
+        var readme = File.ReadAllText(Path.Combine(Root, "README.md"));
+        Assert.Contains($"/v{version}/Ikehack-v{version}-win-x64.zip", readme);
+        Assert.Contains($"/v{version}/Ikehack-{version}-macOS-Apple-Silicon.zip", readme);
+        var security = File.ReadAllText(Path.Combine(Root, "SECURITY.md"));
+        foreach (var term in new[] { "WebKit", "WebView2", ".ikehack", "3MF" })
+            Assert.Contains(term, security);
+    }
+
     [Theory]
     [InlineData("LICENSE")]
     [InlineData("THIRD-PARTY-NOTICES.md")]

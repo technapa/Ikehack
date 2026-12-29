@@ -3,7 +3,7 @@
 #workshop { margin:auto;width:98vw;height:96vh;max-width:none;max-height:none;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:13px }
 #workshop[open] {display:flex;flex-direction:column}
 #workshop::backdrop {background:#0b1c3566}
-#workshop header,#wk-tabs,#wk-status {display:flex;align-items:center;gap:8px;background:var(--panel);padding:10px 16px;border-bottom:1px solid var(--border)}
+#workshop header,#wk-tabs,.wk-footer {display:flex;align-items:center;gap:8px;background:var(--panel);padding:10px 16px;border-bottom:1px solid var(--border)}
 #workshop header strong {font-size:17px;margin-right:8px}
 #workshop button,#workshop input,#workshop select,#workshop textarea {border:1px solid var(--border-strong);border-radius:5px;background:var(--panel-alt);padding:7px 9px;min-width:0}
 #workshop button {cursor:pointer;white-space:nowrap}
@@ -34,7 +34,13 @@
 #wk-tools {position:absolute;bottom:15px;left:15px;z-index:5}
 #wk-tools button {margin-right:6px}
 #wk-alert,#wk-status.bad {padding:9px 16px;color:var(--danger);background:var(--danger-soft)}
-#wk-status {border-top:1px solid var(--border);color:var(--muted);overflow-wrap:anywhere;user-select:text}
+#wk-confirm {margin:auto;width:min(410px,90vw);border:1px solid var(--border);border-radius:10px;padding:22px;background:var(--panel);color:var(--text)}
+#wk-confirm::backdrop {background:#0b1c3566}
+#wk-confirm p {line-height:1.55;margin:12px 0 20px}
+#wk-confirm div {display:flex;justify-content:flex-end;gap:8px}
+#workshop #wk-erase {color:var(--danger);border-color:currentColor}
+#wk-status {flex:1;min-width:0}
+.wk-footer {border-top:1px solid var(--border);color:var(--muted);overflow-wrap:anywhere;user-select:text}
 :is(#workshop,#wk-print) table {border-collapse:collapse;width:100%;margin:12px 0;font-variant-numeric:tabular-nums}
 :is(#workshop,#wk-print) :is(td,th) {text-align:left;border-bottom:1px solid var(--border);padding:8px}
 #workshop th {background:var(--panel-alt);color:var(--muted)}

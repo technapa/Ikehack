@@ -23,6 +23,17 @@ extension Studio {
     func check(_ folder: URL) async {
         do {
             try await Task.sleep(nanoseconds: 1_500_000_000)
+            if CommandLine.arguments.contains("--check-erased") {
+                let empty = try await view.evaluateJavaScript("""
+                    document.getElementById("open-workshop").click();
+                    localStorage.getItem("ikehack.atelier.v1") === null &&
+                    document.getElementById("wk-back").disabled &&
+                    document.getElementById("wk-name").value !== "Bibliothèque à trois colonnes"
+                    """)
+                guard empty as? Bool == true else { throw Failure("Brouillon revenu après effacement.") }
+                print("Effacement confirmé à la relance.")
+                finish()
+            }
             if CommandLine.arguments.contains("--check-previous") {
                 let name = try await view.evaluateJavaScript("""
                     document.getElementById("open-workshop").click();
@@ -31,7 +42,25 @@ extension Studio {
                 guard name as? String == "Bibliothèque à trois colonnes" else {
                     throw Failure("Brouillon perdu à la relance.")
                 }
-                print("Brouillon restauré à la relance.")
+                let erased = try await view.evaluateJavaScript("""
+                    (() => {
+                        const click = id => document.getElementById(id).click();
+                        const key = "ikehack.atelier.v1", saved = localStorage.getItem(key);
+                        localStorage.setItem("test.preference","ok");
+                        click("wk-clear"); click("wk-cancel");
+                        if (!saved || saved !== localStorage.getItem(key)) return false;
+                        const bridge = window.chrome.webview, send = bridge.postMessage;
+                        let pending;
+                        bridge.postMessage = data => { pending = data; };
+                        document.querySelector('[data-do="open"]').click();
+                        bridge.postMessage = send;
+                        click("wk-clear"); click("wk-erase"); click("wk-back"); click("wk-next");
+                        window.receiveIkehack({type:"work_open",requestId:pending.requestId,project:JSON.parse(saved)});
+                        return localStorage.getItem(key) === null && localStorage.getItem("test.preference") === "ok";
+                    })()
+                    """)
+                guard erased as? Bool == true else { throw Failure("Annulation ou effacement incorrect.") }
+                print("Brouillon restauré, effacement annulé puis confirmé.")
                 finish()
             }
             _ = try await view.evaluateJavaScript("localStorage.removeItem('ikehack.atelier.v1')")
@@ -60,7 +89,7 @@ extension Studio {
                 const sample = window.workshopExample();
                 assert(sample.plan.items.length === 34 && sample.bores.length === 215, "Atelier");
                 await post("work_save",{project:sample.project});
-                const loaded = await post("work_open");
+                const loaded = await request(() => document.querySelector('[data-do="open"]').click());
                 assert(loaded.project.name === sample.project.name, "Réouverture");
                 await post("work_dxf",{bores:sample.bores,sheets:sample.sheets});
                 await post("work_fusion",{plan:sample.plan});

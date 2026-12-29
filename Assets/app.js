@@ -1119,18 +1119,36 @@
   }
 
   // Voix : en français, la voix neuronale de l'appli (Voice\, hors ligne) si elle répond, sinon la voix de Windows.
-  // Une étape restée en anglais est lue par une voix anglaise de Windows.
+  // Une étape restée en anglais est lue par une voix anglaise locale.
   const voiceState = { requestId: 0, pending: null };
 
-  function speakWithBrowser(chunks) {
+  async function speakWithBrowser(chunks) {
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const voices = window.speechSynthesis.getVoices();
+    const id = voiceState.requestId;
+    const synth = window.speechSynthesis;
+    if (!synth.getVoices().length) {
+      await new Promise(resolve => {
+        const ready = () => {
+          clearTimeout(timer);
+          synth.removeEventListener("voiceschanged", ready);
+          resolve();
+        };
+        const timer = setTimeout(ready, 1500);
+        synth.addEventListener("voiceschanged", ready);
+      });
+      if (id !== voiceState.requestId) return;
+    }
+    const voices = synth.getVoices().filter(v => v.localService === true);
     for (const c of chunks) {
       const utter = new SpeechSynthesisUtterance(c.text);
       utter.lang = c.lang;
       const voice = voices.find(v => v.lang === c.lang) || voices.find(v => v.lang.startsWith(c.lang.slice(0, 2)));
-      if (voice) utter.voice = voice;
+      if (!voice) {
+        showStatusMessage("Aucune voix locale disponible pour " + c.lang + ". Installez une voix système pour cette langue.", "error");
+        continue;
+      }
+      utter.voice = voice;
       utter.rate = 1.0;
       window.speechSynthesis.speak(utter);
     }
@@ -1145,6 +1163,8 @@
 
   function speakCurrentStep() {
     if (!state.currentPlan) return;
+    const id = ++voiceState.requestId;
+    voiceState.pending = null;
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 
     // Chaque texte est lu avec une voix de sa langue (français traduit, sinon anglais d'origine).
@@ -1162,7 +1182,6 @@
 
     const host = window.chrome && window.chrome.webview;
     if (host && chunks.every(c => c.lang === "fr-FR")) {
-      const id = ++voiceState.requestId;
       voiceState.pending = { id, chunks };
       host.postMessage({ action: "speak", text: chunks.map(c => c.text).join(" "), requestId: id });
       return;

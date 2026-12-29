@@ -49,3 +49,9 @@ Voice/
 
 # Projets personnels de fabrication
 *.ikehack
+
+# Archives de travail privées et documents locaux
+/docs/antigravity/
+/AGENTS.md
+/MEMOIRE.md
+/PROJET_IKEHACK.md

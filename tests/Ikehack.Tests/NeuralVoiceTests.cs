@@ -88,6 +88,9 @@ public class NeuralVoiceTests
         string js = File.ReadAllText(Path.Combine(TestHelpers.RepoRoot(), "Assets", "app.js"));
         Assert.Contains("action: \"speak\"", js);
         Assert.Contains("if (!data.ok) speakWithBrowser(pending.chunks);", js);
+        Assert.Contains("filter(v => v.localService === true)", js);
+        Assert.Contains("if (!voice)", js);
+        Assert.Contains("utter.voice = voice;", js);
         string host = File.ReadAllText(Path.Combine(TestHelpers.RepoRoot(), "MainWindow.xaml.cs"));
         Assert.Contains("case \"speak\":", host);
         Assert.Contains("JsonValueKind.String", host);

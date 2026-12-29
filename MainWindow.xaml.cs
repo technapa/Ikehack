@@ -41,6 +41,9 @@ namespace Ikehack
                     "Ikehack",
                     "WebView2"
                 );
+                // Les essais de l’atelier ne doivent jamais lire ou modifier le vrai brouillon.
+                if (App.WorkshopTestDirectory is string target)
+                    userDataFolder = Path.Combine(target, "ProfilTest");
                 Directory.CreateDirectory(userDataFolder);
 
                 var env = await CoreWebView2Environment.CreateAsync(null, userDataFolder);
@@ -89,6 +92,24 @@ namespace Ikehack
                 try
                 {
                     if (!e.IsSuccess) throw new IOException("Chargement de l’atelier impossible.");
+                    var cleared = await WebView.CoreWebView2.ExecuteScriptAsync("""
+                        (() => {
+                            const click = id => document.getElementById(id).click();
+                            const key = "ikehack.atelier.v1";
+                            click("open-workshop");
+                            const field = document.getElementById("wk-name");
+                            field.value = "Essai de confidentialité";
+                            field.dispatchEvent(new Event("change", {bubbles:true}));
+                            const draft = localStorage.getItem(key);
+                            if (JSON.parse(draft).name !== field.value) return false;
+                            click("wk-clear"); click("wk-cancel");
+                            if (localStorage.getItem(key) !== draft) return false;
+                            click("wk-clear"); click("wk-erase"); click("wk-back"); click("wk-next");
+                            document.getElementById("workshop").close();
+                            return localStorage.getItem(key) === null && field.value !== "Essai de confidentialité";
+                        })()
+                        """);
+                    if (cleared != "true") throw new InvalidDataException("Effacement du brouillon incorrect.");
                     var json = await WebView.CoreWebView2.ExecuteScriptAsync("window.workshopExample()");
                     using var doc = JsonDocument.Parse(json);
                     var root = doc.RootElement;
@@ -253,7 +274,7 @@ namespace Ikehack
                     var open = new Microsoft.Win32.OpenFileDialog { Filter = "Projet Ikehack|*.ikehack" };
                     if (open.ShowDialog(this) != true) return;
                     var project = WorkshopFiles.ReadProject(open.FileName);
-                    WebView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "work_open", project }));
+                    WebView.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(new { type = "work_open", project, requestId = message.GetProperty("requestId").GetInt32() }));
                     return;
                 }
                 var (ext, title) = action switch

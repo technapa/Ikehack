@@ -4,6 +4,10 @@ Sélectionnez un meuble dans le catalogue et cliquez sur **Atelier de fabricatio
 
 Le dernier brouillon local revient à la prochaine ouverture. Pour utiliser un autre modèle, sélectionnez-le dans le catalogue, puis cliquez sur **Nouveau depuis le modèle**. Enregistrez d’abord les projets à conserver dans un fichier `.ikehack`. Les raccourcis Ctrl+S, Ctrl+O, Ctrl+Z et Ctrl+Y permettent d’enregistrer sous un nom, d’ouvrir, d’annuler et de rétablir. L’historique des modifications reste en mémoire pendant la session.
 
+### Effacer le brouillon sur un ordinateur partagé
+
+Enregistrez le projet à conserver, puis cliquez sur **Effacer le brouillon…** en bas de l’atelier. Cliquez sur **Annuler** pour garder le travail en cours ou confirmez avec **Effacer le brouillon**. L’atelier repart du modèle sélectionné et vide l’historique d’annulation. Le prochain changement ou l’ouverture d’un fichier créera un nouveau brouillon. Les projets enregistrés, les exports et les préférences restent intacts. En cas d’erreur, gardez la session ouverte et enregistrez votre travail.
+
 ## 1. Conception
 
 - Saisissez les dimensions extérieures en millimètres. Validez en quittant le champ. Les dimensions initiales restent dans les plages admises de 150 à 6 000 mm de largeur, 150 à 4 000 mm de hauteur et 80 à 1 500 mm de profondeur.

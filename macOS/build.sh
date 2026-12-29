@@ -18,7 +18,9 @@ resources="$app/Contents/Resources"
 engine="$resources/Engine"
 mkdir -p "$app/Contents/MacOS" "$resources"
 swiftc -swift-version 6 -target arm64-apple-macos14.0 "${flags[@]}" macOS/*.swift -o "$app/Contents/MacOS/Ikehack"
-dotnet publish macOS/Engine/Engine.csproj -c "$mode" -r osx-arm64 --self-contained -o "$engine"
+engineFlags=(-p:UseAppHost=true)
+if [[ "$mode" == Release ]]; then engineFlags+=(-p:DebugType=None -p:DebugSymbols=false); fi
+dotnet publish macOS/Engine/Engine.csproj "${engineFlags[@]}" -c "$mode" -r osx-arm64 --self-contained -o "$engine"
 cp -R Assets LICENSE THIRD-PARTY-NOTICES.md licenses "$resources/"
 sdk=$(dotnet --list-sdks | awk '/^10\./ {print}' | tail -1 | sed 's/.*\[//;s|/sdk\]$||')
 cp "$sdk/LICENSE.txt" "$sdk/ThirdPartyNotices.txt" "$engine/"

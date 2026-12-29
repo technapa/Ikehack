@@ -11,17 +11,17 @@
 
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0f62fe" />
-  <img alt=".NET" src="https://img.shields.io/badge/.NET-8.0-512bd4" />
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512bd4" />
   <img alt="UI" src="https://img.shields.io/badge/UI-WPF%20%2B%20WebView2-0f62fe" />
-  <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-2ea44f" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.3.1-2ea44f" />
   <img alt="License" src="https://img.shields.io/badge/license-MIT-2ea44f" />
 </p>
 
 <p align="center">
   <b>Download / Télécharger</b><br/>
-  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-v1.3.0-win-x64.zip"><b>Windows 10/11 x64 · v1.3.0 (ZIP)</b></a>
+  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip"><b>Windows 10/11 x64 · v1.3.1 (ZIP)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-1.3.0-macOS-Apple-Silicon.zip"><b>Mac Apple Silicon · v1.3.0 (ZIP)</b></a>
+  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-1.3.1-macOS-Apple-Silicon.zip"><b>Mac Apple Silicon · v1.3.1 (ZIP)</b></a>
 </p>
 
 <p align="center">
@@ -48,7 +48,7 @@
 
 ## 🇬🇧 English
 
-### Workshop · version 1.3.0
+### Workshop · version 1.3.1
 
 Open **Atelier de fabrication** to design rectangular cabinets in millimetres. Use the selected model as a dimensional starting point, save an editable project, plan cuts and estimate purchases. Add drawers, doors, handles and dowels, inspect drilling patterns, and compare shelf deflection and overturning scenarios. The [workshop guide](docs/ATELIER.md) covers the fabrication PDF, DXF, CSV and 3MF outputs. Both the Windows and Mac downloads include the workshop.
 
@@ -64,7 +64,7 @@ The [macOS build guide](docs/MACOS.md) covers the native app, local testing and 
 whole piece — or a single panel — to STL for 3D printing, STEP for CAD, a Fusion 360 Python script for a
 simplified panel model, or OBJ for rendering.
 
-Everything runs locally: no account, no network service, no telemetry.
+Ikehack works offline without an account and has no built-in telemetry. WebView2, WebKit and the operating system may perform their own updates, security checks and diagnostics. See [local data and removal](SECURITY.md). In the workshop, **Effacer le brouillon…** clears the local draft and undo history without deleting saved files.
 
 ### Features
 
@@ -73,7 +73,7 @@ Everything runs locally: no account, no network service, no telemetry.
 | **Catalog** | 2,225 catalog entries built on 18 parametric archetypes (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) grouped by category: cubes, bookcases, chests, wardrobes, TV units, desks/tables, beds, chairs. Live text filter (`KALLAX`, `77x77`…). |
 | **Quick search** | Type a name or dimensions in the top bar (e.g. `KALLAX`, `BILLY 80x202`) to open the first matching model, or paste the link of an IKEA product page: the name is read from the address, offline. Article codes typed alone are not recognized (the catalog has no article numbers). |
 | **3D stage** | Real-time viewer with orbit / zoom, view reset (`R`), part isolation and an exploded “show all” mode. |
-| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume **assembly steps translated into French** and read aloud by a natural-sounding **offline neural French voice** (Piper “siwis” via sherpa-onnx; Windows voices as fallback, English voice for any untranslated step). |
+| **Interactive guide** | Step-by-step assembly with animated hardware (dowels, screws, cam locks…), playback speed 0.6× → 2×, pause/resume **assembly steps translated into French** and read aloud by a natural-sounding **local voice** (Piper “siwis” via sherpa-onnx on Windows, installed voices on Mac and as fallback on Windows). |
 | **Parametric editing** | Width / height / depth sliders and archetype-specific options (shelves, drawer rows & columns, knobs, plinth…). Create a **custom piece** from any archetype, or reset to the original spec. |
 | **Bill of materials** | Panels and hardware with labels, sizes and quantities — exportable to **CSV**. |
 | **CAD export** | **STL** (binary) · **STEP AP214** · **Fusion 360 Python script** (editable bodies) · **OBJ + MTL** · **ZIP pack** with one file per part. |
@@ -93,14 +93,14 @@ Everything runs locally: no account, no network service, no telemetry.
 
 #### Mac · Apple Silicon · macOS 14 or later
 
-1. [Download Ikehack 1.3.0 for Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-1.3.0-macOS-Apple-Silicon.zip).
+1. [Download Ikehack 1.3.1 for Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-1.3.1-macOS-Apple-Silicon.zip).
 2. Unzip the file, drag **Ikehack** into **Applications**, then open it.
 
-The app is signed with Developer ID and notarized by Apple. [Release notes and SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.0)
+The app is signed with Developer ID and notarized by Apple. [Release notes and SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.1)
 
 #### Windows · x64
 
-1. [Download Ikehack 1.3.0 for Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-v1.3.0-win-x64.zip).
+1. [Download Ikehack 1.3.1 for Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip).
 2. Extract it anywhere (e.g. `C:\App\Ikehack\`).
 3. Run `Ikehack.exe`.
 
@@ -109,7 +109,7 @@ The app is signed with Developer ID and notarized by Apple. [Release notes and S
 (already installed on Windows 11). The release build is self-contained: no .NET install needed.
 
 The executable is not code-signed: on first launch Windows SmartScreen may show “Windows protected your PC”.
-Compare the ZIP's SHA-256 with the [Windows checksum](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-v1.3.0-win-x64.zip.sha256). If it matches and you trust the download, select **More info → Run anyway**.
+Compare the ZIP's SHA-256 with the [Windows checksum](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip.sha256). If it matches and you trust the download, select **More info → Run anyway**.
 
 Exports are written to `C:\App\Ikehack\Exports\` by default (a save dialog lets you choose another place).
 
@@ -194,7 +194,7 @@ MIT, see [LICENSE](LICENSE). Third-party code (Bygga, three.js) keeps its own MI
 
 ## 🇫🇷 Français
 
-### Atelier de fabrication · version 1.3.0
+### Atelier de fabrication · version 1.3.1
 
 Le bouton **Atelier de fabrication** ouvre un éditeur de caissons en millimètres. Ajoutez tiroirs, portes, poignées et tourillons, examinez les perçages puis contrôlez les hypothèses de charge. Le [guide de l’atelier](docs/ATELIER.md) détaille les projets, les plans de coupe, le budget et les exports PDF, DXF, CSV et 3MF. Les versions Windows et Mac incluent toutes deux l’atelier.
 
@@ -210,7 +210,7 @@ Choisissez un modèle dans le catalogue (ou tapez son nom dans la barre du haut)
 de montage, puis exportez le meuble entier — ou un seul panneau — en STL pour l'impression 3D, en STEP
 pour la CAO, en script Python Fusion 360 pour des panneaux simplifiés, ou en OBJ pour le rendu.
 
-Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télémétrie.
+Ikehack fonctionne hors ligne, sans compte ni télémétrie intégrée. WebView2, WebKit et le système peuvent effectuer leurs propres mises à jour, contrôles de sécurité et diagnostics. Voir [données locales et suppression](SECURITY.md). Dans l’atelier, **Effacer le brouillon…** supprime le brouillon local et l’historique d’annulation en conservant les fichiers enregistrés.
 
 ### Fonctionnalités
 
@@ -219,7 +219,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 | **Catalogue** | 2 225 références construites sur 18 archétypes paramétriques (KALLAX, BILLY, MALM, PAX, HEMNES, BESTÅ, LACK, ALEX, BRIMNES, EKET…) classés par catégorie : cubes, bibliothèques, commodes, armoires, meubles TV, bureaux/tables, lits, assises. Filtre texte instantané (`KALLAX`, `77x77`…). |
 | **Recherche rapide** | Tapez un nom ou des dimensions dans la barre du haut (ex. `KALLAX`, `BILLY 80x202`) pour ouvrir le premier modèle correspondant, ou collez le lien d'une page produit IKEA : le nom est lu dans l'adresse, sans connexion. Un code article tapé seul n'est pas reconnu (le catalogue ne contient pas de numéros d'article). |
 | **Scène 3D** | Visionneuse temps réel : orbite / zoom, recentrage (`R`), isolement d'une pièce, mode éclaté « Tout afficher ». |
-| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise, **étapes traduites en français** et lues par une **voix française neuronale hors ligne**, plus naturelle (Piper « siwis » via sherpa-onnx ; voix Windows en secours, voix anglaise pour une étape non traduite). |
+| **Notice interactive** | Montage étape par étape avec quincaillerie animée (tourillons, vis, excentriques…), vitesse 0,6× → 2×, pause/reprise, **étapes traduites en français** et lues par une **voix locale** (Piper « siwis » via sherpa-onnx sous Windows, voix installées sur Mac et en secours sous Windows). |
 | **Édition paramétrique** | Curseurs largeur / hauteur / profondeur et options propres à chaque type (tablettes, rangées et colonnes de tiroirs, boutons, socle…). Créez un **meuble sur mesure** à partir de n'importe quel type, ou revenez aux cotes d'origine. |
 | **Nomenclature** | Panneaux et quincaillerie avec repères, dimensions et quantités — export **CSV**. |
 | **Export CAO** | **STL** (binaire) · **STEP AP214** · **Script Python Fusion 360** (corps modifiables) · **OBJ + MTL** · **Pack ZIP** avec un fichier par pièce. |
@@ -239,14 +239,14 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 
 #### Mac · Apple Silicon · macOS 14 ou version ultérieure
 
-1. [Téléchargez Ikehack 1.3.0 pour Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-1.3.0-macOS-Apple-Silicon.zip).
+1. [Téléchargez Ikehack 1.3.1 pour Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-1.3.1-macOS-Apple-Silicon.zip).
 2. Décompressez le fichier, glissez **Ikehack** dans **Applications**, puis ouvrez-le.
 
-L’application est signée avec Developer ID et notarisée par Apple. [Notes de version et empreinte SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.0)
+L’application est signée avec Developer ID et notarisée par Apple. [Notes de version et empreinte SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.1)
 
 #### Windows · x64
 
-1. [Téléchargez Ikehack 1.3.0 pour Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-v1.3.0-win-x64.zip).
+1. [Téléchargez Ikehack 1.3.1 pour Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip).
 2. Décompressez-le où vous voulez (ex. `C:\App\Ikehack\`).
 3. Lancez `Ikehack.exe`.
 
@@ -255,7 +255,7 @@ L’application est signée avec Developer ID et notarisée par Apple. [Notes de
 (déjà présent sous Windows 11). La version publiée est autonome : aucune installation de .NET n'est nécessaire.
 
 L'exécutable n'est pas signé : au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur ».
-Comparez l’empreinte SHA-256 du ZIP à celle du [fichier de vérification Windows](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-v1.3.0-win-x64.zip.sha256). Si elles correspondent et que vous faites confiance au téléchargement, sélectionnez **Informations complémentaires → Exécuter quand même**.
+Comparez l’empreinte SHA-256 du ZIP à celle du [fichier de vérification Windows](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip.sha256). Si elles correspondent et que vous faites confiance au téléchargement, sélectionnez **Informations complémentaires → Exécuter quand même**.
 
 Les exports sont enregistrés par défaut dans `C:\App\Ikehack\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
 
