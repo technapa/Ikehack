@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>IkehackEngine</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../CadExporter.cs;../../WorkshopFiles.cs;../../SecurityGuards.cs" />
+    <EmbeddedResource Include="../../WorkshopFusion.py" LogicalName="Ikehack.WorkshopFusion.py" />
+  </ItemGroup>
+</Project>

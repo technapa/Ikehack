@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0f62fe" />
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0f62fe" />
   <img alt=".NET" src="https://img.shields.io/badge/.NET-8.0-512bd4" />
   <img alt="UI" src="https://img.shields.io/badge/UI-WPF%20%2B%20WebView2-0f62fe" />
   <img alt="Version" src="https://img.shields.io/badge/version-1.3.0-2ea44f" />
@@ -49,9 +49,13 @@
 
 Open **Atelier de fabrication** to design rectangular cabinets in millimetres. Use the selected model as a dimensional starting point, save an editable project, plan cuts and estimate purchases. Add drawers, doors, handles and dowels, inspect drilling patterns, and compare shelf deflection and overturning scenarios. The [workshop guide](docs/ATELIER.md) covers the fabrication PDF, DXF, CSV and 3MF outputs. The prebuilt 1.1.0 download predates this feature.
 
+### Mac with Apple Silicon
+
+The [macOS build guide](docs/MACOS.md) covers the native app, local testing and platform differences. The Mac version uses the system voices.
+
 ### Overview
 
-**Ikehack** is a standalone Windows desktop app that turns well-known flat-pack furniture models into
+**Ikehack** is a standalone desktop app that turns well-known flat-pack furniture models into
 **interactive step-by-step 3D assembly guides** and **CAD-ready files**. Pick a model from the catalog
 (or type its name in the top bar), resize it parametrically, walk through the assembly steps, then export the
 whole piece — or a single panel — to STL for 3D printing, STEP for CAD, a Fusion 360 Python script for a
@@ -182,9 +186,13 @@ MIT, see [LICENSE](LICENSE). Third-party code (Bygga, three.js) keeps its own MI
 
 Le bouton **Atelier de fabrication** ouvre un éditeur de caissons en millimètres. Ajoutez tiroirs, portes, poignées et tourillons, examinez les perçages puis contrôlez les hypothèses de charge. Le [guide de l’atelier](docs/ATELIER.md) détaille les projets, les plans de coupe, le budget et les exports PDF, DXF, CSV et 3MF. Le téléchargement 1.1.0 décrit ci-dessous est antérieur à cet atelier.
 
+### Mac Apple Silicon
+
+Le [guide macOS](docs/MACOS.md) explique la compilation, les tests et le transfert des projets depuis Windows. La version Mac utilise les voix du système.
+
 ### Présentation
 
-**Ikehack** est une application de bureau Windows autonome qui transforme des modèles connus de meubles
+**Ikehack** est une application de bureau autonome qui transforme des modèles connus de meubles
 en kit en **notices de montage 3D interactives, pas à pas** et en **fichiers prêts pour la CAO**.
 Choisissez un modèle dans le catalogue (ou tapez son nom dans la barre du haut), redimensionnez-le, suivez les étapes
 de montage, puis exportez le meuble entier — ou un seul panneau — en STL pour l'impression 3D, en STEP

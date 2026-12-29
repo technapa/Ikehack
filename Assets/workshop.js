@@ -29,7 +29,7 @@
     }
     project=p;design=d;result=r;
     index=Math.min(index,p.units.length-1);page=0;
-    msg("Brouillon enregistré sur ce PC.");
+    msg("Brouillon enregistré sur cet ordinateur.");
     try{localStorage.setItem(cache,JSON.stringify(p));}catch{msg("Brouillon indisponible. Enregistrez le fichier.",true);}
     render();
   }
@@ -259,7 +259,7 @@
   };
   function sheetData(){return result.sheets.map(s=>({l:s.l,w:s.w,placed:s.placed}));}
   function send(action,properties={}){
-    if(!host)throw new Error("Cette opération nécessite l’application Windows.");
+    if(!host)throw new Error("Cette opération nécessite l’application Ikehack.");
     host.postMessage({action,...properties});
   }
   function action(cmd){
@@ -322,8 +322,8 @@
       if(cmd)guard(()=>action(cmd));
     };
     dialog.onkeydown=e=>{
-      if(!e.ctrlKey)return;
-      const key=e.key.toLowerCase();
+      if(!e.ctrlKey&&!e.metaKey)return;
+      const key=e.metaKey&&e.shiftKey&&e.key.toLowerCase()==="z"?"y":e.key.toLowerCase();
       if(["s","o","z","y"].includes(key)&&(!["z","y"].includes(key)||!e.target.matches("input,textarea"))){
         e.preventDefault();e.target.blur();guard(()=>action(({s:"save",o:"open",z:"undo",y:"redo"})[key]));
       }

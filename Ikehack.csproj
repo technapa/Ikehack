@@ -20,9 +20,9 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
   </ItemGroup>
 
-  <!-- Le projet de tests vit dans tests\ : ne pas compiler ses sources dans l'appli. -->
+  <!-- Les tests et le moteur macOS ont chacun leur propre projet. -->
   <ItemGroup>
-    <Compile Remove="tests\**" />
+    <Compile Remove="tests\**;macOS\**" />
     <None Remove="tests\**" />
     <Page Remove="tests\**" />
     <InternalsVisibleTo Include="Ikehack.Tests" />
