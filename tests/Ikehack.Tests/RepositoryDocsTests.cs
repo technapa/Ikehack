@@ -61,8 +61,12 @@ public class RepositoryDocsTests
         Assert.Equal("net10.0-windows", project.Descendants("TargetFramework").Single().Value);
         var version = project.Descendants("Version").Single().Value;
         var readme = File.ReadAllText(Path.Combine(Root, "README.md"));
-        Assert.Contains($"/v{version}/Ikehack-v{version}-win-x64.zip", readme);
-        Assert.Contains($"/v{version}/Ikehack-{version}-macOS-Apple-Silicon.zip", readme);
+        var tag = version == "1.3.1" ? "v1.3.1-r1" : $"v{version}";
+        Assert.Contains($"/releases/tag/{tag})", readme);
+        Assert.DoesNotContain("/releases/download/v1.3.1/", readme);
+        Assert.DoesNotContain("/releases/tag/v1.3.1)", readme);
+        Assert.Contains($"/releases/download/{tag}/Ikehack-v{version}-win-x64.zip", readme);
+        Assert.Contains($"/releases/download/{tag}/Ikehack-{version}-macOS-Apple-Silicon.zip", readme);
         var security = File.ReadAllText(Path.Combine(Root, "SECURITY.md"));
         foreach (var term in new[] { "WebKit", "WebView2", ".ikehack", "3MF" })
             Assert.Contains(term, security);

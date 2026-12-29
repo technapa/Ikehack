@@ -19,9 +19,9 @@
 
 <p align="center">
   <b>Download / Télécharger</b><br/>
-  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip"><b>Windows 10/11 x64 · v1.3.1 (ZIP)</b></a>
+  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-v1.3.1-win-x64.zip"><b>Windows 10/11 x64 · v1.3.1 (ZIP)</b></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-1.3.1-macOS-Apple-Silicon.zip"><b>Mac Apple Silicon · v1.3.1 (ZIP)</b></a>
+  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-1.3.1-macOS-Apple-Silicon.zip"><b>Mac Apple Silicon · v1.3.1 (ZIP)</b></a>
 </p>
 
 <p align="center">
@@ -93,14 +93,14 @@ Ikehack works offline without an account and has no built-in telemetry. WebView2
 
 #### Mac · Apple Silicon · macOS 14 or later
 
-1. [Download Ikehack 1.3.1 for Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-1.3.1-macOS-Apple-Silicon.zip).
+1. [Download Ikehack 1.3.1 for Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-1.3.1-macOS-Apple-Silicon.zip).
 2. Unzip the file, drag **Ikehack** into **Applications**, then open it.
 
-The app is signed with Developer ID and notarized by Apple. [Release notes and SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.1)
+The app is signed with Developer ID and notarized by Apple. [Release notes and SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.1-r1)
 
 #### Windows · x64
 
-1. [Download Ikehack 1.3.1 for Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip).
+1. [Download Ikehack 1.3.1 for Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-v1.3.1-win-x64.zip).
 2. Extract it anywhere (e.g. `C:\App\Ikehack\`).
 3. Run `Ikehack.exe`.
 
@@ -109,7 +109,7 @@ The app is signed with Developer ID and notarized by Apple. [Release notes and S
 (already installed on Windows 11). The release build is self-contained: no .NET install needed.
 
 The executable is not code-signed: on first launch Windows SmartScreen may show “Windows protected your PC”.
-Compare the ZIP's SHA-256 with the [Windows checksum](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip.sha256). If it matches and you trust the download, select **More info → Run anyway**.
+Compare the ZIP's SHA-256 with the [Windows checksum](https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-v1.3.1-win-x64.zip.sha256). If it matches and you trust the download, select **More info → Run anyway**.
 
 Exports are written to `C:\App\Ikehack\Exports\` by default (a save dialog lets you choose another place).
 
@@ -239,14 +239,14 @@ Ikehack fonctionne hors ligne, sans compte ni télémétrie intégrée. WebView2
 
 #### Mac · Apple Silicon · macOS 14 ou version ultérieure
 
-1. [Téléchargez Ikehack 1.3.1 pour Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-1.3.1-macOS-Apple-Silicon.zip).
+1. [Téléchargez Ikehack 1.3.1 pour Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-1.3.1-macOS-Apple-Silicon.zip).
 2. Décompressez le fichier, glissez **Ikehack** dans **Applications**, puis ouvrez-le.
 
-L’application est signée avec Developer ID et notarisée par Apple. [Notes de version et empreinte SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.1)
+L’application est signée avec Developer ID et notarisée par Apple. [Notes de version et empreinte SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.1-r1)
 
 #### Windows · x64
 
-1. [Téléchargez Ikehack 1.3.1 pour Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip).
+1. [Téléchargez Ikehack 1.3.1 pour Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-v1.3.1-win-x64.zip).
 2. Décompressez-le où vous voulez (ex. `C:\App\Ikehack\`).
 3. Lancez `Ikehack.exe`.
 
@@ -255,7 +255,7 @@ L’application est signée avec Developer ID et notarisée par Apple. [Notes de
 (déjà présent sous Windows 11). La version publiée est autonome : aucune installation de .NET n'est nécessaire.
 
 L'exécutable n'est pas signé : au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur ».
-Comparez l’empreinte SHA-256 du ZIP à celle du [fichier de vérification Windows](https://github.com/technapa/Ikehack/releases/download/v1.3.1/Ikehack-v1.3.1-win-x64.zip.sha256). Si elles correspondent et que vous faites confiance au téléchargement, sélectionnez **Informations complémentaires → Exécuter quand même**.
+Comparez l’empreinte SHA-256 du ZIP à celle du [fichier de vérification Windows](https://github.com/technapa/Ikehack/releases/download/v1.3.1-r1/Ikehack-v1.3.1-win-x64.zip.sha256). Si elles correspondent et que vous faites confiance au téléchargement, sélectionnez **Informations complémentaires → Exécuter quand même**.
 
 Les exports sont enregistrés par défaut dans `C:\App\Ikehack\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
 
