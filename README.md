@@ -18,7 +18,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/technapa/Ikehack/releases/latest"><b>⬇ Download for Windows / Télécharger pour Windows</b></a>
+  <b>Download / Télécharger</b><br/>
+  <a href="https://github.com/technapa/Ikehack/releases/download/v1.1.0/Ikehack-v1.1.0-win-x64.zip"><b>Windows 10/11 x64 · v1.1.0 (ZIP)</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-1.3.0-macOS-Apple-Silicon.zip"><b>Mac Apple Silicon · v1.3.0 (ZIP)</b></a>
 </p>
 
 <p align="center">
@@ -45,9 +48,9 @@
 
 ## 🇬🇧 English
 
-### Workshop · version 1.3.0 from source
+### Workshop · version 1.3.0
 
-Open **Atelier de fabrication** to design rectangular cabinets in millimetres. Use the selected model as a dimensional starting point, save an editable project, plan cuts and estimate purchases. Add drawers, doors, handles and dowels, inspect drilling patterns, and compare shelf deflection and overturning scenarios. The [workshop guide](docs/ATELIER.md) covers the fabrication PDF, DXF, CSV and 3MF outputs. The prebuilt 1.1.0 download predates this feature.
+Open **Atelier de fabrication** to design rectangular cabinets in millimetres. Use the selected model as a dimensional starting point, save an editable project, plan cuts and estimate purchases. Add drawers, doors, handles and dowels, inspect drilling patterns, and compare shelf deflection and overturning scenarios. The [workshop guide](docs/ATELIER.md) covers the fabrication PDF, DXF, CSV and 3MF outputs. The Mac download includes the workshop. On Windows, build from source to use it.
 
 ### Mac with Apple Silicon
 
@@ -88,7 +91,16 @@ Everything runs locally: no account, no network service, no telemetry.
 
 ### Installation
 
-1. Download `Ikehack-v1.1.0-win-x64.zip` from the [**Releases**](https://github.com/technapa/Ikehack/releases/latest) page.
+#### Mac · Apple Silicon · macOS 14 or later
+
+1. [Download Ikehack 1.3.0 for Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-1.3.0-macOS-Apple-Silicon.zip).
+2. Unzip the file, drag **Ikehack** into **Applications**, then open it.
+
+The app is signed with Developer ID and notarized by Apple. [Release notes and SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.0)
+
+#### Windows · x64
+
+1. [Download Ikehack 1.1.0 for Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.1.0/Ikehack-v1.1.0-win-x64.zip).
 2. Extract it anywhere (e.g. `C:\App\Ikehack\`).
 3. Run `Ikehack.exe`.
 
@@ -97,7 +109,7 @@ Everything runs locally: no account, no network service, no telemetry.
 (already installed on Windows 11). The release build is self-contained: no .NET install needed.
 
 The executable is not code-signed: on first launch Windows SmartScreen may show “Windows protected your PC”.
-Click **More info → Run anyway**. The SHA-256 of the zip is listed in the release notes so you can check the download.
+Check the ZIP's SHA-256 against the [Windows release notes](https://github.com/technapa/Ikehack/releases/tag/v1.1.0). If it matches and you trust the download, select **More info → Run anyway**.
 
 Exports are written to `C:\App\Ikehack\Exports\` by default (a save dialog lets you choose another place).
 
@@ -182,9 +194,9 @@ MIT, see [LICENSE](LICENSE). Third-party code (Bygga, three.js) keeps its own MI
 
 ## 🇫🇷 Français
 
-### Atelier de fabrication · version 1.3.0 depuis les sources
+### Atelier de fabrication · version 1.3.0
 
-Le bouton **Atelier de fabrication** ouvre un éditeur de caissons en millimètres. Ajoutez tiroirs, portes, poignées et tourillons, examinez les perçages puis contrôlez les hypothèses de charge. Le [guide de l’atelier](docs/ATELIER.md) détaille les projets, les plans de coupe, le budget et les exports PDF, DXF, CSV et 3MF. Le téléchargement 1.1.0 décrit ci-dessous est antérieur à cet atelier.
+Le bouton **Atelier de fabrication** ouvre un éditeur de caissons en millimètres. Ajoutez tiroirs, portes, poignées et tourillons, examinez les perçages puis contrôlez les hypothèses de charge. Le [guide de l’atelier](docs/ATELIER.md) détaille les projets, les plans de coupe, le budget et les exports PDF, DXF, CSV et 3MF. Le ZIP pour Mac inclut l’atelier. Sous Windows, compilez l’application depuis les sources pour en profiter.
 
 ### Mac Apple Silicon
 
@@ -225,7 +237,16 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 
 ### Installation
 
-1. Téléchargez `Ikehack-v1.1.0-win-x64.zip` depuis la page [**Releases**](https://github.com/technapa/Ikehack/releases/latest).
+#### Mac · Apple Silicon · macOS 14 ou version ultérieure
+
+1. [Téléchargez Ikehack 1.3.0 pour Mac (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.3.0/Ikehack-1.3.0-macOS-Apple-Silicon.zip).
+2. Décompressez le fichier, glissez **Ikehack** dans **Applications**, puis ouvrez-le.
+
+L’application est signée avec Developer ID et notarisée par Apple. [Notes de version et empreinte SHA-256](https://github.com/technapa/Ikehack/releases/tag/v1.3.0)
+
+#### Windows · x64
+
+1. [Téléchargez Ikehack 1.1.0 pour Windows (ZIP)](https://github.com/technapa/Ikehack/releases/download/v1.1.0/Ikehack-v1.1.0-win-x64.zip).
 2. Décompressez-le où vous voulez (ex. `C:\App\Ikehack\`).
 3. Lancez `Ikehack.exe`.
 
@@ -234,7 +255,7 @@ Tout fonctionne en local : pas de compte, pas de service en ligne, pas de télé
 (déjà présent sous Windows 11). La version publiée est autonome : aucune installation de .NET n'est nécessaire.
 
 L'exécutable n'est pas signé : au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur ».
-Cliquez sur **Informations complémentaires → Exécuter quand même**. L'empreinte SHA-256 du zip figure dans les notes de version pour vérifier le téléchargement.
+Comparez l’empreinte SHA-256 du ZIP à celle des [notes de version Windows](https://github.com/technapa/Ikehack/releases/tag/v1.1.0). Si elles correspondent et que vous faites confiance au téléchargement, sélectionnez **Informations complémentaires → Exécuter quand même**.
 
 Les exports sont enregistrés par défaut dans `C:\App\Ikehack\Exports\` (une boîte de dialogue permet de choisir un autre emplacement).
 
